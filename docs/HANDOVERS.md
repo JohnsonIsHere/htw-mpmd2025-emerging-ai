@@ -2,7 +2,9 @@
 
 Our system is a chain. Each role takes a file from the role before, does its part, and writes a file for the role after. If everyone writes their file **in exactly the agreed format**, every role can build and test alone, and the parts fit together at the end without surprises.
 
-This page lists every hand-over: what the file is, who writes it, who reads it, and what each field means. Each one has an **example file** with real text from our documents. Copy the example, keep the field names, and replace the content.
+This page has two parts:
+- **The hand-overs** (sections 1–7): what each file is, who writes it, who reads it, and what each field means. Each one has an **example file** with real text from our documents. Copy the example, keep the field names, and replace the content.
+- **The workflow per role** (section 8): what each role does, step by step, to produce its file.
 
 > Example values marked *illustrative* (scores, token counts, chunk ids that don't exist yet) only show the shape. Never report them.
 
@@ -15,9 +17,10 @@ This page lists every hand-over: what the file is, who writes it, who reads it, 
       │  Role A reads the PDFs, cleans the text, cuts it into small pieces
       ▼
  data/processed/chunks.jsonl        + data/documents.json
-      │  Role B searches the pieces for each question
+      │  Role B turns the pieces into numbers (embeddings) and searches them for each question
       ▼
- runs/<exp>/retrieval.jsonl         (top 5 pieces per question, with scores)
+ data/processed/embeddings_<model>.npy   (one vector per piece, saved once)
+ runs/<exp>/retrieval.jsonl              (top 5 pieces per question, with scores)
       │  Role C gives the pieces to the AI, which answers with sources or refuses
       ▼
  runs/<exp>/answers.jsonl
@@ -28,8 +31,14 @@ This page lists every hand-over: what the file is, who writes it, who reads it, 
       ▼
  business/cost_inputs.csv  →  slides and reports
 
- Role D also writes the questions everyone uses:  eval/questions.jsonl
+ Role D has two jobs, at two different times, so Role D appears twice below:
+   at the start: the questions everyone uses   →  eval/questions.jsonl   (section 2)
+   at the end:   the grades of every answer    →  labels.csv, results.csv (section 5)
 ```
+
+There is **no vector database**. With about 270 pages (roughly 2,000 chunks), the embeddings fit in one small numpy file, and searching them is one matrix multiplication (milliseconds). Same results, nothing to install or keep running, and every line can be explained.
+
+**Where the PDFs come from:** the team Google Drive, not git. Download them into `document/` and keep the file names exactly (`23_25.pdf`, `15_25.pdf`, …): document and chunk ids are built from them. `document/` is git-ignored.
 
 ---
 
@@ -69,7 +78,7 @@ File types, in plain words:
 
 ---
 
-## 2 · Role D → everyone: the questions
+## 2 · Role D, first job → everyone: the questions
 
 **File:** `eval/questions.jsonl` (the frozen 50) and `eval/practice.jsonl` (the 15 for tuning, same format).
 **Example:** [`eval/questions.example.jsonl`](../eval/questions.example.jsonl)
@@ -107,6 +116,15 @@ The team sheet (`document/3.4 … Questions.csv`) is the drafting place; Role D 
 
 One run = one search method over all questions. Role C reads the top 5 of each.
 
+**The embeddings file** (written by Role B, read only by Role B's own search):
+
+| File | Content |
+|---|---|
+| `data/processed/embeddings_<model>.npy` | one row per chunk, in the same order as the ids file; rows normalised to length 1 |
+| `data/processed/embeddings_<model>.ids.json` | the list of `chunk_id`s, same order as the rows |
+
+Rules: questions and chunks must be embedded with **the same model** (vectors from different models can't be compared, and you get no error, just bad results). When `chunks.jsonl` changes, re-embed. Write the embedding model's name into every run's `config.yaml`. About 2,000 chunks × 1,024 numbers ≈ 8 MB, so it can be committed and shared instead of everyone re-embedding.
+
 ---
 
 ## 4 · Role C → Role D and the demo: the answers
@@ -131,7 +149,7 @@ One run = one search method over all questions. Role C reads the top 5 of each.
 
 ---
 
-## 5 · Role D → everyone: the grades and the results
+## 5 · Role D, second job → everyone: the grades and the results
 
 **Files:** `runs/<exp>/labels.csv` (one row per answer) and `eval/results.csv` (one row per experiment)
 **Examples:** [`runs/_example/labels.csv`](../runs/_example/labels.csv), [`eval/results.example.csv`](../eval/results.example.csv)
@@ -167,9 +185,60 @@ One row per number used in the business case: `item`, `value`, `unit`, `source`,
 - `AI_USE_LOG.md`: one row per piece of work an AI tool produced.
 - `SOURCES.md`: one row per source you cite, with its grade.
 
+## 8 · The workflow per role, step by step
+
+A suggestion to start from; each role owns its part and can change the method, as long as the output file keeps the format above.
+
+### Role A · Data: PDFs → chunks
+1. **Extract text page by page** (PyMuPDF or `pdftotext`), keeping the PDF page number of every line.
+2. **Clean:** see the cleaning checklist in section 1 (headers/footers, glued sentence numbers, hyphenation, broken umlauts and § signs).
+3. **Find the structure:** where each § and each numbered paragraph `(1)`, `(2)` starts. That becomes `section`.
+4. **Chunk twice** (the experiment):
+   - fixed-length: about 300–500 words, with some overlap → `data/processed/chunks_fixed.jsonl`;
+   - section-based: one numbered paragraph per chunk, split only if very long → `data/processed/chunks_section.jsonl`.
+   The team picks one as `chunks.jsonl`.
+5. **Check:** every gold page of the questions has at least one chunk; spot-check a few chunks against the PDF; ids follow the pattern.
+6. **Commit the chunk files** (small text files), so everyone uses identical chunks.
+
+### Role B · Search: chunks → ranked chunks
+1. **Load** `chunks.jsonl`.
+2. **BM25** (`rank_bm25`): build the index in memory at the start of each run (about a second; nothing saved). Lower-case, and stem or split German compounds, or *Prüfungsausschuss* never matches *Ausschuss*.
+3. **Embeddings**, once per chunk file. Easiest: an embedding model through Ollama, which everyone installs anyway (e.g. `ollama pull bge-m3`, multilingual DE + EN), called over HTTP with the standard library. Save as described in section 3.
+4. **Per question:**
+   - BM25 scores;
+   - embed the question, dot product with all chunk vectors (dense);
+   - hybrid: merge the two rankings with **reciprocal rank fusion** (score = Σ 1/(60 + rank), about 5 lines);
+   - optionally rerank the top 20 with a reranker.
+   Write the result to `runs/b_<method>_<model>/retrieval.jsonl`.
+5. **Score without any LLM: recall@5** = share of questions where a chunk from a gold page is in the top 5. Report English and German questions separately. Takes seconds, so tune on the practice questions with it.
+6. **Experiment:** BM25 / dense / hybrid / hybrid + rerank, on both chunk files.
+
+Why hybrid: BM25 misses English questions against German text ("laptop" vs *Hilfsmittel*); embeddings miss exact terms and numbers (§ 18, "5,0", *Freiversuch*) and can pull in a similar but outdated paragraph. Hybrid needs both.
+
+**Role B can start today** on the page-level stand-in (`scripts/make_page_chunks.py`) and swap in Role A's chunks later: only the file name changes.
+
+### Role C · Answers: ranked chunks → answers
+1. **Gold mode** (the correct pages are given; tests the answer step alone):
+   `uv run python scripts/run_answers.py --exp c_<variant>_gold_<model> --mode gold --variant V1 --provider ollama --model qwen2.5:3b`
+2. **Retrieval mode** (uses Role B's file; adds search errors):
+   `... --mode retrieval --retrieval runs/b_hybrid_rrf_<model>/retrieval.jsonl`
+3. Compare variants (`CB`, `V0`, `V1`, `V1D`, `V1T`, `V2`) and classify failures with lecture 05's four causes: retrieval miss, passage ignored, outdated passage, citation does not support the claim. Calibration (Brier, reliability diagram) from `confidence` in `V1T`.
+
+### Role D · Testing: questions in, grades out
+1. **Start:** convert the team sheet into `eval/questions.jsonl` (50, frozen) and `eval/practice.jsonl` (15, for tuning); check every `gold_pages` entry against the PDF.
+2. **End:** label each answer by hand (`labels_human.csv`) and with an AI judge (`labels_judge_<model>.csv`; the judge is never the model under test, gets the gold answer and a rubric).
+3. Fill `eval/results.csv`: accuracy with 95 % range, hallucination rate, penalty score, McNemar's test for paired comparisons; Role B's recall@5 and Role C's Brier go in the same table.
+
+### Role E · Business & law: results → cost and go/no-go
+1. **Long-context baseline:** all documents in the prompt, no search; write `answers.jsonl` with `variant: "LC"` so Role D grades it like everything else.
+2. **Cost:** tokens from the final run's `answers.jsonl` × a paid-tier price from `business/cost_inputs.csv` = € per answer.
+3. EU AI Act, maturity/hype, `SOURCES.md`, slides.
+
+---
+
 ## How to start (for each role, day 1)
 
-1. Clone the repo, `uv sync`, `uv run python -m unittest discover tests`.
+1. Download the PDFs from the team Google Drive into `document/` (keep the file names), clone the repo, `uv sync`, `uv run python -m unittest discover tests`.
 2. Copy your example file, rename it (drop `.example`), and produce **two or three real rows by hand** before writing any code. That shows whether the format fits your idea.
 3. Commit your first real file on a branch, open a pull request, ask one teammate to check the format.
 4. Then automate it.

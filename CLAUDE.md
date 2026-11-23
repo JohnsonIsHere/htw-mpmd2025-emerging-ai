@@ -66,6 +66,7 @@ data/processed/chunks.jsonl   {chunk_id, doc, version, page, section, text, lang
 eval/questions.jsonl          {qid, question, lang, type, gold_answer, gold_pages, gold_section, author, frozen}
                               gold_pages = [[doc, pdf_page], ...]: pages, not chunk ids, so chunking can change
 eval/drafts/                  per-person question drafts before they are merged
+data/processed/embeddings_<model>.npy  one normalised vector per chunk (+ .ids.json, same order); no vector DB, numpy only
 runs/<exp>/retrieval.jsonl    {qid, query, method, ranked_chunk_ids, scores}
 runs/<exp>/answers.jsonl      {qid, answer, cited_chunk_ids, abstained, tokens_in, tokens_out, cost_eur}
 runs/<exp>/labels.csv         qid, variant, label, cited_page_supports_claim, note, labelled_by
