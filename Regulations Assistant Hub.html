@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Regulations Assistant Hub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet">
+<style>
+/* Plan: a team control room for a 17-day student project. Ink-blue neutrals, one teal accent,
+   semantic amber/red/green for gates and risk. Layout: sticky status header, tab bar, one view at a time. */
+:root{
+  --bg:#f4f6f8; --surface:#ffffff; --ink:#15202b; --muted:#5b6876; --line:#d9e0e7;
+  --accent:#0f7b74; --accent-soft:#e2f2f0; --gate:#b45309; --gate-soft:#fdf0e1;
+  --good:#2f7d3a; --good-soft:#e6f3e8; --crit:#b42318; --crit-soft:#fbe9e7;
+  --font-display:"Newsreader", Georgia, serif; --font-body:"IBM Plex Sans", system-ui, sans-serif; --font-mono:"IBM Plex Mono", ui-monospace, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0f151b; --surface:#161f28; --ink:#e6edf3; --muted:#9aa8b6; --line:#2a3642;
+    --accent:#4cc1b6; --accent-soft:#173634; --gate:#f0a54a; --gate-soft:#3a2a15;
+    --good:#6cc77a; --good-soft:#1b3320; --crit:#f2877c; --crit-soft:#3d1d1a; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0f151b; --surface:#161f28; --ink:#e6edf3; --muted:#9aa8b6; --line:#2a3642;
+  --accent:#4cc1b6; --accent-soft:#173634; --gate:#f0a54a; --gate-soft:#3a2a15;
+  --good:#6cc77a; --good-soft:#1b3320; --crit:#f2877c; --crit-soft:#3d1d1a; color-scheme: dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.55 var(--font-body)}
+a{color:var(--accent)}
+h1,h2,h3{text-wrap:balance;margin:0}
+h1{font:600 26px/1.2 var(--font-display)}
+h2{font:600 21px/1.25 var(--font-display);margin-bottom:6px}
+h3{font-size:15px;font-weight:600}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header{background:var(--surface);border-bottom:1px solid var(--line)}
+.top{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;justify-content:space-between;padding:20px 0 14px}
+.sub{color:var(--muted);font-size:13.5px;margin-top:4px}
+.stats{display:flex;gap:10px;flex-wrap:wrap}
+.stat{border:1px solid var(--line);border-radius:10px;padding:8px 12px;min-width:120px;background:var(--bg)}
+.stat b{display:block;font:600 20px/1.1 var(--font-body);font-variant-numeric:tabular-nums}
+.stat span{font-size:12px;color:var(--muted)}
+.stat.gate b{color:var(--gate)}
+nav{display:flex;gap:2px;overflow-x:auto;padding-top:2px}
+nav a{padding:10px 14px;text-decoration:none;color:var(--muted);font-weight:500;font-size:14px;border-bottom:2px solid transparent;white-space:nowrap}
+nav a[aria-current="page"]{color:var(--ink);border-bottom-color:var(--accent)}
+nav a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.rolebar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:14px 0 0}
+.rolebar label{font-size:13px;color:var(--muted)}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:4px 11px;font:500 13px var(--font-body);cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+main{padding:22px 0 60px}
+section.view{display:none}
+section.view.on{display:grid;gap:18px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px}
+.lead{color:var(--muted);max-width:70ch;margin:2px 0 0}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.tag{display:inline-block;font:500 11.5px var(--font-mono);padding:1px 7px;border-radius:6px;background:var(--accent-soft);color:var(--accent);vertical-align:1px}
+.tag.gate{background:var(--gate-soft);color:var(--gate)}
+.tag.crit{background:var(--crit-soft);color:var(--crit)}
+.tag.good{background:var(--good-soft);color:var(--good)}
+.tag.plain{background:var(--bg);color:var(--muted);border:1px solid var(--line)}
+.muted{color:var(--muted)}
+small{font-size:12.5px}
+/* timeline */
+.tl{overflow-x:auto}
+.tl-grid{position:relative;min-width:720px}
+.tl-head{display:grid;grid-template-columns:var(--lw) 1fr;font-size:12px;color:var(--muted)}
+.tl-days{display:grid;grid-template-columns:repeat(18,1fr)}
+.tl-days div{text-align:center;padding:4px 0;border-left:1px solid var(--line);font-variant-numeric:tabular-nums}
+.tl-days div.wk{color:var(--ink);font-weight:600}
+.tl-row{display:grid;grid-template-columns:var(--lw) 1fr;align-items:center;min-height:38px;border-top:1px solid var(--line)}
+.tl-row .nm{font-size:13.5px;padding-right:10px}
+.tl-track{position:relative;height:38px;display:grid;grid-template-columns:repeat(18,1fr)}
+.tl-track div.c{border-left:1px solid var(--line)}
+.bar{position:absolute;top:9px;height:20px;border-radius:10px;border:1.5px solid var(--accent);background:var(--accent-soft);cursor:pointer;font:500 12px var(--font-body);color:var(--ink);display:flex;align-items:center;padding:0 8px;white-space:nowrap;overflow:hidden}
+.bar[aria-pressed="true"]{background:var(--accent);color:var(--surface)}
+.dia{position:absolute;top:11px;width:16px;height:16px;transform:translateX(-8px) rotate(45deg);background:var(--muted);border-radius:2px}
+.dia.gate{background:var(--gate)}
+.dia.end{background:var(--crit)}
+.today{position:absolute;top:27px;bottom:0;width:0;border-left:2px dashed var(--crit);pointer-events:none}
+.tl-days div.now{color:var(--crit);font-weight:700}
+/* tasks */
+.phase-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:baseline}
+.prog{height:6px;border-radius:3px;background:var(--bg);border:1px solid var(--line);overflow:hidden;margin:10px 0 4px}
+.prog i{display:block;height:100%;background:var(--accent);width:0}
+ul.tasks{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:2px}
+ul.tasks li{display:flex;gap:10px;align-items:flex-start;padding:7px 6px;border-radius:8px}
+ul.tasks li:hover{background:var(--bg)}
+ul.tasks li.dim{opacity:.38}
+ul.tasks input{margin-top:3px;width:16px;height:16px;accent-color:var(--accent)}
+ul.tasks label{flex:1;cursor:pointer}
+ul.tasks li.done label{text-decoration:line-through;color:var(--muted)}
+.note{font-size:12.5px;color:var(--muted);border-left:3px solid var(--line);padding-left:10px}
+/* roles */
+.role{border:1px solid var(--line);border-radius:12px;padding:16px;background:var(--surface);display:grid;gap:8px;align-content:start}
+.role.hi{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.role .letter{font:600 13px var(--font-mono);width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent)}
+.role dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px 10px;font-size:13.5px}
+.role dt{color:var(--muted)}
+.role dd{margin:0}
+/* grading */
+.blocks{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:8px}
+.blk{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:10px 12px;text-align:left;cursor:pointer;font:inherit;color:inherit;display:grid;gap:4px}
+.blk b{font:600 22px/1 var(--font-display)}
+.blk span{font-size:13px}
+.blk[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
+.blk.hi{box-shadow:inset 0 -3px 0 var(--accent)}
+.detail{border-top:1px solid var(--line);margin-top:14px;padding-top:14px;display:grid;gap:10px}
+.ladder{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+.ladder div{border:1px solid var(--line);border-radius:8px;padding:8px;font-size:12.5px;background:var(--bg)}
+.ladder div b{display:block;font-size:13px}
+.ladder div.t2{border-color:var(--muted)}
+.ladder div.t4{border-color:var(--accent);background:var(--accent-soft)}
+.pages{display:grid;gap:6px}
+.pagebar{display:flex;height:36px;border-radius:8px;overflow:hidden;border:1px solid var(--line)}
+.pagebar div{display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;color:var(--ink);border-right:1px solid var(--surface);cursor:default;min-width:0;overflow:hidden;white-space:nowrap}
+.pA{background:color-mix(in srgb,var(--accent) 28%,var(--surface))}
+.pB{background:color-mix(in srgb,var(--accent) 45%,var(--surface))}
+.pC{background:color-mix(in srgb,var(--gate) 30%,var(--surface))}
+.pD{background:color-mix(in srgb,var(--good) 30%,var(--surface))}
+.pE{background:var(--bg)}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;color:var(--muted);font-weight:600}
+.tablewrap{overflow-x:auto}
+/* build */
+.arch{overflow-x:auto}
+.arch svg{min-width:680px;width:100%;height:auto;display:block}
+pre{font:12.5px/1.6 var(--font-mono);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px;overflow-x:auto;margin:0}
+/* calculator */
+.calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+.calc label{display:grid;gap:4px;font-size:12.5px;color:var(--muted)}
+.calc input{font:500 15px var(--font-body);padding:7px 9px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font-variant-numeric:tabular-nums}
+.result{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.result .stat b{font-size:22px}
+.pos{color:var(--good)} .neg{color:var(--crit)}
+.comp{display:flex;height:28px;border-radius:8px;overflow:hidden;border:1px solid var(--line);font-size:12px;font-weight:600}
+.comp div{display:flex;align-items:center;justify-content:center;color:var(--ink)}
+.btn{border:1px solid var(--accent);color:var(--accent);background:transparent;border-radius:8px;padding:6px 12px;font:500 13px var(--font-body);cursor:pointer;text-decoration:none;display:inline-block}
+.btn.solid{background:var(--accent);color:var(--surface)}
+@media (max-width:520px){.stat{min-width:0;flex:1}}
+@media (prefers-reduced-motion:no-preference){.prog i{transition:width .25s}}
+
+/* overview */
+.hero{display:grid;gap:10px;padding:26px;border-radius:14px;background:linear-gradient(0deg,var(--surface),var(--surface));border:1px solid var(--line)}
+.hero h2{font:600 30px/1.2 var(--font-display);max-width:36ch}
+.hero p{font-size:16px;color:var(--muted);max-width:62ch;margin:0}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.facts span{font-size:13px;border:1px solid var(--line);border-radius:999px;padding:4px 12px;background:var(--bg)}
+.flow{display:grid;grid-template-columns:1fr 40px 1.3fr 40px 1fr;align-items:stretch;gap:0}
+.flow .arrow{display:grid;place-items:center;color:var(--muted);font-size:22px}
+.fbox{border:1px solid var(--line);border-radius:12px;padding:16px;background:var(--surface);display:grid;gap:8px;align-content:start}
+.fbox .k{font:600 12px var(--font-body);letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.fbox h3{font-size:16px}
+.fbox p{margin:0;font-size:13.5px;color:var(--muted)}
+.pdfs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.pdf{border:1px solid var(--line);border-radius:6px;padding:6px 6px 8px;font-size:11.5px;background:var(--bg);position:relative;line-height:1.3}
+.pdf::before{content:"PDF · DE";display:block;font:600 10px var(--font-mono);color:var(--crit);margin-bottom:3px}
+.pdf.en::before{content:"PDF · EN";color:var(--accent)}
+.chat{border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:14px;display:grid;gap:10px}
+.msg{max-width:88%;padding:10px 12px;border-radius:12px;font-size:13.5px;line-height:1.45}
+.msg.q{justify-self:end;background:var(--accent);color:var(--surface);border-bottom-right-radius:4px}
+.msg.a{justify-self:start;background:var(--surface);border:1px solid var(--line);border-bottom-left-radius:4px}
+.msg.a.no{border-color:var(--gate)}
+.cite{display:inline-block;margin-top:6px;font:500 11.5px var(--font-mono);padding:2px 7px;border-radius:6px;background:var(--accent-soft);color:var(--accent)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.step{border:1px solid var(--line);border-radius:12px;padding:16px;background:var(--surface);display:grid;gap:6px;align-content:start}
+.step .num{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font:600 14px var(--font-body);background:var(--accent-soft);color:var(--accent)}
+.step.warn .num{background:var(--gate-soft);color:var(--gate)}
+.step p{margin:0;font-size:13.5px}
+.step small{color:var(--muted);font-family:var(--font-mono);font-size:11.5px}
+.prove{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.pq{border-radius:12px;padding:16px;border:1px solid var(--line);background:var(--surface);display:grid;gap:8px;align-content:start}
+.pq h3{font:600 18px/1.25 var(--font-display)}
+.pq .big{font:600 26px/1 var(--font-body);font-variant-numeric:tabular-nums}
+.pq p{margin:0;font-size:13.5px;color:var(--muted)}
+.dates{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:10px}
+.date{border:1px solid var(--line);border-left:4px solid var(--gate);border-radius:10px;padding:12px 14px;background:var(--surface)}
+.date.end{border-left-color:var(--crit)}
+.date b{display:block;font:600 20px/1.1 var(--font-body)}
+.date span{font-size:13px;color:var(--muted)}
+.roles5{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
+.r5{border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--surface);text-decoration:none;color:var(--ink);display:grid;gap:4px}
+.r5:hover{border-color:var(--accent)}
+.r5 b{font:600 13px var(--font-mono);color:var(--accent)}
+.r5 span{font-size:13px;color:var(--muted)}
+.illus{font:500 11px var(--font-mono);color:var(--gate)}
+@media (max-width:760px){.flow{grid-template-columns:1fr}.flow .arrow{transform:rotate(90deg);height:32px}}
+main.wrap{padding:22px 20px 60px}
+.calc{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))!important}
+.calc label{align-content:end;min-width:0}
+.calc input{width:100%;min-width:0}
+section.view.on > *, .card, .grid2 > *, .two > *{min-width:0}
+:root{--lw:170px}
+@media (max-width:520px){:root{--lw:110px}}
+@media (max-width:760px){nav{-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent)}}
+</style>
+</head>
+<body>
+<style>
+.explain{background:var(--accent-soft);border-radius:10px;padding:10px 14px;font-size:13.5px;color:var(--ink)}
+.explain b{color:var(--accent)}
+.rows{display:grid;gap:8px}
+.row7{display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:var(--surface)}
+.row7 .n{font:600 22px/1 var(--font-display);color:var(--accent);text-align:center}
+.row7 h3{font-size:14.5px}
+.row7 p{margin:2px 0 0;font-size:13px;color:var(--muted)}
+.row7 .who{display:grid;gap:4px;justify-items:end;font-size:12px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+.part{border:1px solid var(--line);border-radius:12px;padding:16px;background:var(--surface);display:grid;gap:6px;align-content:start}
+.part .big{font:600 15px var(--font-body)}
+.part.main{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.scale{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin-top:8px}
+.scale div{border-radius:8px;padding:8px;font-size:12.5px;background:var(--bg);border:1px solid var(--line);position:relative}
+.scale div b{display:block;font-size:16px}
+.scale .team{border-color:var(--muted)}
+.scale .you{border-color:var(--accent);background:var(--accent-soft)}
+.scale-key{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);margin-top:6px}
+.crit{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.crit div{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:var(--surface);display:grid;gap:4px;align-content:start}
+.crit div b{font:600 13px var(--font-mono);color:var(--accent)}
+.crit div h3{font-size:14.5px}
+.crit div p{margin:0;font-size:13px;color:var(--muted)}
+.crit div.must{border-color:var(--crit)}
+.crit div.must b{color:var(--crit)}
+.ev{border:1px solid var(--line);border-radius:12px;padding:14px;display:grid;gap:6px;background:var(--surface);align-content:start}
+.ev p{margin:0;font-size:13.5px}
+.ev .so{font-size:13px;border-top:1px dashed var(--line);padding-top:6px}
+.gloss{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px 16px;margin-top:8px}
+.gloss div{font-size:13.5px}
+.gloss b{display:block}
+details{border:1px solid var(--line);border-radius:10px;background:var(--surface);padding:0 14px}
+details summary{cursor:pointer;padding:12px 0;font-weight:600;font-size:14px}
+details[open]{padding-bottom:14px}
+.qcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.qcard{border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--surface);display:grid;gap:6px;align-content:start}
+.qcard h3{font-size:14.5px}
+.qcard p{margin:0;font-size:13px;color:var(--muted)}
+.qcard .vs{font-size:12.5px}
+.risk{border:1px solid var(--line);border-left:4px solid var(--gate);border-radius:10px;padding:12px 14px;background:var(--surface);display:grid;gap:4px}
+.risk.hi{border-left-color:var(--crit)}
+.risk h3{font-size:14px}
+.risk p{margin:0;font-size:13px;color:var(--muted)}
+.law{display:grid;gap:10px}
+.law div{display:grid;grid-template-columns:200px 1fr;gap:12px;border-bottom:1px solid var(--line);padding-bottom:10px;font-size:13.5px}
+.law div:last-child{border-bottom:0}
+.law h3{font-size:14px}
+.law p{margin:0}
+.law .short{font-weight:600;color:var(--good)}
+@media (max-width:620px){.law div{grid-template-columns:1fr}.row7{grid-template-columns:36px 1fr}.row7 .who{grid-column:2;justify-items:start}}
+</style>
+<header>
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h1>HTW Regulations Assistant</h1>
+        <div class="sub">Team hub for our MPMD 3.4 case study: an AI that answers exam-rule questions, and a test of how often it is wrong</div>
+      </div>
+      <div class="stats" aria-live="polite">
+        <div class="stat"><b id="daysLeft">–</b><span>days until hand-in (28 Nov)</span></div>
+        <div class="stat gate"><b id="nextGate">–</b><span id="nextGateLbl">next deadline</span></div>
+      </div>
+    </div>
+    <nav aria-label="Sections" id="tabs">
+      <a href="#overview">Overview</a>
+      <a href="#plan">Plan</a>
+      <a href="#roles">Roles</a>
+      <a href="#grading">How we're graded</a>
+      <a href="#background">Background</a>
+      <a href="#testing">How we test</a>
+      <a href="#cost">Cost and law</a>
+      <a href="#risks">Risks and to-dos</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+<!-- OVERVIEW -->
+<section class="view" id="v-overview">
+  <div class="hero">
+    <span class="tag" style="justify-self:start">Start here</span>
+    <h2>We build an AI assistant that answers HTW exam-rule questions, and we measure when it gets them wrong.</h2>
+    <p>Students ask in plain English or German. The assistant finds the rule in HTW's official regulations, answers with the exact page, and says "not in the documents" when it cannot know. Our real result is the measurement: how often it is right, how often it makes things up, and what each answer costs.</p>
+    <div class="facts"><span>MPMD 3.4 Emerging Technologies and AI</span><span>Team of 5</span><span>Hand-in 28 Nov 2026</span><span>Technology: RAG (retrieval-augmented generation)</span></div>
+  </div>
+
+  <div class="card">
+    <h2>The problem</h2>
+    <p class="lead">An English-taught programme, with rules written in legal German.</p>
+    <div class="flow" style="margin-top:14px">
+      <div class="fbox"><span class="k">Who</span><h3>MPMD students</h3><p>Taught in English, many do not read German. They need to know: how many retakes, what to do when sick, when to register the thesis.</p></div>
+      <div class="arrow" aria-hidden="true">→</div>
+      <div class="fbox"><span class="k">Where the answer is</span><h3>6 official PDFs that refer to each other</h3>
+        <div class="pdfs">
+          <div class="pdf">General exam rules (RStPO)</div><div class="pdf en">RStPO, English</div><div class="pdf">MPMD rules 2019</div>
+          <div class="pdf">Amendment 2022</div><div class="pdf">Admission rules</div><div class="pdf en">Module handbook</div>
+        </div>
+        <p>Only the German texts are binding. One answer can need three documents and the newest version.</p></div>
+      <div class="arrow" aria-hidden="true">→</div>
+      <div class="fbox"><span class="k">What happens today</span><h3>Guessing, or an email to the office</h3><p>Students misread a rule, or the programme office answers the same questions again and again.</p></div>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <h2>What we build</h2>
+      <p class="lead">A question box that only answers from the regulations, and shows where.</p>
+      <div class="chat" style="margin-top:12px" aria-label="Example conversation">
+        <span class="illus">Illustration of the target behaviour, not real output yet</span>
+        <div class="msg q">How many times can I retake a failed exam?</div>
+        <div class="msg a">The answer, in one or two sentences, taken only from the regulations.<br><span class="cite">source: RStPO · § … · page …</span></div>
+        <div class="msg q">When is the exam for MPMD 3.4 this semester?</div>
+        <div class="msg a no">This is not in the regulations, so I can't answer it. Please check the exam schedule or ask the programme office.</div>
+      </div>
+    </div>
+    <div class="card">
+      <h2>How it works, in three steps</h2>
+      <div class="steps" style="margin-top:12px;grid-template-columns:1fr">
+        <div class="step"><div class="num">1</div><h3>Find</h3><p>Search the 6 documents for the passages that match the question, in English or German.</p><small>keyword + vector search, reranking</small></div>
+        <div class="step"><div class="num">2</div><h3>Answer</h3><p>Write the answer only from those passages, with the document and page.</p><small>grounded generation with citations</small></div>
+        <div class="step warn"><div class="num">3</div><h3>Or refuse</h3><p>If nothing found supports an answer, say so instead of guessing.</p><small>abstention</small></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>What we will prove, with 50 test questions</h2>
+    <p class="lead">We write 50 real questions with known answers (10 of them have no answer in the documents) and test our assistant against two simpler versions.</p>
+    <div class="prove" style="margin-top:14px">
+      <div class="pq"><span class="tag">accuracy</span><h3>Is it right?</h3><div class="big">17–33%</div><p>That is how often professional legal AI tools made things up in a 2025 study. We measure our own rate, so we know if ours is safer.</p></div>
+      <div class="pq"><span class="tag gate">safety</span><h3>Does it know when to stop?</h3><div class="big">8 of 10</div><p>Our target: refuse at least 8 of the 10 questions that have no answer in the documents, without refusing the ones that do.</p></div>
+      <div class="pq"><span class="tag good">value</span><h3>Is it worth paying for?</h3><div class="big">€ per answer</div><p>We log the cost of every answer and compare it with the staff time an email costs the programme office.</p></div>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <h2>Why it counts as emerging AI</h2>
+      <ul style="margin:8px 0 0;padding-left:18px;display:grid;gap:6px;font-size:14px">
+        <li>RAG is becoming the standard way companies build AI assistants on their own documents.</li>
+        <li>It still makes things up, especially in legal text, and nobody agrees yet on how to measure that.</li>
+        <li>A newer alternative, putting all documents straight into the prompt, competes with it: we test that too.</li>
+      </ul>
+      <p style="margin:12px 0 0"><a href="#background">See the background facts →</a></p>
+    </div>
+    <div class="card">
+      <h2>Three dates that matter</h2>
+      <div class="dates" style="margin-top:10px">
+        <div class="date"><b>17 Nov</b><span>50 test questions locked, no more edits</span></div>
+        <div class="date"><b>22 Nov</b><span>All results locked, no more test runs</span></div>
+        <div class="date end"><b>28 Nov</b><span>Everything handed in, 23:59</span></div>
+      </div>
+      <p style="margin:12px 0 0"><a href="#plan">See the full timeline and tasks →</a></p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Where you fit</h2>
+    <p class="lead">Each of us owns one part and tests two or more ways of doing it. Your own 3-page report on that part is your grade.</p>
+    <div class="roles5" style="margin-top:12px">
+      <a class="r5" href="#roles"><b>A</b>Data<span>Turn the PDFs into searchable pieces</span></a>
+      <a class="r5" href="#roles"><b>B</b>Search<span>Find the right passage</span></a>
+      <a class="r5" href="#roles"><b>C</b>Answers<span>Answer with a page, or refuse</span></a>
+      <a class="r5" href="#roles"><b>D</b>Testing<span>Build the 50 questions, score the results</span></a>
+      <a class="r5" href="#roles"><b>E</b>Business and law<span>Hype, cost, AI Act</span></a>
+    </div>
+    <p style="margin:12px 0 0"><a href="#grading">How we're graded →</a></p>
+  </div>
+</section>
+
+
+
+<!-- PLAN -->
+<section class="view" id="v-plan">
+  <div class="card">
+    <h2>17 days, two internal deadlines</h2>
+    <p class="lead">We stop testing on 22 Nov so the last six days go to writing. Two internal deadlines protect our results: the test questions are locked on 17 Nov, before we tune anything, and the results are locked on 22 Nov, before anyone writes. Click a bar to see that phase's tasks.</p>
+    <div class="tl" style="margin-top:14px"><div class="tl-grid" id="timeline"></div></div>
+    <p class="note" style="margin-top:12px">Diamonds: grey = meeting or review, orange = internal deadline, red = hand-in. The dashed red line marks today.</p>
+  </div>
+  <div class="card" id="phaseCard"></div>
+  <p class="note">Your ticks are saved only in your own browser, so teammates don't see them. For shared status, use the <a href="https://claude.ai/artifact/QwzuNymFMoankMj5PbucUU">team doc</a>.</p>
+</section>
+
+<!-- ROLES -->
+<section class="view" id="v-roles">
+  <div class="card">
+    <h2>Five roles, one part each</h2>
+    <p class="lead">Each of us owns one part and tries at least two ways of doing it, because the grade comes from your own results. Commit your own work under your own name: the professor checks who did what against the git history.</p>
+  </div>
+  <div class="grid3" id="roleCards"></div>
+  <div class="card">
+    <h3>Everyone also does this</h3>
+    <ul class="tasks" style="margin-top:6px">
+      <li><span class="tag plain">all</span><span>Write 10 test questions (8 the documents can answer, 2 they can't) from your own part of the documents</span></li>
+      <li><span class="tag plain">all</span><span>Keep a short diary in <code>logs/&lt;your name&gt;.md</code>: what you tried, what failed, what you changed. It becomes your report material</span></li>
+      <li><span class="tag plain">all</span><span>Note every source in <code>SOURCES.md</code> and every use of an AI tool in <code>AI_USE_LOG.md</code></span></li>
+      <li><span class="tag plain">all</span><span>Present your own part, about 3 to 4 minutes</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- GRADING -->
+<section class="view" id="v-grading">
+  <div class="explain"><b>What this tab is for:</b> what the professor checks, and how each of us gets the best grade.</div>
+  <div class="card">
+    <h2>Two things are checked, but only one is graded</h2>
+    <div class="two" style="margin-top:12px">
+      <div class="part"><span class="tag plain" style="justify-self:start">not graded, but required</span><div class="big">The 20-minute team presentation</div><p style="margin:0;font-size:13.5px">It has to cover 7 topics (below). Everyone presents. If we skip a topic, the professor asks the person closest to it in their private talk.</p></div>
+      <div class="part main"><span class="tag" style="justify-self:start">this is your grade</span><div class="big">Your own 3-page report, then a 15-minute talk</div><p style="margin:0;font-size:13.5px">You write about your own part, alone. In the talk you present it and answer questions, so the professor can confirm the work is yours.</p></div>
+    </div>
+  </div>
+  <div class="card">
+    <h2>The scale: 0 to 4</h2>
+    <p class="lead">Every topic and every report criterion is scored on the same scale.</p>
+    <div class="scale">
+      <div><b>0</b>missing</div>
+      <div><b>1</b>only mentioned</div>
+      <div class="team"><b>2</b>described correctly</div>
+      <div><b>3</b>explained why, with evidence</div>
+      <div class="you"><b>4</b>own results, trade-offs and limits</div>
+    </div>
+    <div class="scale-key"><span>Grey border: the team needs at least 2 on every topic</span><span>Teal: your own part should reach 3 or 4</span></div>
+  </div>
+  <div class="card">
+    <h2>The 7 topics the presentation must cover</h2>
+    <p class="lead">In plain words, with who covers each one and where our answer is.</p>
+    <div class="rows" style="margin-top:12px" id="blockRows"></div>
+  </div>
+  <div class="card">
+    <h2>How your report is scored</h2>
+    <p class="lead">Four questions, each scored 0 to 4. Your grade is the average. If B is below 2, the work does not count at all.</p>
+    <div class="crit" style="margin-top:12px">
+      <div><b>A · Contribution</b><h3>Is it clear what you did?</h3><p>Name one bounded part. It must match the contribution map and your commits. Don't claim team work as yours.</p></div>
+      <div class="must"><b>B · Understanding · must pass</b><h3>Do you understand how it works?</h3><p>Including any code an AI tool wrote for you. A reader should follow without seeing the code.</p></div>
+      <div><b>C · Judgement</b><h3>Can you explain your choices?</h3><p>Why this way, what else you tried, what went wrong, where it stops working.</p></div>
+      <div><b>D · Transfer</b><h3>Do you link it to the lecture?</h3><p>Connect your part to at least three course ideas: maturity, the AI task, method, evaluation, cost, regulation, reliability.</p></div>
+    </div>
+  </div>
+  <div class="grid2">
+    <div class="card pages">
+      <h3>A good way to fill the 3 pages</h3>
+      <div class="pagebar" aria-label="Page budget">
+        <div class="pA" style="flex:1" title="1/4 page">A</div>
+        <div class="pB" style="flex:3" title="3/4 page">B · how it works</div>
+        <div class="pC" style="flex:3" title="3/4 page">C · tried + results</div>
+        <div class="pC" style="flex:2" title="1/2 page">C · limits</div>
+        <div class="pD" style="flex:2" title="1/2 page">D · lecture</div>
+        <div class="pE" style="flex:1" title="1/4 page">next</div>
+      </div>
+      <ol style="margin:8px 0 0;padding-left:20px;font-size:13.5px;display:grid;gap:3px">
+        <li>What my part was, in one paragraph <span class="muted">(¼ page)</span></li>
+        <li>How it works, including AI-generated parts <span class="muted">(¾)</span></li>
+        <li>What I tried and what came out, with my numbers <span class="muted">(¾)</span></li>
+        <li>What went wrong, and the limits <span class="muted">(½)</span></li>
+        <li>How it connects to the lecture <span class="muted">(½)</span></li>
+        <li>What I'd change, plus one line on AI tools used <span class="muted">(¼)</span></li>
+      </ol>
+      <p class="note" style="margin-top:8px">The professor knows the methods: name each one in a sentence with a citation, don't explain textbook basics.</p>
+    </div>
+    <div class="card">
+      <h3>The 15-minute talk</h3>
+      <div class="comp" style="margin:10px 0" aria-label="Talk minutes">
+        <div style="flex:3;background:var(--accent-soft)">you present</div>
+        <div style="flex:7;background:color-mix(in srgb,var(--accent) 35%,var(--surface))">deep questions on your part</div>
+        <div style="flex:3;background:var(--gate-soft)">lecture links</div>
+        <div style="flex:2;background:var(--bg)">close</div>
+      </div>
+      <ul style="margin:0;padding-left:18px;font-size:13.5px;display:grid;gap:4px">
+        <li>Bring your laptop with the repo open; he may open any file</li>
+        <li>Be able to explain any line, including AI-written ones</li>
+        <li>Know what the AI tool wrote and what you changed</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- BACKGROUND -->
+<section class="view" id="v-background">
+  <div class="explain"><b>What this tab is for:</b> the facts behind our idea, for the "what is it", "how mature is it" and "is it new" parts of the presentation.</div>
+  <div class="card">
+    <h2>Words we use</h2>
+    <div class="gloss">
+      <div><b>RAG (retrieval-augmented generation)</b>The AI first looks up passages in our documents, then writes its answer from them.</div>
+      <div><b>Hallucination</b>The AI states something the documents don't say, as if it were true.</div>
+      <div><b>Refusal (abstention)</b>The AI says "this is not in the documents" instead of guessing.</div>
+      <div><b>Test set (eval set)</b>50 questions with known correct answers that we use to score the AI.</div>
+      <div><b>Baseline</b>A simpler version we compare against, to show our choices make a difference.</div>
+      <div><b>TRL</b>Technology Readiness Level: 1 = an idea, 9 = proven in everyday use.</div>
+    </div>
+  </div>
+  <div class="card">
+    <h2>What existing studies tell us</h2>
+    <p class="lead">Short version: answering student questions automatically is useful, but AI over legal text still makes things up often. That is why testing is the heart of our project.</p>
+    <div class="grid2" style="margin-top:12px" id="evidence"></div>
+  </div>
+  <div class="grid2">
+    <div class="card">
+      <h3>How mature is it?</h3>
+      <p class="muted" style="margin:4px 0 0;font-size:13.5px">On the readiness scale from 1 (idea) to 9 (in everyday use):</p>
+      <div style="display:grid;grid-template-columns:repeat(9,1fr);gap:3px;margin-top:10px" aria-label="TRL 1 to 9">
+        <div class="trl">1</div><div class="trl">2</div><div class="trl">3</div><div class="trl us">4</div><div class="trl">5</div><div class="trl">6</div><div class="trl rag">7</div><div class="trl rag">8</div><div class="trl rag">9</div>
+      </div>
+      <ul style="margin:10px 0 0;padding-left:18px;font-size:13.5px;display:grid;gap:4px">
+        <li><span class="tag good">7–9</span> RAG in general: companies already sell it</li>
+        <li><span class="tag">4</span> Our prototype: tested in the lab, on our own questions</li>
+        <li>Hype: AI chatbots are past their peak hype (Gartner 2025); RAG is moving into real, everyday use</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Why it counts as "emerging"</h3>
+      <p class="muted" style="margin:4px 0 8px;font-size:13.5px">The course uses five checks:</p>
+      <div style="display:grid;gap:7px;font-size:13.5px">
+        <div><b>New?</b> <span class="muted">Better search, citations and refusals are recent improvements</span></div>
+        <div><b>Growing?</b> <span class="muted">Becoming the standard way to build AI on company documents</span></div>
+        <div><b>Settling into one approach?</b> <span class="muted">The method yes, the way to test it not yet</span></div>
+        <div><b>Big impact?</b> <span class="muted">Every organisation with a rulebook has this problem</span></div>
+        <div><b>Still uncertain?</b> <span class="muted">Yes: it still makes things up, which is what we measure</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <h2>Our documents</h2>
+    <p class="lead">Six public HTW files. Role A still has to open each link and check it is the version in force.</p>
+    <div class="tablewrap" style="margin-top:10px"><table>
+      <thead><tr><th>Document</th><th>Language</th><th>Why it's useful for testing</th><th>Status</th></tr></thead>
+      <tbody id="docs"></tbody>
+    </table></div>
+    <p class="note" style="margin-top:10px">To check: do we fall under the MPMD rules or the separate eMPMD rules? (Our Moodle is on empmd.htw-berlin.de.)</p>
+  </div>
+</section>
+
+<!-- TESTING -->
+<section class="view" id="v-testing">
+  <div class="explain"><b>What this tab is for:</b> how the system is built, and how we prove whether it works.</div>
+  <div class="card">
+    <h2>How the pieces connect</h2>
+    <p class="lead">Top row: we prepare the documents once. Middle row: what happens for each question. Bottom row: how we score it. The highlighted box is the hardest part.</p>
+    <div class="arch" style="margin-top:12px"><svg viewBox="0 0 760 330" role="img" aria-label="Architecture: index, query and evaluation paths with owners">
+        <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs>
+        <g font-family="IBM Plex Sans, system-ui, sans-serif" font-size="12" fill="var(--muted)" font-weight="600">
+          <text x="36" y="26">OFFLINE, ONCE</text><text x="36" y="134">PER QUESTION</text><text x="36" y="242">EVALUATION</text>
+        </g>
+        <g fill="none" stroke="var(--muted)" stroke-width="1.25">
+          <path d="M236 64H280" marker-end="url(#ar)"/><path d="M480 64H524" marker-end="url(#ar)"/>
+          <path d="M624 92V116H380V144" marker-end="url(#ar)"/>
+          <path d="M236 172H280" marker-end="url(#ar)"/><path d="M480 172H524" marker-end="url(#ar)"/>
+          <path d="M136 252V200" marker-end="url(#ar)"/><path d="M624 200V252" marker-end="url(#ar)"/>
+          <path d="M236 280H280" marker-end="url(#ar)"/><path d="M480 280H524" marker-end="url(#ar)"/>
+        </g>
+        <g font-family="IBM Plex Sans, system-ui, sans-serif" font-size="11.5" fill="var(--muted)">
+          <text x="502" y="110" text-anchor="middle">search the index</text><text x="146" y="230">questions</text><text x="614" y="230" text-anchor="end">answers to judge</text>
+        </g>
+        <g font-family="IBM Plex Sans, system-ui, sans-serif" text-anchor="middle">
+          <rect x="36" y="36" width="200" height="56" rx="8" fill="var(--surface)" stroke="var(--line)" stroke-width="1.25"/><text x="136" y="60" font-size="13.5" font-weight="600" fill="var(--ink)">Regulation PDFs</text><text x="136" y="78" font-size="11.5" fill="var(--muted)">6 files, German + English</text>
+          <rect x="280" y="36" width="200" height="56" rx="8" fill="var(--surface)" stroke="var(--line)" stroke-width="1.25"/><text x="380" y="60" font-size="13.5" font-weight="600" fill="var(--ink)">Parse and chunk</text><text x="380" y="78" font-size="11.5" fill="var(--muted)">Role A · chunks.jsonl</text>
+          <rect x="524" y="36" width="200" height="56" rx="8" fill="var(--surface)" stroke="var(--line)" stroke-width="1.25"/><text x="624" y="60" font-size="13.5" font-weight="600" fill="var(--ink)">Keyword + vector index</text><text x="624" y="78" font-size="11.5" fill="var(--muted)">Role B · BM25 + embeddings</text>
+          <rect x="36" y="144" width="200" height="56" rx="8" fill="var(--surface)" stroke="var(--line)" stroke-width="1.25"/><text x="136" y="168" font-size="13.5" font-weight="600" fill="var(--ink)">Student question</text><text x="136" y="186" font-size="11.5" fill="var(--muted)">English or German</text>
+          <rect x="280" y="144" width="200" height="56" rx="8" fill="var(--surface)" stroke="var(--line)" stroke-width="1.25"/><text x="380" y="168" font-size="13.5" font-weight="600" fill="var(--ink)">Hybrid search + rerank</text><text x="380" y="186" font-size="11.5" fill="var(--muted)">Role B · top passages</text>
+          <rect x="524" y="144" width="200" height="56" rx="8" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/><text x="624" y="168" font-size="13.5" font-weight="600" fill="var(--ink)">Answer or refuse</text><text x="624" y="186" font-size="11.5" fill="var(--ink)">Role C · cites the page</text>
+          <rect x="36" y="252" width="200" height="56" rx="8" fill="var(--surface)" stroke="var(--line)" stroke-width="1.25"/><text x="136" y="276" font-size="13.5" font-weight="600" fill="var(--ink)">50 frozen questions</text><text x="136" y="294" font-size="11.5" fill="var(--muted)">Role D · gold answers</text>
+          <rect x="280" y="252" width="200" height="56" rx="8" fill="var(--surface)" stroke="var(--line)" stroke-width="1.25"/><text x="380" y="276" font-size="13.5" font-weight="600" fill="var(--ink)">Long-context baseline</text><text x="380" y="294" font-size="11.5" fill="var(--muted)">Role E · no retrieval</text>
+          <rect x="524" y="252" width="200" height="56" rx="8" fill="var(--surface)" stroke="var(--line)" stroke-width="1.25"/><text x="624" y="276" font-size="13.5" font-weight="600" fill="var(--ink)">Judge + human labels</text><text x="624" y="294" font-size="11.5" fill="var(--muted)">Role D · metrics + cost</text>
+        </g>
+      </svg></div>
+  </div>
+  <div class="card">
+    <h2>Five questions our tests answer</h2>
+    <p class="lead">Each is a bet we test. If one fails, that is still a valid result to report.</p>
+    <div class="qcards" style="margin-top:12px" id="goals"></div>
+  </div>
+  <div class="grid2">
+    <div class="card">
+      <h3>The 50 test questions</h3>
+      <div class="comp" style="margin:12px 0 8px" aria-label="Test set mix">
+        <div style="flex:30;background:var(--accent-soft)">30 simple</div>
+        <div style="flex:10;background:var(--gate-soft)">10 tricky</div>
+        <div style="flex:10;background:var(--crit-soft)">10 no answer</div>
+      </div>
+      <ul style="margin:0;padding-left:18px;font-size:13.5px;display:grid;gap:4px">
+        <li><b>Simple:</b> the answer is in one place</li>
+        <li><b>Tricky:</b> needs two documents, or the newest version of a rule</li>
+        <li><b>No answer:</b> not in the documents, so the AI must refuse</li>
+        <li>About 15 are asked in German. Each of us writes 10</li>
+        <li>Locked on 17 Nov, no more edits. For tuning we use 15 separate practice questions</li>
+      </ul>
+      <p class="note" style="margin-top:10px"><b>We count it as a hallucination when</b> the answer says something its sources don't support, cites an outdated rule, or answers a question that has no answer in the documents.</p>
+    </div>
+    <div class="card">
+      <h3>50 questions give approximate results</h3>
+      <p class="muted" style="margin:4px 0 8px;font-size:13.5px">If we measure a rate, the true value lies in a range. Move the sliders to see how wide.</p>
+      <div class="calc">
+        <label for="ciP">We measure: <b id="ciPv">50%</b><input id="ciP" type="range" min="0" max="100" value="50"></label>
+        <label for="ciN">Number of questions: <b id="ciNv">50</b><input id="ciN" type="range" min="10" max="200" step="5" value="50"></label>
+      </div>
+      <div class="result"><div class="stat"><b id="ciOut">36% to 64%</b><span>likely true range (95%)</span></div></div>
+      <p class="note" style="margin-top:10px">So we only say "A beats B" when the ranges don't overlap much, and we report the ranges.</p>
+    </div>
+  </div>
+  <div class="card">
+    <h3>Ideas we decided against</h3>
+    <div class="tablewrap" style="margin-top:6px"><table><tbody>
+      <tr><td><b>Train our own model on the rules</b></td><td>Too little data, it can't show its source, and it would need retraining for every rule change</td></tr>
+      <tr><td><b>A normal chatbot with no document search</b></td><td>No source to check, and the highest risk of made-up answers</td></tr>
+      <tr><td><b>Paste all documents into the prompt</b></td><td>Not rejected: we test it as a comparison, for accuracy and cost</td></tr>
+      <tr><td><b>Answers without sources</b></td><td>Students couldn't check them, and we couldn't measure faithfulness</td></tr>
+    </tbody></table></div>
+  </div>
+  <details>
+    <summary>For the builders: file formats and tools</summary>
+    <pre>data/processed/chunks.jsonl  {chunk_id, doc, version, page, section, text, lang}
+eval/questions.jsonl         {qid, question, lang, type, gold_answer,
+                              gold_chunk_ids, author}
+runs/&lt;exp&gt;/retrieval.jsonl   {qid, ranked_chunk_ids, scores}
+runs/&lt;exp&gt;/answers.jsonl     {qid, answer, cited_chunk_ids, abstained,
+                              tokens_in, tokens_out, cost_eur}
+runs/&lt;exp&gt;/config.yaml       every setting needed to rerun</pre>
+    <p style="font-size:13.5px;margin:10px 0 0">Python, PyMuPDF or Docling for the PDFs, rank_bm25 for keyword search, a multilingual embedding model and reranker, FAISS or numpy, one LLM API. No heavy framework, so every line can be explained in the talk.</p>
+  </details>
+</section>
+
+<!-- COST -->
+<section class="view" id="v-cost">
+  <div class="explain"><b>What this tab is for:</b> would HTW pay for this, and is it allowed under EU law?</div>
+  <div class="card">
+    <h2>Would it pay off? Try the numbers</h2>
+    <p class="lead">These are <b>made-up example values</b> to show how the calculation works. Role E replaces them with real numbers from the programme office and from our test runs.</p>
+    <div class="calc" style="margin-top:14px">
+      <label for="q">Questions students ask per month<input id="q" type="number" min="0" value="400"></label>
+      <label for="d">Of those, % that would otherwise become an email<input id="d" type="number" min="0" max="100" value="50"></label>
+      <label for="m">Minutes staff spend answering one email<input id="m" type="number" min="0" value="10"></label>
+      <label for="w">Staff cost per hour (EUR)<input id="w" type="number" min="0" value="35"></label>
+      <label for="c">AI cost per answer (EUR)<input id="c" type="number" min="0" step="0.001" value="0.01"></label>
+      <label for="f">Fixed cost per month, e.g. hosting (EUR)<input id="f" type="number" min="0" value="50"></label>
+    </div>
+    <div class="result">
+      <div class="stat"><b id="rHours">–</b><span>staff hours freed per month</span></div>
+      <div class="stat"><b id="rSaved">–</b><span>worth of that time</span></div>
+      <div class="stat"><b id="rRun">–</b><span>what the AI costs</span></div>
+      <div class="stat"><b id="rNet">–</b><span>saving per month</span></div>
+    </div>
+    <p class="note" style="margin-top:12px">Not counted: fewer student mistakes and answers at any hour. Those are real benefits but hard to price.</p>
+  </div>
+  <div class="card">
+    <h2>Is it allowed? The EU AI Act in five questions</h2>
+    <div class="law" style="margin-top:12px">
+      <div><h3>Is it "high-risk"?</h3><p><span class="short">Most likely not.</span> In education, the Act treats as high-risk only AI that decides admission, grades work, judges a student's level, or watches for cheating. Ours only gives information and decides nothing. Because it is close to education, Role E has to write this argument out carefully.</p></div>
+      <div><h3>What must we do anyway?</h3><p>Tell users clearly that they are talking to an AI (Article 50).</p></div>
+      <div><h3>Who is responsible?</h3><p>If HTW builds it, HTW is the "provider" and the "deployer" (the one using it). If HTW buys it, HTW is only the deployer. The company behind the language model has its own duties.</p></div>
+      <div><h3>When do the strict rules start?</h3><p>The rules for high-risk AI were postponed from Aug 2026 to Dec 2027. That doesn't affect us if we are not high-risk.</p></div>
+      <div><h3>What about data protection?</h3><p>The documents have no personal data, but students might type some into a question. Saved questions need a deletion rule.</p></div>
+    </div>
+  </div>
+  <div class="card">
+    <h2>We recommend HTW use it only if all of these hold</h2>
+    <p class="lead">We agree on these before we see our results, so we can't bend them afterwards.</p>
+    <ul class="tasks" id="gonogo" style="margin-top:8px"></ul>
+    <p class="note" style="margin-top:10px">If one fails, our honest answer is: not ready for students, maybe useful for staff as a drafting help.</p>
+  </div>
+</section>
+
+<!-- RISKS -->
+<section class="view" id="v-risks">
+  <div class="explain"><b>What this tab is for:</b> what could go wrong, what we still need to find out, and what we hand in.</div>
+  <div class="card">
+    <h2>What could go wrong</h2>
+    <p class="lead">The biggest risk is time: if the test questions are late, everything after them is late too.</p>
+    <div class="grid2" style="margin-top:12px">
+      <div class="risk hi"><h3>Test questions late, or tuned on</h3><p>Our results wouldn't be believable. → Lock them on 17 Nov; tune only on the practice questions.</p></div>
+      <div class="risk hi"><h3>Nobody can explain the AI-written code</h3><p>It isn't credited in the talk. → Keep code short; walk through your files before 27 Nov.</p></div>
+      <div class="risk hi"><h3>Unclear who did what</h3><p>Hurts criterion A for everyone. → Own commits, own diary, contribution map from git.</p></div>
+      <div class="risk"><h3>PDFs come out messy</h3><p>Wrong passages, wrong page numbers. → Role A checks sample pages by hand on day 1.</p></div>
+      <div class="risk"><h3>Presentation is before 28 Nov</h3><p>Slides and repo due earlier. → Ask the professor on 16 Nov and replan the same day.</p></div>
+      <div class="risk"><h3>AI budget runs out</h3><p>Tests cut short. → Track cost per run; use a cheap model while building.</p></div>
+    </div>
+  </div>
+  <div class="grid2">
+    <div class="card">
+      <h3>Still to find out</h3>
+      <ul class="tasks" id="openq" style="margin-top:6px"></ul>
+    </div>
+    <div class="card">
+      <h3>What we hand in (by 28 Nov at the latest)</h3>
+      <div class="tablewrap"><table><tbody>
+        <tr><td>Slides as PDF</td><td class="muted">E collects, everyone makes their own</td></tr>
+        <tr><td>Your 3-page report, PDF with your name</td><td class="muted">each of us</td></tr>
+        <tr><td>One page: who did what (contribution map)</td><td class="muted">D</td></tr>
+        <tr><td>Code repo with README, AI-use log, test questions, results</td><td class="muted">B and D</td></tr>
+        <tr><td>Source list, each source graded for reliability</td><td class="muted">E</td></tr>
+      </tbody></table></div>
+    </div>
+  </div>
+  <div class="card">
+    <h2>Sources</h2>
+    <p class="lead">Graded by how much we can trust them: <span class="tag good">A</span> official or peer-reviewed, <span class="tag">B</span> reputable press or analysis, <span class="tag gate">C</span> company blog, use only as a pointer. Open and check a source before citing it.</p>
+    <div class="tablewrap" style="margin-top:10px"><table>
+      <thead><tr><th>Trust</th><th>Source</th><th>What we use it for</th></tr></thead>
+      <tbody id="srcs"></tbody>
+    </table></div>
+    <details style="margin-top:12px"><summary>Method references to add (check each before citing)</summary>
+      <p style="font-size:13.5px;margin:0">RAG (Lewis et al. 2020), BM25 (Robertson and Zaragoza 2009), dense retrieval (Karpukhin et al. 2020), reciprocal rank fusion (Cormack et al. 2009), cross-encoder reranking (Nogueira and Cho 2019), LLM-as-judge (Zheng et al. 2023), RAGAS (Es et al. 2023), Lost in the Middle (Liu et al. 2023), calibration (Guo et al. 2017).</p>
+    </details>
+  </div>
+</section>
+</main>
+
+<style>
+.trl{text-align:center;font:500 12px var(--font-mono);padding:5px 0;border-radius:5px;background:var(--bg);border:1px solid var(--line);color:var(--muted)}
+.trl.us{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+.trl.rag{background:var(--good-soft);border-color:var(--good);color:var(--good)}
+</style>
+
+<script>
+(function(){
+  var store = {
+    get: function(k, d){ try { var v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch(e){ return d; } },
+    set: function(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} }
+  };
+  var ROLES = {
+    A:{short:'Data', name:'Data: turn the PDFs into searchable pieces', owns:'Reading the PDFs, cleaning the text, cutting it into passages with document, version and page', exp:'Two or more ways of cutting the text (fixed length vs by section): which finds the right passage more often?', topics:'3, 4', also:'the data folder'},
+    B:{short:'Search', name:'Search: find the right passage', owns:'Keyword search, meaning-based search, combining them, re-sorting the best hits', exp:'Keyword only vs meaning-based vs combined vs combined + re-sorting; English vs German questions', topics:'4', also:'README and repo structure'},
+    C:{short:'Answers', name:'Answers: reply with a source, or refuse', owns:'The instructions to the AI, how it cites, when it says "not in the documents"', exp:'Different instructions and refusal rules: which makes things up least, while still answering?', topics:'3, 5', also:'"ideas we decided against", with A'},
+    D:{short:'Testing', name:'Testing: the 50 questions and the scores', owns:'The test questions, scoring, checking answers by hand and with an AI judge', exp:'Does an AI judge agree with our own hand checks? Where is it biased?', topics:'5', also:'AI-use log, contribution map'},
+    E:{short:'Business and law', name:'Business and law: hype, cost, AI Act', owns:'How mature and hyped the technology is, what it costs, what the law says', exp:'Paste all documents into the prompt vs our search approach: accuracy and cost per answer', topics:'1, 2, 6', also:'source list, slide coordination'}
+  };
+  var BLOCKS = [
+    {n:1, q:'What is the technology, and who uses our application?', off:'Technology and application', who:'E, all', tab:'background', tabName:'Background'},
+    {n:2, q:'How mature is it, and how hyped?', off:'Maturity and hype', who:'E', tab:'background', tabName:'Background'},
+    {n:3, q:'What exactly does the AI do, and what is the hardest part?', off:'The AI task', who:'C, A', tab:'testing', tabName:'How we test'},
+    {n:4, q:'How did we build it, and which parts did an AI tool write?', off:'Method and build', who:'A, B', tab:'testing', tabName:'How we test'},
+    {n:5, q:'Does it work? Our test results, including failures', off:'Evidence', who:'D, C', tab:'testing', tabName:'How we test'},
+    {n:6, q:'Is it worth paying for, and is it legal?', off:'Business case and law', who:'E', tab:'cost', tabName:'Cost and law'},
+    {n:7, q:'A clear talk, everyone presents, sources shown, AI use declared', off:'Delivery and integrity', who:'all', tab:'risks', tabName:'Risks and to-dos'}
+  ];
+  var PHASES = [
+    {id:'setup', name:'Setup', start:'2026-11-11', end:'2026-11-13', done:'Documents downloaded, repo ready, roles agreed', tasks:[
+      ['A','Download the documents; note link, version and date in SOURCES.md'],
+      ['B','Create the repo with README, AI_USE_LOG.md and a diary file per person'],
+      ['all','Agree who takes which role, and the file formats'],
+      ['all','Decide which AI service to use, and whose account pays'],
+      ['E','Ask the programme office how many questions they get per week']]},
+    {id:'baseline', name:'First version + test questions', start:'2026-11-14', end:'2026-11-17', done:'A simple version works; 50 questions locked', tasks:[
+      ['A','Cut all documents into passages; check some pages by hand'],
+      ['B','Get a simple version (keyword search + AI) working end to end'],
+      ['all','Write your 10 test questions with the correct answer and page'],
+      ['D','Write 15 separate practice questions for tuning'],
+      ['E','16 Nov: ask the professor when the presentation is'],
+      ['D','17 Nov: lock the 50 test questions, no more changes']]},
+    {id:'experiments', name:'Experiments', start:'2026-11-18', end:'2026-11-22', done:'Everyone has compared two or more solutions; results locked', tasks:[
+      ['A','Compare two or more ways of cutting the text'],
+      ['B','Compare the search variants, in English and German'],
+      ['C','Compare instructions and refusal rules'],
+      ['D','Check all 50 answers by hand; compare with the AI judge'],
+      ['E','Run the "all documents in the prompt" comparison; note costs'],
+      ['all','Save every run with its settings and cost'],
+      ['D','22 Nov: lock the results, no more runs']]},
+    {id:'writing', name:'Reports + slides', start:'2026-11-23', end:'2026-11-28', done:'Everything uploaded by 28 Nov, 23:59', tasks:[
+      ['all','Draft your 3-page report by 25 Nov, then swap with a teammate'],
+      ['all','Make your own slides; practise explaining your files'],
+      ['E','Add the AI-use slide and sources to the slides'],
+      ['D','Fill in who did what, from the git history'],
+      ['all','27 Nov: check every number against a saved run'],
+      ['all','28 Nov: upload slides, reports, contribution map, repo link, sources']]}
+  ];
+  var MILES = [
+    {d:'2026-11-16', name:'Meeting: ask the professor', kind:''},
+    {d:'2026-11-17', name:'Test questions locked', kind:'gate'},
+    {d:'2026-11-22', name:'Results locked', kind:'gate'},
+    {d:'2026-11-23', name:'Meeting: check-in', kind:''},
+    {d:'2026-11-25', name:'Swap reports', kind:''},
+    {d:'2026-11-27', name:'Check every number', kind:''},
+    {d:'2026-11-28', name:'Hand-in, 23:59', kind:'end'}
+  ];
+  var EVID = [
+    {tag:'good', t:'Students do use Q&A bots, and it helps', b:'Georgia State University tested a student chatbot in a randomised trial: 21.4% fewer admitted students dropped out before starting, and under 1% of 50,000+ messages needed staff.', so:'So: the need is real. But it was 2016, in the US, and not this technology.', u:'https://campustechnology.com/articles/2017/03/07/using-ai-chatbots-to-freeze-summer-melt-in-higher-ed.aspx', s:'Campus Technology, 2017'},
+    {tag:'crit', t:'Legal AI still makes things up', b:'A 2025 study tested professional legal AI tools that use RAG. They made things up in 17% to 33% of answers, even though the sellers claimed "hallucination-free".', so:'So: we must measure this ourselves, not assume it works.', u:'https://doi.org/10.1111/jels.12413', s:'Magesh et al. 2025'},
+    {tag:'', t:'RAG is becoming the standard', b:'Analysts at Gartner call RAG the foundation for building business AI applications.', so:'So: we work with a technology companies actually use.', u:'https://www.techrepublic.com/article/news-gartner-generative-ai-apps-data-management-platforms/', s:'TechRepublic, 2025'},
+    {tag:'gate', t:'The hype is cooling', b:'Gartner\'s 2025 Hype Cycle says AI chatbots have passed peak hype; many projects disappointed.', so:'So: proof with real measurements matters more than demos.', u:'https://blog.tmcnet.com/blog/rich-tehrani/?p=24527', s:'TMCnet, 2025'}
+  ];
+  var DOCS = [
+    ['General exam rules for all HTW programmes (RStPO), 2024/2025','German','The base rules: retakes, illness, grades','https://www.htw-berlin.de/fileadmin/HTW/Zentral/Rechtsstelle/Amtliche_Mitteilungsblaetter/2025/23_25.pdf'],
+    ['The same rules, official English translation','English','Lets us test English vs German search','https://www.htw-berlin.de/fileadmin/HTW/Zentral/Rechtsstelle/Amtliche_Mitteilungsblaetter/Rahmenordnungen/RStPO_23_25_EN.pdf'],
+    ['MPMD programme rules, 2019','German','Refers back to the general rules: answers need both','https://www.htw-berlin.de/fileadmin/HTW/Zentral/Rechtsstelle/Amtliche_Mitteilungsblaetter/2019/17_19.pdf'],
+    ['Change to the MPMD rules, 2022','German','Does the AI use the newest version?','https://www.htw-berlin.de/fileadmin/HTW/Zentral/Rechtsstelle/Amtliche_Mitteilungsblaetter/2022/19_22.pdf'],
+    ['MPMD admission rules, 2018','German','Questions about admission','https://mpmd.htw-berlin.de/files/Stg/MPMD/02_18_Zulassungsordnung.pdf'],
+    ['MPMD module handbook','English?','Modules, workload, exam types','']
+  ];
+  var GOALS = [
+    {q:'Does it find the right passage?', how:'How often the right passage is in the top 5 results', vs:'keyword search alone', who:'B'},
+    {q:'Are its answers correct and backed by sources?', how:'Answers checked by hand; does the cited page really say it?', vs:'the simple first version', who:'C, D'},
+    {q:'Does it refuse when it should?', how:'Refusals on the 10 no-answer questions, and wrong refusals on the other 40', vs:'no refusal rule', who:'C'},
+    {q:'Is it cheaper than pasting everything into the prompt?', how:'Euro cost per answer and per correct answer', vs:'all documents in the prompt', who:'E'},
+    {q:'Can an AI judge score answers as well as we do?', how:'How often the AI judge agrees with our hand checks, and where it is biased', vs:'our own hand checks', who:'D'}
+  ];
+  var GONOGO = ['It makes things up clearly less often than the 17% that professional legal tools reached','It refuses at least 8 of the 10 questions that have no answer','One answer costs a small fraction of one minute of staff time','Every answer shows its source page, and says "check with the office" for important decisions'];
+  var OPENQ = ['When is the presentation? (ask on 16 Nov)','Do we fall under the MPMD or the eMPMD rules?','Which AI service, and who pays for it?','Is the module handbook public?','How many questions does the programme office get per week?'];
+  var SRCS = [
+    ['A','Course slides (07 Case Study) and exam format (Sept 2026)','','The task and how we are graded'],
+    ['A','HTW general exam rules (RStPO), German and English','https://www.htw-berlin.de/fileadmin/HTW/Zentral/Rechtsstelle/Amtliche_Mitteilungsblaetter/2025/23_25.pdf','Our documents'],
+    ['A','MPMD rules 2019, change 2022, admission rules 2018','https://www.htw-berlin.de/fileadmin/HTW/Zentral/Rechtsstelle/Amtliche_Mitteilungsblaetter/2019/17_19.pdf','Our documents'],
+    ['A','Magesh et al. 2025, study of legal AI tools','https://doi.org/10.1111/jels.12413','How often legal AI makes things up'],
+    ['A','EU AI Act, Annex III (official EU site)','https://ai-act-service-desk.ec.europa.eu/en/ai-act/annex-3','What counts as high-risk in education'],
+    ['B','Campus Technology on the Georgia State chatbot trial','https://campustechnology.com/articles/2017/03/07/using-ai-chatbots-to-freeze-summer-melt-in-higher-ed.aspx','Value of student Q&A (better: cite the original study)'],
+    ['B','Winston Taylor on the AI Act delay (Aug 2026)','https://www.winstontaylor.com/insights/ai-act-rules-on-high-risk-ai-delayed-as-ai-digital-omnibus-agreed','New dates for high-risk rules'],
+    ['B','TechRepublic on Gartner and RAG (2025)','https://www.techrepublic.com/article/news-gartner-generative-ai-apps-data-management-platforms/','RAG as the standard'],
+    ['B','TMCnet on Gartner\'s 2025 Hype Cycle','https://blog.tmcnet.com/blog/rich-tehrani/?p=24527','Hype cooling'],
+    ['B','DAAD listing for MPMD','https://www.daad.in/en/university-ad/berlin-htw-ma-251106/','Taught in English, no German required'],
+    ['C','Vectara blog on Gartner\'s 2026 Hype Cycles','https://vectara.com/blog/vectara-recognized-across-five-gartnerr-hype-cyclestm-for-2026','RAG still tracked in 2026']
+  ];
+
+  var role = store.get('hub-role2','all');
+  var checks = store.get('hub-checks',{});
+  var phaseSel = null;
+  function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  function $(id){ return document.getElementById(id); }
+  var DAY0 = Date.UTC(2026,10,11), NDAYS = 18;
+  function dayIdx(iso){ var p = iso.split('-'); return Math.round((Date.UTC(+p[0], +p[1]-1, +p[2]) - DAY0)/864e5); }
+  function pct(i){ return (i / NDAYS * 100); }
+  function todayIso(){ var d = new Date(); return new Date(d.getTime() + 60*60000).toISOString().slice(0,10); }
+  function currentPhase(){ var t = todayIso(); for (var i=0;i<PHASES.length;i++){ if (t <= PHASES[i].end) return PHASES[i].id; } return PHASES[PHASES.length-1].id; }
+  phaseSel = currentPhase();
+  function mine(r){ return role === 'all' || r === 'all' || r === role; }
+
+  function renderTimeline(){
+    var days = '';
+    for (var i=0;i<NDAYS;i++){ var d = new Date(DAY0 + i*864e5); var dow = d.getUTCDay(); var isT = d.toISOString().slice(0,10) === todayIso(); days += '<div class="'+(isT?'now':(dow===1?'wk':''))+'">'+(isT?'today':(dow===1?'Mon ':'')+d.getUTCDate())+'</div>'; }
+    var cells = ''; for (var j=0;j<NDAYS;j++) cells += '<div class="c"></div>';
+    var ti = dayIdx(todayIso());
+    var todayLine = (ti >= 0 && ti < NDAYS) ? '<div class="today" style="left:calc(var(--lw) + (100% - var(--lw)) * '+((ti+0.5)/NDAYS)+')"></div>' : '';
+    var h = '<div class="tl-head"><div></div><div class="tl-days">'+days+'</div></div>';
+    PHASES.forEach(function(p){
+      var s = dayIdx(p.start), e = dayIdx(p.end) + 1;
+      h += '<div class="tl-row"><div class="nm">'+esc(p.name)+'</div><div class="tl-track">'+cells+'<button class="bar" type="button" data-ph="'+p.id+'" aria-pressed="'+(phaseSel===p.id)+'" style="left:calc('+pct(s)+'% + 2px);width:calc('+pct(e-s)+'% - 4px)">'+esc(p.start.slice(8)*1+'–'+p.end.slice(8)*1+' Nov')+'</button></div></div>';
+    });
+    MILES.forEach(function(m){
+      var i = dayIdx(m.d);
+      h += '<div class="tl-row"><div class="nm">'+esc(m.name)+'</div><div class="tl-track">'+cells+'<div class="dia '+m.kind+'" style="left:'+pct(i+0.5)+'%" title="'+esc(m.name+' · '+m.d)+'"></div></div></div>';
+    });
+    $('timeline').innerHTML = h + todayLine;
+    Array.prototype.forEach.call($('timeline').querySelectorAll('.bar'), function(b){ b.addEventListener('click', function(){ phaseSel = b.getAttribute('data-ph'); renderTimeline(); renderPhase(); }); });
+  }
+  function renderPhase(){
+    var p = PHASES.filter(function(x){ return x.id === phaseSel; })[0];
+    var total = p.tasks.length, done = 0;
+    var items = p.tasks.map(function(t, i){
+      var key = p.id + ':' + i, on = !!checks[key]; if (on) done++;
+      var cls = (on ? 'done ' : '') + (mine(t[0]) ? '' : 'dim');
+      var lbl = t[0]==='all' ? 'everyone' : t[0] + ' · ' + ROLES[t[0]].short;
+      return '<li class="'+cls+'"><input type="checkbox" id="t-'+key.replace(':','-')+'" data-k="'+key+'"'+(on?' checked':'')+'><label for="t-'+key.replace(':','-')+'">'+esc(t[1])+'</label><span class="tag '+(t[0]==='all'?'plain':'')+'">'+esc(lbl)+'</span></li>';
+    }).join('');
+    var isNow = currentPhase() === p.id;
+    var opts = [['all','Everyone']].concat(Object.keys(ROLES).map(function(k){ return [k, k + ' · ' + ROLES[k].short]; }));
+    var chips = opts.map(function(o){ return '<button class="chip" type="button" data-role="'+o[0]+'" aria-pressed="'+(role===o[0])+'">'+esc(o[1])+'</button>'; }).join('');
+    $('phaseCard').innerHTML = '<div class="phase-head"><h2>'+esc(p.name)+' <span class="muted" style="font:400 14px var(--font-body)">'+esc(p.start.slice(8)*1+' to '+p.end.slice(8)*1+' Nov')+'</span> '+(isNow?'<span class="tag good">now</span>':'')+'</h2><span class="muted" style="font-size:13px">Finished when: '+esc(p.done)+'</span></div>'+
+      '<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px"><span class="muted" style="font-size:13px">Highlight tasks for:</span><div class="chips" id="roleChips">'+chips+'</div></div>'+
+      '<div class="prog"><i style="width:'+(done/total*100)+'%"></i></div><small class="muted">'+done+' of '+total+' ticked'+(role!=='all'?' · other roles\' tasks are faded':'')+'</small><ul class="tasks">'+items+'</ul>';
+    Array.prototype.forEach.call($('phaseCard').querySelectorAll('input[type=checkbox]'), function(cb){ cb.addEventListener('change', function(){ checks[cb.getAttribute('data-k')] = cb.checked; store.set('hub-checks', checks); renderPhase(); }); });
+    Array.prototype.forEach.call($('phaseCard').querySelectorAll('#roleChips button'), function(b){ b.addEventListener('click', function(){ role = b.getAttribute('data-role'); store.set('hub-role2', role); renderPhase(); }); });
+  }
+  function renderStats(){
+    var deadline = Date.parse('2026-11-28T23:59:00+01:00'), now = Date.now();
+    $('daysLeft').textContent = now > deadline ? 'done' : Math.max(0, Math.ceil((deadline - now)/864e5));
+    var t = todayIso(), next = MILES.filter(function(m){ return m.kind && m.d >= t; })[0];
+    if (next){ var p = next.d.split('-'); $('nextGate').textContent = (+p[2]) + ' Nov'; $('nextGateLbl').textContent = next.name; }
+    else { $('nextGate').textContent = '–'; $('nextGateLbl').textContent = 'no deadlines left'; }
+  }
+  function renderRoles(){
+    $('roleCards').innerHTML = Object.keys(ROLES).map(function(k){
+      var r = ROLES[k];
+      return '<div class="role"><div style="display:flex;gap:10px;align-items:center"><div class="letter">'+k+'</div><h3>'+esc(r.name)+'</h3></div><dl><dt>Does</dt><dd>'+esc(r.owns)+'</dd><dt>Tests</dt><dd>'+esc(r.exp)+'</dd><dt>Topics</dt><dd>'+esc(r.topics)+' <span class="muted">(see How we\'re graded)</span></dd><dt>Also</dt><dd>'+esc(r.also)+'</dd><dt>Who</dt><dd class="muted">name to add in the team doc</dd></dl></div>';
+    }).join('');
+  }
+  function renderStatic(){
+    $('blockRows').innerHTML = BLOCKS.map(function(b){ return '<div class="row7"><div class="n">'+b.n+'</div><div><h3>'+esc(b.q)+'</h3><p>Official name: '+esc(b.off)+'</p></div><div class="who"><span class="tag">'+esc(b.who)+'</span><a href="#'+b.tab+'" style="font-size:12.5px">'+esc(b.tabName)+' →</a></div></div>'; }).join('');
+    $('evidence').innerHTML = EVID.map(function(e){ return '<div class="ev"><div><span class="tag '+e.tag+'">'+esc(e.t)+'</span></div><p>'+esc(e.b)+'</p><p class="so">'+esc(e.so)+'</p><small><a href="'+e.u+'">'+esc(e.s)+'</a></small></div>'; }).join('');
+    $('docs').innerHTML = DOCS.map(function(d){ return '<tr><td>'+(d[3]?'<a href="'+d[3]+'">'+esc(d[0])+'</a>':esc(d[0]))+'</td><td>'+d[1]+'</td><td>'+esc(d[2])+'</td><td><span class="tag gate">'+(d[3]?'to check':'to find')+'</span></td></tr>'; }).join('');
+    $('goals').innerHTML = GOALS.map(function(g,i){ return '<div class="qcard"><span class="tag" style="justify-self:start">'+(i+1)+' · '+esc(g.who)+'</span><h3>'+esc(g.q)+'</h3><p>'+esc(g.how)+'</p><span class="vs muted">Compared with: '+esc(g.vs)+'</span></div>'; }).join('');
+    function list(id, arr, pre){ $(id).innerHTML = arr.map(function(t,i){ var k = pre+':'+i, on = !!checks[k]; return '<li class="'+(on?'done':'')+'"><input type="checkbox" id="'+pre+i+'" data-k="'+k+'"'+(on?' checked':'')+'><label for="'+pre+i+'">'+esc(t)+'</label></li>'; }).join('');
+      Array.prototype.forEach.call($(id).querySelectorAll('input'), function(cb){ cb.addEventListener('change', function(){ checks[cb.getAttribute('data-k')] = cb.checked; store.set('hub-checks', checks); cb.parentNode.className = cb.checked ? 'done' : ''; }); }); }
+    list('gonogo', GONOGO, 'go'); list('openq', OPENQ, 'oq');
+    $('srcs').innerHTML = SRCS.map(function(s){ return '<tr><td><span class="tag '+(s[0]==='A'?'good':s[0]==='B'?'':'gate')+'">'+s[0]+'</span></td><td>'+(s[2]?'<a href="'+s[2]+'">'+esc(s[1])+'</a>':esc(s[1]))+'</td><td class="muted">'+esc(s[3])+'</td></tr>'; }).join('');
+  }
+  function eur(x){ return (x<0?'−':'') + '€' + Math.abs(Math.round(x)).toLocaleString('en-GB'); }
+  function calc(){
+    function v(id){ var n = parseFloat($(id).value); return isFinite(n) ? n : 0; }
+    var Q=v('q'), d=v('d')/100, m=v('m'), w=v('w'), c=v('c'), F=v('f');
+    var saved = Q*d*m*w/60, run = Q*c + F, net = saved - run;
+    $('rSaved').textContent = eur(saved); $('rRun').textContent = eur(run);
+    $('rNet').textContent = eur(net); $('rNet').className = net >= 0 ? 'pos' : 'neg';
+    $('rHours').textContent = (Q*d*m/60).toFixed(1) + ' h';
+  }
+  function ci(){
+    var p = +$('ciP').value/100, n = +$('ciN').value, z = 1.96;
+    var den = 1 + z*z/n, ctr = (p + z*z/(2*n))/den, half = z*Math.sqrt(p*(1-p)/n + z*z/(4*n*n))/den;
+    $('ciPv').textContent = Math.round(p*100) + '%'; $('ciNv').textContent = n;
+    $('ciOut').textContent = Math.round(Math.max(0,ctr-half)*100) + '% to ' + Math.round(Math.min(1,ctr+half)*100) + '%';
+  }
+  ['q','d','m','w','c','f'].forEach(function(id){ $(id).addEventListener('input', calc); });
+  ['ciP','ciN'].forEach(function(id){ $(id).addEventListener('input', ci); });
+
+  var VIEWS = ['overview','plan','roles','grading','background','testing','cost','risks'];
+  function route(){
+    var h = (location.hash || '').replace('#','');
+    if (VIEWS.indexOf(h) < 0) h = 'overview';
+    VIEWS.forEach(function(v){ $('v-'+v).classList.toggle('on', v === h); });
+    Array.prototype.forEach.call(document.querySelectorAll('#tabs a'), function(a){ if (a.getAttribute('href') === '#'+h) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
+    window.scrollTo(0,0);
+  }
+  window.addEventListener('hashchange', route);
+  renderStatic(); renderTimeline(); renderPhase(); renderStats(); renderRoles(); calc(); ci(); route();
+})();
+</script>
+</body>
+</html>

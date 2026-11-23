@@ -1,0 +1,21 @@
+# secrets: API keys live here, never commit
+.env
+.env.*
+!.env.example
+
+# local caches and generated data
+.cache/
+__pycache__/
+*.pyc
+data/fixtures/
+
+# course slides are the lecturer's material: keep them out of the repo
+document/Course_Materials/
+
+# byte-identical duplicate downloads of the regulation PDFs
+document/* (1).pdf
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/
