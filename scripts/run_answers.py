@@ -20,6 +20,7 @@ import argparse
 import csv
 import json
 import random
+import re
 import sys
 import time
 from datetime import datetime, timezone
@@ -38,8 +39,9 @@ TEAM_CSV = ROOT / "document" / "3.4 Emerging Technology Project Documents - Ques
 def load_questions(path: Path) -> list[dict]:
     """questions.jsonl (Role D) if given, else the team CSV with temporary qids.
 
-    Temporary qid = <author>-<nn>, numbered per author in sheet order
-    (e.g. johnson-01). Role D's frozen qids replace these later.
+    Temporary qid = <author slug>-<nn>, numbered per author in sheet order
+    (e.g. "Chang Hsuan Yang" -> chang-hsuan-yang-01). Role D's frozen qids
+    replace these later.
     """
     if path.suffix == ".jsonl":
         return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
@@ -48,7 +50,8 @@ def load_questions(path: Path) -> list[dict]:
         for row in csv.DictReader(f):
             if not (row.get("question") or "").strip():
                 continue
-            author = (row.get("author") or "unknown").strip().lower()
+            name = (row.get("author") or "unknown").strip().lower()
+            author = re.sub(r"[^a-z0-9]+", "-", name).strip("-") or "unknown"
             counter[author] = counter.get(author, 0) + 1
             questions.append({
                 "qid": row.get("id") or f"{author}-{counter[author]:02d}",
@@ -103,7 +106,7 @@ def main():
     ap.add_argument("--qids", nargs="*", help="only these qids")
     ap.add_argument("--chunks", type=Path, default=None,
                     help="default: data/processed/chunks.jsonl, else data/fixtures/page_chunks.jsonl")
-    ap.add_argument("--gold", type=Path, default=ROOT / "eval" / "drafts" / "gold_pages_johnson.json")
+    ap.add_argument("--gold", type=Path, default=ROOT / "eval" / "drafts" / "gold_pages_chang_hsuan_yang.json")
     ap.add_argument("--distractors", type=int, default=0, help="gold mode: extra random pages")
     ap.add_argument("--retrieval", type=Path, help="retrieval mode: Role B's retrieval.jsonl")
     ap.add_argument("--top-k", type=int, default=5)
