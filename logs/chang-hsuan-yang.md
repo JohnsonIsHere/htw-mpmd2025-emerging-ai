@@ -41,7 +41,7 @@ One entry per working day. What I tried, what failed, what I changed, with point
 | V1T | 8/11 | 0 | 2 |
 | V2 | 8/11 | 1 | 0 |
 
-Correct and wrong count answerable questions; partial answers are left out. Source: `eval/dev/labels_c_dev_gold_qwen3b.csv` (first pass by Claude Code, to check). Runs: `runs/c_dev_gold_qwen3b_*`.
+Correct and wrong count answerable questions; partial answers are left out. Source: `eval/dev/review_c_dev_gold_qwen3b.csv` (question, gold answer, model answer and label on one row; first-pass labels by Claude Code, my own verdicts go in `your_label`). Runs: `runs/c_dev_gold_qwen3b_*`.
 
 **What I learned**
 1. Closed-book makes things up: "MPMD is taught in German", "the colloquium is not public".
