@@ -18,8 +18,10 @@ data/processed/      chunks.jsonl (Role A)
 eval/                questions.jsonl (Role D); eval/drafts/ per-person drafts
 src/answer/          answer step: prompts, citations, refusals (Role C)
 scripts/             command-line runners
-runs/<exp>/          saved runs: retrieval.jsonl, answers.jsonl, config.yaml
-logs/<name>.md       personal diaries
+runs/<exp>/          saved runs: retrieval.jsonl, answers.jsonl, labels.csv, config.yaml
+runs/_example/       example of each run file (see docs/HANDOVERS.md)
+business/            cost inputs for the business case (Role E)
+logs/<name>.md       personal work logs (template: logs/_template.md)
 tests/               unit tests: python3 -m unittest discover tests
 ```
 
