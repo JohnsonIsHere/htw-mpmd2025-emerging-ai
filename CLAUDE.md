@@ -2,6 +2,8 @@
 
 Guidance for Claude Code (and any other coding assistant) working in this repo. Shared by the whole team. The team hub is `Regulations Assistant Hub.html`; when this file and the hub disagree, ask before acting.
 
+**Working language is English.** The team, the programme and all work (code, docs, demo, slides, reports, commit messages) are in English. German appears only where the legal source is German: some test questions are asked in German to test retrieval over the binding German texts, and quotes from the regulations stay in the original German (with an English gloss in anything students or the team read).
+
 ## What we are building
 
 A RAG assistant that answers HTW Berlin exam-rule questions for MPMD students (asked in English or German), **only** from the official regulations, with document + § + page for every claim, and says "not in the documents" when it cannot know. The actual deliverable is the **measurement**: accuracy, hallucination rate, refusal quality and cost per answer on a frozen test set of 50 questions, compared against simpler baselines.
