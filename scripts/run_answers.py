@@ -73,11 +73,16 @@ def load_chunks(path: Path) -> dict[str, dict]:
 
 
 def gold_passages(qid, gold, chunks, n_distractors, rng):
-    """The gold pages for qid, plus optional random distractor pages, shuffled."""
-    ids = [f"{doc}_p{page:03d}" for doc, page in gold[qid]]
-    missing = [i for i in ids if i not in chunks]
-    if missing:
-        raise KeyError(f"{qid}: gold chunks not found: {missing}")
+    """All chunks on the gold pages for qid, plus optional random distractor chunks, shuffled.
+
+    Gold references are pages (doc, page), not chunk ids, so they stay valid
+    whatever way Role A cuts the pages into chunks.
+    """
+    wanted = {(doc, int(page)) for doc, page in gold[qid]}
+    ids = [cid for cid, c in chunks.items() if (c["doc"], int(c["page"])) in wanted]
+    found = {(chunks[i]["doc"], int(chunks[i]["page"])) for i in ids}
+    if found != wanted:
+        raise KeyError(f"{qid}: no chunks for gold pages {sorted(wanted - found)}")
     pool = [c for c in chunks if c not in ids]
     ids += rng.sample(pool, n_distractors)
     rng.shuffle(ids)
@@ -131,7 +136,11 @@ def main():
     rng = random.Random(args.seed)
 
     if args.mode == "gold":
-        gold = json.loads(args.gold.read_text(encoding="utf-8"))
+        # gold pages from the questions themselves (questions.jsonl has "gold_pages"),
+        # else from a separate gold-pages file (drafts and dev sets)
+        gold = {q["qid"]: q["gold_pages"] for q in questions if q.get("gold_pages")}
+        if not gold:
+            gold = json.loads(args.gold.read_text(encoding="utf-8"))
         questions = [q for q in questions if q["qid"] in gold]
     else:
         retrieval = {}

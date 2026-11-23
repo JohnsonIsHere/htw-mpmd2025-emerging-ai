@@ -1,0 +1,7 @@
+item,value,unit,source,source_grade,checked_on,checked_by
+questions_to_programme_office_per_month,,questions/month,ask programme office,A,,
+minutes_per_email_answer,,min,ask programme office,A,,
+staff_cost_per_hour,,EUR/h,,,,
+price_input_tokens,,EUR per 1M tokens,provider pricing page,A,,
+price_output_tokens,,EUR per 1M tokens,provider pricing page,A,,
+avg_tokens_per_answer,,tokens,runs/<final>/answers.jsonl,own run,,

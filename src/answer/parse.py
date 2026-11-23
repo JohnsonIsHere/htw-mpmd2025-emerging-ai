@@ -4,7 +4,8 @@ import re
 from .prompts import ABSTAIN, DOC_INFO
 
 _BRACKET = re.compile(r"\[([^\[\]]{1,200})\]")
-_ID_LIKE = re.compile(r"^[\w.\-/]+_p\d+$")  # e.g. 23_25_p020
+# chunk ids: <doc>_p<page> (one chunk per page) or <doc>_p<page>_<nn> (several per page)
+_ID_LIKE = re.compile(r"^[\w.\-/]+_p\d{3}(_\d{2})?$")  # e.g. 23_25_p020, 23_25_p022_03
 
 # Refusal wording the model may use *without* the fixed phrase (mainly V0,
 # which has no refusal rule). Only counted when the answer cites nothing.

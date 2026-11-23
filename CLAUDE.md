@@ -59,12 +59,19 @@ Notes:
 ## Repo layout and file formats
 
 ```
+Full guide with examples: docs/HANDOVERS.md (each format has a *.example file)
+data/documents.json          {doc, title, ambl, lang, binding, applies_to, in_force, url, printed_page_offset}
 data/processed/chunks.jsonl   {chunk_id, doc, version, page, section, text, lang}
-eval/questions.jsonl          {qid, question, lang, type, gold_answer, gold_chunk_ids, author}
+                              chunk_id = <doc>_p<page:03d>_<nn:02d>, e.g. 23_25_p022_03
+eval/questions.jsonl          {qid, question, lang, type, gold_answer, gold_pages, gold_section, author, frozen}
+                              gold_pages = [[doc, pdf_page], ...]: pages, not chunk ids, so chunking can change
 eval/drafts/                  per-person question drafts before they are merged
-runs/<exp>/retrieval.jsonl    {qid, ranked_chunk_ids, scores}
+runs/<exp>/retrieval.jsonl    {qid, query, method, ranked_chunk_ids, scores}
 runs/<exp>/answers.jsonl      {qid, answer, cited_chunk_ids, abstained, tokens_in, tokens_out, cost_eur}
+runs/<exp>/labels.csv         qid, variant, label, cited_page_supports_claim, note, labelled_by
 runs/<exp>/config.yaml        every setting needed to rerun
+eval/results.csv              one row per experiment (accuracy, CI, hallucination, penalty, Brier, cost, latency, recall@5)
+business/cost_inputs.csv      item, value, unit, source, source_grade, checked_on, checked_by
 logs/<name>.md                personal diary: what you tried, what failed, what changed
 SOURCES.md                    every source, graded A/B/C
 AI_USE_LOG.md                 every use of an AI tool (incl. Claude Code)

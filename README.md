@@ -4,12 +4,16 @@ MPMD 3.4 Emerging Technologies and AI, case study, HTW Berlin 2026.
 
 A RAG assistant that answers MPMD students' exam-rule questions (English or German) only from HTW's official regulations, cites document, § and page, and says "not in the documents" when it cannot know. The deliverable is the measurement: accuracy, hallucination rate, refusals and cost per answer on a frozen set of 50 questions.
 
-Project conventions, roles, file formats and evaluation rules: see [`CLAUDE.md`](CLAUDE.md).
+**New here? Start with [`docs/HANDOVERS.md`](docs/HANDOVERS.md)**: how the roles fit together, every file format, with an example file for each.
+
+Project conventions, roles and evaluation rules: see [`CLAUDE.md`](CLAUDE.md).
 
 ## Layout
 
 ```
+docs/HANDOVERS.md    how the roles hand files to each other (start here)
 document/            regulation PDFs (sources) and the team question sheet
+data/documents.json  list of documents: id, title, language, who it applies to
 data/processed/      chunks.jsonl (Role A)
 eval/                questions.jsonl (Role D); eval/drafts/ per-person drafts
 src/answer/          answer step: prompts, citations, refusals (Role C)

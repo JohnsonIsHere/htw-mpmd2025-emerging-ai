@@ -1,0 +1,10 @@
+exp: "_example"
+role: "B"
+method: "hybrid_rrf"
+chunks_used: "data/processed/chunks.jsonl"
+questions: "eval/questions.jsonl"
+top_k: 5
+embedding_model: "[name and version]"
+bm25: "rank_bm25 BM25Okapi, k1=1.5, b=0.75"
+rrf_k: 60
+run_at: "2026-11-30T10:00:00+00:00"

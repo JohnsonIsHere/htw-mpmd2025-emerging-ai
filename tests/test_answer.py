@@ -28,6 +28,10 @@ class TestCitations(unittest.TestCase):
         self.assertEqual(valid, [])
         self.assertEqual(invalid, ["23_25_p099"])
 
+    def test_paragraph_chunk_ids_flagged_when_unseen(self):
+        valid, invalid = extract_citations("A [23_25_p022_03].", IDS)
+        self.assertEqual((valid, invalid), ([], ["23_25_p022_03"]))
+
     def test_non_id_brackets_ignored(self):
         self.assertEqual(extract_citations("Note [sic] and [1].", IDS), ([], []))
 
