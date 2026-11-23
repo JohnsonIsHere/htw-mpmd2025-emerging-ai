@@ -69,10 +69,15 @@ Correct and wrong count answerable questions; partial answers are left out. Sour
   - repaired corrupted § signs in a teammate's rows;
   - flagged issues in teammates' rows: a page range turning into a date, and "more than" vs "at least two years".
 - Shared docs: a team glossary of 68 terms, and a demo layout sketch (3 screens) for the team to review.
+- Hand-over design for all roles (`docs/HANDOVERS.md`): the chain of files A → B → C → D → E, every field explained, three rules (id patterns, PDF page numbers, one folder per run), day-one steps. One example file per format with real document text: `data/documents.json`, `data/processed/chunks.example.jsonl`, `eval/questions.example.jsonl`, `runs/_example/` (retrieval, answers, labels, config), `eval/results.example.csv`, `business/cost_inputs.example.csv`, `logs/_template.md`.
+  - Design decisions: chunk ids `<doc>_p<page>_<nn>` (e.g. `23_25_p022_03`); correct answers point to pages, not chunk ids, so Role A can change the chunking without Role D redoing the gold answers.
+  - Adjusted my code to match: citation check accepts paragraph chunk ids; gold mode takes all chunks on the gold pages; the runner reads `gold_pages` from `questions.jsonl`.
+- Kick-off deck (16 slides, with speaker notes) to present the setup, the chain of roles, the data in each layer and how to start, to a team with no RAG experience.
+- Review sheet format for grading (`eval/dev/review_c_dev_gold_qwen3b.csv`): question, gold answer, model answer and label on one row, with columns for my own verdict. Replaces the separate labels file.
 - Lecture material reviewed: the case-study brief and lectures 04–06, and suggested changes to the plan: closed-book baseline, penalty score, calibration, McNemar's test.
 
 ### AI use (also in `AI_USE_LOG.md`)
-Claude Code generated the answer-step code, scripts, tests, CLAUDE.md, the glossary and the demo sketch. I gave the specs and decided the variant design.
+Claude Code generated the answer-step code, scripts, tests, CLAUDE.md, the glossary, the demo sketch, the hand-over guide and templates, and the kick-off deck. I gave the specs and decided the variant design and the hand-over structure.
 
 What the AI got wrong, caught during review (for the AI-use slide):
 1. Wrong line endings when appending to the CSV.
@@ -85,7 +90,9 @@ What the AI got wrong, caught during review (for the AI-use slide):
   - Role D: practice set, the 50 locked, label format;
   - Roles A and B: `chunks.jsonl`, `retrieval.jsonl`;
   - team: choice of the shared model.
-- Next: check my labels; run a bigger model in gold mode; tell Role B about the laptop/*Hilfsmittel* gap.
+- Next: fill in `your_label` in the review sheet; run a bigger model in gold mode; tell Role B about the laptop/*Hilfsmittel* gap.
+- Before presenting the kick-off deck: check the slides render (especially the chain slide), share the deck, glossary and demo sketch.
+- Role A: fill the three missing links in `data/documents.json` (15_25, 14_25, module handbook).
 - For Thilo on 30 Nov:
   - Is gold vs retrieval a valid way to separate my errors from search errors?
   - Our 50 + 15 split vs his "40 development / 10 held out" advice.
