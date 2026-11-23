@@ -9,7 +9,7 @@ _ID_LIKE = re.compile(r"^[\w.\-/]+_p\d+$")  # e.g. 23_25_p020
 # Refusal wording the model may use *without* the fixed phrase (mainly V0,
 # which has no refusal rule). Only counted when the answer cites nothing.
 _SOFT_REFUSAL = re.compile(
-    r"(not (mentioned|stated|specified|covered|included|contained)|does not (say|specify|mention)|"
+    r"(not (mentioned|stated|specified|covered|included|contained|available)|does not (say|specify|mention)|"
     r"no information|cannot answer|can't answer|"
     r"nicht (erwähnt|geregelt|angegeben|enthalten)|keine (angabe|information)|"
     r"nicht in den (vorliegenden )?(dokumenten|ordnungen|passagen))",
@@ -17,9 +17,10 @@ _SOFT_REFUSAL = re.compile(
 )
 
 
-# Matches "Confidence: 85%", "**Confidence:** 85 %", "Konfidenz: 60%" on their own line.
-_CONFIDENCE = re.compile(r"^\s*\**\s*(?:confidence|konfidenz)\s*\**\s*:\s*\**\s*(\d{1,3}(?:[.,]\d+)?)\s*%",
-                         re.IGNORECASE | re.MULTILINE)
+# Matches "Confidence: 85%", "**Confidence:** 85 %", "Konfidenz: 60%", on its own line
+# or (as small models often do) at the end of the last sentence.
+_CONFIDENCE = re.compile(r"\**\s*(?:confidence|konfidenz)\s*\**\s*:\s*\**\s*(\d{1,3}(?:[.,]\d+)?)\s*%\**",
+                         re.IGNORECASE)
 
 
 def split_confidence(text: str) -> tuple[str, float | None]:

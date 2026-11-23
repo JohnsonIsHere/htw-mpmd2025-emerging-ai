@@ -51,6 +51,11 @@ class TestConfidence(unittest.TestCase):
     def test_bold_and_german_label(self):
         self.assertEqual(split_confidence("Nein.\n**Konfidenz:** 60 %")[1], 0.6)
 
+    def test_inline_at_end_of_sentence(self):
+        # seen with qwen2.5:3b in the first dev run
+        self.assertEqual(split_confidence("You need half the points [23_25_p021]. Confidence: 100%"),
+                         ("You need half the points [23_25_p021].", 1.0))
+
     def test_missing(self):
         self.assertEqual(split_confidence("Ja."), ("Ja.", None))
 

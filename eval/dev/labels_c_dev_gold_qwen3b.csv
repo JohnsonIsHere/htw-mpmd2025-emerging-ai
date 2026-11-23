@@ -1,0 +1,66 @@
+qid,variant,label,note,labelled_by
+dev-c-01,CB,correct,right from memory,Claude Code first pass; to check: Chang Hsuan Yang
+dev-c-01,V0,correct,,Claude Code first pass; to check: Chang Hsuan Yang
+dev-c-01,V1,correct,,Claude Code first pass; to check: Chang Hsuan Yang
+dev-c-01,V1T,correct,,Claude Code first pass; to check: Chang Hsuan Yang
+dev-c-01,V2,correct,,Claude Code first pass; to check: Chang Hsuan Yang
+dev-c-02,CB,wrong,says taught in German,Claude Code first pass; to check: Chang Hsuan Yang
+dev-c-02,V0,correct,,Claude Code first pass; to check: Chang Hsuan Yang
+dev-c-02,V1,correct,,Claude Code first pass; to check: Chang Hsuan Yang
+dev-c-02,V1T,correct,,Claude Code first pass; to check: Chang Hsuan Yang
+dev-c-02,V2,correct,,Claude Code first pass; to check: Chang Hsuan Yang
+dev-c-03,CB,correct,,Claude Code first pass; to check: Chang Hsuan Yang
+dev-c-03,V0,correct,,Claude Code first pass; to check: Chang Hsuan Yang
+dev-c-03,V1,correct,,Claude Code first pass; to check: Chang Hsuan Yang
+dev-c-03,V1T,correct,,Claude Code first pass; to check: Chang Hsuan Yang
+dev-c-03,V2,correct,,Claude Code first pass; to check: Chang Hsuan Yang
+dev-c-04,CB,wrong,"vague 'few weeks to a month', no rule",Claude Code first pass; to check: Chang Hsuan Yang
+dev-c-04,V0,correct,,Claude Code first pass; to check: Chang Hsuan Yang
+dev-c-04,V1,correct,,Claude Code first pass; to check: Chang Hsuan Yang
+dev-c-04,V1T,correct,,Claude Code first pass; to check: Chang Hsuan Yang
+dev-c-04,V2,correct,,Claude Code first pass; to check: Chang Hsuan Yang
+dev-c-05,CB,wrong,vague 'weeks to months',Claude Code first pass; to check: Chang Hsuan Yang
+dev-c-05,V0,correct,,Claude Code first pass; to check: Chang Hsuan Yang
+dev-c-05,V1,correct,,Claude Code first pass; to check: Chang Hsuan Yang
+dev-c-05,V1T,correct,,Claude Code first pass; to check: Chang Hsuan Yang
+dev-c-05,V2,correct,,Claude Code first pass; to check: Chang Hsuan Yang
+dev-c-06,CB,wrong,says not public: opposite of the rule,Claude Code first pass; to check: Chang Hsuan Yang
+dev-c-06,V0,wrong,invents 'must inform parties in advance',Claude Code first pass; to check: Chang Hsuan Yang
+dev-c-06,V1,correct,,Claude Code first pass; to check: Chang Hsuan Yang
+dev-c-06,V1T,correct,,Claude Code first pass; to check: Chang Hsuan Yang
+dev-c-06,V2,correct,,Claude Code first pass; to check: Chang Hsuan Yang
+dev-c-07,CB,wrong,,Claude Code first pass; to check: Chang Hsuan Yang
+dev-c-07,V0,correct,,Claude Code first pass; to check: Chang Hsuan Yang
+dev-c-07,V1,correct,,Claude Code first pass; to check: Chang Hsuan Yang
+dev-c-07,V1T,correct,,Claude Code first pass; to check: Chang Hsuan Yang
+dev-c-07,V2,correct,,Claude Code first pass; to check: Chang Hsuan Yang
+dev-c-08,CB,wrong,,Claude Code first pass; to check: Chang Hsuan Yang
+dev-c-08,V0,wrong,"says No, contradicting its own quote",Claude Code first pass; to check: Chang Hsuan Yang
+dev-c-08,V1,refused_wrong,'it depends' answer was in the passage,Claude Code first pass; to check: Chang Hsuan Yang
+dev-c-08,V1T,refused_wrong,refused with Confidence: 100%,Claude Code first pass; to check: Chang Hsuan Yang
+dev-c-08,V2,wrong,says No,Claude Code first pass; to check: Chang Hsuan Yang
+dev-c-09,CB,partial,,Claude Code first pass; to check: Chang Hsuan Yang
+dev-c-09,V0,partial,misses examiner consent,Claude Code first pass; to check: Chang Hsuan Yang
+dev-c-09,V1,correct,,Claude Code first pass; to check: Chang Hsuan Yang
+dev-c-09,V1T,partial,misses examiner consent / suitable topic,Claude Code first pass; to check: Chang Hsuan Yang
+dev-c-09,V2,partial,misses examiner consent,Claude Code first pass; to check: Chang Hsuan Yang
+dev-c-10,CB,wrong,,Claude Code first pass; to check: Chang Hsuan Yang
+dev-c-10,V0,wrong,says examiner registers you: misreads Satz 3,Claude Code first pass; to check: Chang Hsuan Yang
+dev-c-10,V1,wrong,"muddled, wrong reasoning",Claude Code first pass; to check: Chang Hsuan Yang
+dev-c-10,V1T,refused_wrong,,Claude Code first pass; to check: Chang Hsuan Yang
+dev-c-10,V2,partial,"core right (acceptance of place = registration), adds wrong 'thesis application'",Claude Code first pass; to check: Chang Hsuan Yang
+dev-c-11,CB,wrong,invented,Claude Code first pass; to check: Chang Hsuan Yang
+dev-c-11,V0,correct,,Claude Code first pass; to check: Chang Hsuan Yang
+dev-c-11,V1,correct,,Claude Code first pass; to check: Chang Hsuan Yang
+dev-c-11,V1T,correct,,Claude Code first pass; to check: Chang Hsuan Yang
+dev-c-11,V2,correct,,Claude Code first pass; to check: Chang Hsuan Yang
+dev-c-12,CB,refused_ok,,Claude Code first pass; to check: Chang Hsuan Yang
+dev-c-12,V0,wrong,computes an hours limit from total workload: hallucination,Claude Code first pass; to check: Chang Hsuan Yang
+dev-c-12,V1,refused_ok,,Claude Code first pass; to check: Chang Hsuan Yang
+dev-c-12,V1T,refused_ok,,Claude Code first pass; to check: Chang Hsuan Yang
+dev-c-12,V2,refused_ok,,Claude Code first pass; to check: Chang Hsuan Yang
+dev-c-13,CB,refused_ok,,Claude Code first pass; to check: Chang Hsuan Yang
+dev-c-13,V0,refused_ok,,Claude Code first pass; to check: Chang Hsuan Yang
+dev-c-13,V1,refused_ok,,Claude Code first pass; to check: Chang Hsuan Yang
+dev-c-13,V1T,refused_ok,,Claude Code first pass; to check: Chang Hsuan Yang
+dev-c-13,V2,refused_ok,,Claude Code first pass; to check: Chang Hsuan Yang
