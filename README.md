@@ -29,6 +29,8 @@ tests/               unit tests: python3 -m unittest discover tests
 
 Everyone uses **Python 3.12** (pinned in `.python-version` and `pyproject.toml`), managed with [uv](https://docs.astral.sh/uv/). Core code is standard library only; `pdftotext` (poppler) is needed for the page fixture.
 
+First download the regulation PDFs from the team Google Drive into `document/` and keep the file names exactly as they are (`23_25.pdf`, `15_25.pdf`, …): chunk ids are built from them. The folder is git-ignored.
+
 ```bash
 uv sync                                       # creates .venv with Python 3.12
 uv run python -m unittest discover tests
