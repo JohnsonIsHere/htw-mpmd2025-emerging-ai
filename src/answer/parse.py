@@ -37,6 +37,19 @@ def split_confidence(text: str) -> tuple[str, float | None]:
     return (text[:m.start()] + text[m.end():]).strip(), value
 
 
+_CONDITIONAL = re.compile(r"\bdepends?\b|\bdepending\b|abhängig|hängt\b.{0,60}\bab\b", re.IGNORECASE)
+_QUOTE = re.compile(r"[\"“„«][^\"“”„«»]{8,}[\"”“»]")
+
+
+def detect_conditional(text: str) -> tuple[bool, bool]:
+    """Return (answer says 'it depends', it quotes at least a few words).
+
+    Used to check V1D: a conditional answer without a quote breaks its rule,
+    and many conditional answers on clear-cut questions would mean overuse.
+    """
+    return bool(_CONDITIONAL.search(text)), bool(_QUOTE.search(text))
+
+
 def extract_citations(text: str, allowed_ids: set[str]) -> tuple[list[str], list[str]]:
     """Return (valid IDs in order of first use, ID-like tokens not among the passages).
 

@@ -8,6 +8,12 @@ V1   strict: every claim cited, refuse with a fixed phrase if unsupported,
 V1T  confidence target (Kalai et al. 2025): V1 + "answer only if at least
      t confident; a wrong answer costs t/(1-t) points", and the model states
      its confidence, which gives us calibration data.
+V1D  conditional ("it depends"): V1 + a third option besides answering and
+     refusing. When a passage names a condition or who decides (e.g. "the
+     examiner announces the permitted aids"), the model says so, quoting those
+     words with a citation. Only when a passage states it explicitly; otherwise
+     the V1 refusal applies. Added after the first dev run, where V0/V2 said
+     "No" and V1/V1T refused on the laptop question.
 V2   versions: V1 + each passage says which students it applies to, and the
      model is told how versions and documents override each other.
 
@@ -15,7 +21,7 @@ All grounded variants see the same passages in the same order; only the
 instructions (and for V2 the scope line in each passage header) change.
 """
 
-VARIANTS = ("CB", "V0", "V1", "V1T", "V2")
+VARIANTS = ("CB", "V0", "V1", "V1D", "V1T", "V2")
 
 ABSTAIN = {
     "en": "This is not in the regulations I have.",
@@ -90,13 +96,27 @@ _TARGET = (
 )
 
 
+# A third option between answering and refusing, tied to the passage text:
+# the condition must be quoted, so "it depends" can't become a cheap way out.
+_CONDITIONAL = (
+    "\n6. Some rules give no yes or no, but name a condition or who decides (for example "
+    "\"the examiner announces the permitted aids\", \"if the examination board agrees\"). "
+    "Then do not answer yes or no and do not refuse: say what it depends on and who decides, "
+    "quote the passage's own words that state this in quotation marks, and cite the passage.\n"
+    "7. Use rule 6 only when a passage explicitly states the condition or the decision-maker. "
+    "Never say \"it depends\" on your own judgement: if no passage states a condition, follow rule 3."
+)
+
+
 def system_prompt(variant: str, lang: str, t: float = 0.75) -> str:
     lang = lang if lang in ABSTAIN else "en"
     if variant == "CB":
         return _CLOSED_BOOK.format(lang=LANG_NAME[lang])
     text = _BASE.format(lang=LANG_NAME[lang])
-    if variant in ("V1", "V1T", "V2"):
+    if variant in ("V1", "V1D", "V1T", "V2"):
         text += _STRICT.format(abstain=ABSTAIN[lang])
+    if variant == "V1D":
+        text += _CONDITIONAL
     if variant == "V1T":
         text += _TARGET.format(t_pct=round(t * 100), penalty=f"{t / (1 - t):g}")
     if variant == "V2":

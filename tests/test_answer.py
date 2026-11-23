@@ -66,6 +66,13 @@ class TestPrompts(unittest.TestCase):
         self.assertIn("at least 75% confident", sp)
         self.assertIn("loses 3 points", sp)
 
+    def test_v1d_adds_quoted_condition_rule_on_top_of_refusal(self):
+        sp = system_prompt("V1D", "en")
+        self.assertIn(ABSTAIN["en"], sp)  # the refusal rule stays
+        self.assertIn("quote the passage's own words", sp)
+        self.assertIn("Never say \"it depends\" on your own judgement", sp)
+        self.assertNotIn("quote the passage's own words", system_prompt("V1", "en"))
+
     def test_closed_book_has_no_passages(self):
         user = build_messages("Q?", [P1], "CB", "en")[1]["content"]
         self.assertNotIn("Passages", user)

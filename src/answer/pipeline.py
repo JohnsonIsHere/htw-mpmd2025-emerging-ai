@@ -1,6 +1,7 @@
 """Answer one question from its passages and return one answers.jsonl record."""
 from .llm import LLMConfig, generate
-from .parse import detect_abstention, extract_citations, render_for_student, split_confidence
+from .parse import (detect_abstention, detect_conditional, extract_citations,
+                    render_for_student, split_confidence)
 from .prompts import ABSTAIN, VARIANTS, build_messages
 
 OFFICE_HINT = {
@@ -34,6 +35,7 @@ def answer_question(
     text, confidence = split_confidence(res.text)
     cited, invalid = extract_citations(text, allowed)
     abstained, how = detect_abstention(text, cited)
+    conditional, quoted = detect_conditional(text)
     shown = render_for_student(text, passages)
     if abstained:
         shown = f"{shown} {OFFICE_HINT[lang]}"
@@ -54,6 +56,8 @@ def answer_question(
         "answer_for_student": shown,
         "invalid_citations": invalid,
         "abstain_method": how,
+        "conditional": conditional and not abstained,  # says "it depends"
+        "quoted": quoted,
         "passage_ids": [p["chunk_id"] for p in passages],
         "retrieval_top_score": top_score,
         "raw_output": res.text,

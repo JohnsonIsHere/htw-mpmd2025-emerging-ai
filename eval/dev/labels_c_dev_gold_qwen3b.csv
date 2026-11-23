@@ -64,3 +64,16 @@ dev-c-13,V0,refused_ok,,Claude Code first pass; to check: Chang Hsuan Yang
 dev-c-13,V1,refused_ok,,Claude Code first pass; to check: Chang Hsuan Yang
 dev-c-13,V1T,refused_ok,,Claude Code first pass; to check: Chang Hsuan Yang
 dev-c-13,V2,refused_ok,,Claude Code first pass; to check: Chang Hsuan Yang
+dev-c-01,V1D,correct,"right content, but no citation",Claude Code first pass; to check: Chang Hsuan Yang
+dev-c-02,V1D,correct,,Claude Code first pass; to check: Chang Hsuan Yang
+dev-c-03,V1D,correct,,Claude Code first pass; to check: Chang Hsuan Yang
+dev-c-04,V1D,correct,,Claude Code first pass; to check: Chang Hsuan Yang
+dev-c-05,V1D,correct,,Claude Code first pass; to check: Chang Hsuan Yang
+dev-c-06,V1D,partial,"content better than V1, citation garbled as [3D 3]",Claude Code first pass; to check: Chang Hsuan Yang
+dev-c-07,V1D,wrong,'no grounds for exemption are required': V1 had this right,Claude Code first pass; to check: Chang Hsuan Yang
+dev-c-08,V1D,refused_wrong,target question: rule not applied; diagnostic shows laptop vs Hilfsmittel wording gap,Claude Code first pass; to check: Chang Hsuan Yang
+dev-c-09,V1D,correct,,Claude Code first pass; to check: Chang Hsuan Yang
+dev-c-10,V1D,refused_wrong,V1 answered (muddled); V1D refuses,Claude Code first pass; to check: Chang Hsuan Yang
+dev-c-11,V1D,correct,,Claude Code first pass; to check: Chang Hsuan Yang
+dev-c-12,V1D,refused_ok,,Claude Code first pass; to check: Chang Hsuan Yang
+dev-c-13,V1D,refused_ok,,Claude Code first pass; to check: Chang Hsuan Yang

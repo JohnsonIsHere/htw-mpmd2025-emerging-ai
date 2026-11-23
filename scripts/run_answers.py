@@ -193,6 +193,10 @@ def summarize(records):
         print(f"refused on answerable questions: {sum(r['abstained'] for r in ans)}/{len(ans)}")
         print(f"answers without any citation   : {sum(not r['abstained'] and not r['cited_chunk_ids'] for r in ans)}")
     print(f"answers citing unseen passages : {sum(bool(r['invalid_citations']) for r in records)}")
+    cond = [r for r in records if r.get("conditional")]
+    if cond:
+        print(f"'it depends' answers           : {len(cond)} ({sum(r['quoted'] for r in cond)} with a quote): "
+              + ", ".join(r["qid"] for r in cond))
     conf = [r["confidence"] for r in records if r.get("confidence") is not None]
     if conf:
         print(f"stated confidence (V1T)        : {len(conf)}/{len(records)} parsed, mean {sum(conf) / len(conf):.2f}")

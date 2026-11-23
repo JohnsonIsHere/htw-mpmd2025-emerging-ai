@@ -89,6 +89,7 @@ Stack: **Python 3.12 for everyone** (pinned in `.python-version` / `pyproject.to
 | CB | closed-book: no passages | repeats the "with vs without retrieval" comparison (lecture 05, Magesh et al.) on our data |
 | V0 | grounded, cite passages, no refusal rule | baseline |
 | V1 | V0 + strict citations + fixed refusal sentence, incl. near misses | abstention |
+| V1D | V1 + conditional answers: when a passage names a condition or who decides, say so, quoting those words with a citation; never "it depends" without a quote | added after the first dev run (laptop question). First result on qwen2.5:3b negative: no quoted conditions, 2 regressions; retest on the shared model |
 | V1T | V1 + confidence target t: answer only if ≥ t confident; model states `Confidence: NN%` | Kalai et al. 2025: grading that rewards guessing causes hallucination; gives calibration data for block 5 |
 | V2 | V1 + scope line per passage + version/precedence rules | the "hard part" of the AI task: which rule version applies |
 
