@@ -50,8 +50,8 @@ API keys go in a local `.env` file (git-ignored), e.g. `GEMINI_API_KEY=...`.
 
 | Role | Part | Member |
 |---|---|---|
-| A | Data: PDFs to chunks | |
-| B | Search | |
+| A | Data: PDFs to chunks | Sujay Suhas Gaikwad |
+| B | Search | Lakshya Garg |
 | C | Answers: citations, refusals | Chang Hsuan Yang |
-| D | Testing: questions, scoring | |
-| E | Business and law | |
+| D | Testing: questions, scoring | Tales Thury Vieira Hauache |
+| E | Business and law | Angela Salapa |

@@ -83,7 +83,7 @@ File types, in plain words:
 | `gold_answer` | the correct answer, short | `At most twice. …` |
 | `gold_pages` | where the answer is: list of `[doc, PDF page]`; for no-answer questions the near-miss pages | `[["23_25", 22], ["RStPO_23_25_EN", 20]]` |
 | `gold_section` | § and paragraph, for humans | `RStPO § 18 (3)` |
-| `author` | who wrote it | `Tales` |
+| `author` | who wrote it (full name) | `Tales Thury Vieira Hauache` |
 | `frozen` | `true` once locked: nobody tunes on it | `true` |
 
 **Why pages, not chunk ids:** Role A may still change how the text is cut. Pages don't change, so the correct answers stay valid whatever the chunking. Search quality is then measured as "was a chunk from a gold page in the top 5?".

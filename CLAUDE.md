@@ -14,15 +14,15 @@ The course brief (`document/Course_Materials/Emerging_AI_Showcase.pdf`) lists ou
 
 ## Roles (one part each, each tests ≥ 2 variants)
 
-| Role | Owns | Experiment |
-|---|---|---|
-| A · Data | PDF parsing, cleaning, chunking → `data/processed/chunks.jsonl` | fixed-length vs section-based chunks |
-| B · Search | BM25, embeddings, hybrid fusion, reranking; README + repo structure | BM25 vs dense vs hybrid vs hybrid+rerank; EN vs DE questions |
-| **C · Answers** | prompts, citation format, refusal / abstention rule, confidence + calibration | closed-book vs grounded; refusal rules; confidence target (Kalai et al.) and calibration |
-| D · Testing | 50 frozen questions, scoring, hand labels, LLM judge; AI-use log, contribution map | LLM judge vs human labels |
-| E · Business & law | maturity/hype, cost, EU AI Act, long-context baseline; SOURCES list, slides | all docs in prompt vs RAG: accuracy and € per answer |
+| Role | Member | Owns | Experiment |
+|---|---|---|---|
+| A · Data | Sujay Suhas Gaikwad | PDF parsing, cleaning, chunking → `data/processed/chunks.jsonl` | fixed-length vs section-based chunks |
+| B · Search | Lakshya Garg | BM25, embeddings, hybrid fusion, reranking; README + repo structure | BM25 vs dense vs hybrid vs hybrid+rerank; EN vs DE questions |
+| **C · Answers** | Chang Hsuan Yang | prompts, citation format, refusal / abstention rule, confidence + calibration | closed-book vs grounded; refusal rules; confidence target (Kalai et al.) and calibration |
+| D · Testing | Tales Thury Vieira Hauache | 50 frozen questions, scoring, hand labels, LLM judge; AI-use log, contribution map | LLM judge vs human labels |
+| E · Business & law | Angela Salapa | maturity/hype, cost, EU AI Act, long-context baseline; SOURCES list, slides | all docs in prompt vs RAG: accuracy and € per answer |
 
-The repo owner works as **Role C (Answers)**. When helping them, the code in scope is the generation step: `src/answer/` (or equivalent), prompt templates, citation parsing, abstention logic, and their runs under `runs/`. Do not rewrite other roles' modules without being asked; propose changes instead.
+The repo owner, Chang Hsuan Yang, works as **Role C (Answers)**. When helping them, the code in scope is the generation step: `src/answer/` (or equivalent), prompt templates, citation parsing, abstention logic, and their runs under `runs/`. Do not rewrite other roles' modules without being asked; propose changes instead.
 
 ## LLM / model policy
 
