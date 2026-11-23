@@ -68,7 +68,7 @@ SOURCES.md                    every source, graded A/B/C
 AI_USE_LOG.md                 every use of an AI tool (incl. Claude Code)
 ```
 
-Stack: Python, PyMuPDF or Docling, `rank_bm25`, a multilingual embedding model + reranker, FAISS or numpy, one LLM API wrapper. **No heavy framework** (no LangChain/LlamaIndex): every line must be explainable in the oral exam.
+Stack: **Python 3.12 for everyone** (pinned in `.python-version` / `pyproject.toml`, managed with `uv`; add packages with `uv add` and commit `uv.lock`), PyMuPDF or Docling, `rank_bm25`, a multilingual embedding model + reranker, FAISS or numpy, one LLM API wrapper. **No heavy framework** (no LangChain/LlamaIndex): every line must be explainable in the oral exam.
 
 ## Answer behaviour (Role C contract)
 

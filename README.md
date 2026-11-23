@@ -21,13 +21,16 @@ tests/               unit tests: python3 -m unittest discover tests
 
 ## Quick start
 
-Python 3.10+, standard library only so far; `pdftotext` (poppler) for the page fixture.
+Everyone uses **Python 3.12** (pinned in `.python-version` and `pyproject.toml`), managed with [uv](https://docs.astral.sh/uv/). Core code is standard library only; `pdftotext` (poppler) is needed for the page fixture.
 
 ```bash
-python3 -m unittest discover tests
-python3 scripts/make_page_chunks.py          # temporary page-level chunks for testing
-python3 scripts/run_answers.py --mode gold --variant V1 --exp demo   # offline mock model
+uv sync                                       # creates .venv with Python 3.12
+uv run python -m unittest discover tests
+uv run python scripts/make_page_chunks.py     # temporary page-level chunks for testing
+uv run python scripts/run_answers.py --mode gold --variant V1 --exp demo   # offline mock model
 ```
+
+Add a package with `uv add <name>` so `pyproject.toml` and `uv.lock` stay in sync, and commit both.
 
 API keys go in a local `.env` file (git-ignored), e.g. `GEMINI_API_KEY=...`.
 

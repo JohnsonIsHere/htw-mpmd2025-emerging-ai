@@ -1,0 +1,9 @@
+[project]
+name = "htw-regulations-assistant"
+version = "0.1.0"
+description = "RAG assistant for HTW MPMD exam regulations, with a hallucination measurement"
+readme = "README.md"
+# Pinned to 3.12 for the whole team: newer versions (3.15) lack installers for
+# common packages such as Streamlit's dependencies. Core code is standard library only.
+requires-python = "==3.12.*"
+dependencies = []

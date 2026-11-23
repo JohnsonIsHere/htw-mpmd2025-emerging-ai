@@ -5,6 +5,7 @@
 
 # local caches and generated data
 .cache/
+.venv/
 __pycache__/
 *.pyc
 data/fixtures/
