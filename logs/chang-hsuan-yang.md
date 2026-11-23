@@ -1,0 +1,93 @@
+# Work log: Chang Hsuan Yang (Role C · Answers)
+
+One entry per working day. What I tried, what failed, what I changed, with pointers to files and runs.
+
+---
+
+## 2026-11-23
+
+### My role: C · Answers (cited answer or refusal)
+
+**What I built**
+- `src/answer/`: the answer step. It takes passages, asks the model, and returns an answer with citations, or the fixed refusal sentence.
+  - One model wrapper for all providers (Ollama, Gemini, Grok): teammates choose their own model, and the final run uses one shared model.
+  - Parsing: reads the citations, flags citations of pages the model was never shown, detects refusals and reads stated confidence.
+- `scripts/run_answers.py`, with two modes:
+  - gold mode: the correct pages are given, which tests my step alone;
+  - retrieval mode: uses Role B's results.
+  Every run is saved in `runs/` with its settings.
+- Six variants to compare:
+  - CB: closed-book, no documents;
+  - V0: grounded, no refusal rule;
+  - V1: strict citations + refusal;
+  - V1D: "it depends" with a quoted condition;
+  - V1T: confidence target from Kalai et al. 2025 (lecture 05);
+  - V2: told which rule version applies to whom.
+
+**Why this design** (links to the lecture)
+- Grounding vs closed-book repeats lecture 05's comparison (Magesh et al.: legal tools with retrieval still hallucinate 17–33%).
+- A fixed refusal sentence makes refusals countable.
+- V1T: grading that rewards guessing causes hallucination, so a wrong answer costs t/(1−t) points.
+- No confidence number is shown to students (lecture 06, UX for uncertainty).
+
+**First experiment:** 13 practice questions (`eval/dev/`, not part of the 50) × 6 variants on qwen2.5:3b, locally, gold mode.
+
+| Variant | Correct | Wrong | Wrong refusal |
+|---|---|---|---|
+| CB | 2/11 | 8 | 0 |
+| V0 | 7/11 | 4 | 0 |
+| V1 | 9/11 | 1 | 1 |
+| V1D | 7/11 | 1 | 2 |
+| V1T | 8/11 | 0 | 2 |
+| V2 | 8/11 | 1 | 0 |
+
+Correct and wrong count answerable questions; partial answers are left out. Source: `eval/dev/labels_c_dev_gold_qwen3b.csv` (first pass by Claude Code, to check). Runs: `runs/c_dev_gold_qwen3b_*`.
+
+**What I learned**
+1. Closed-book makes things up: "MPMD is taught in German", "the colloquium is not public".
+2. Without a refusal rule (V0) it answers unanswerable questions: it calculated a "maximum work hours" from the total workload.
+3. Strict rules trade wrong answers for wrong refusals. V1T: 0 wrong, 2 wrong refusals.
+4. The 3B model can't give confidence. It stated one on 3 of 13 answers, always 100%, so calibration needs the bigger model.
+5. V1D failed. A diagnostic showed why: the model links "aids" to the rule but not "laptop" (the regulation says *Hilfsmittel*). That's a wording gap for search and query rewriting, not a prompt problem. I didn't patch the prompt for that one question, to avoid tuning to it.
+6. The 3B model is unstable: the answer flipped with the order of the pages, and it cited p. 23 for text on p. 17.
+
+**What failed / what I changed**
+- Confidence not read: the model wrote "Confidence: 100%" at the end of a sentence, so the parser missed it. Fixed, with a test.
+- A refusal not detected: "not available" wasn't counted. Fixed.
+- The V1T prompt contradicted itself: "refusal sentence and nothing else" vs. "always add confidence". Fixed.
+
+**My test questions**
+- 10 German questions for the frozen set: 6 simple, 2 tricky, 2 no-answer. Each was checked against the exact PDF page and paragraph, with English translations.
+- 13 practice questions for my own tuning, in `eval/dev/`.
+
+### My contributions to the team (beyond Role C)
+- `CLAUDE.md`: project conventions (documents and versions, which rule wins, file formats, evaluation rules, course rules for AI tools).
+- GitHub repo setup: private repo, README, AI-use log, sources list, `.gitignore`.
+- Python 3.12 pinned with uv for everyone.
+- Team question sheet:
+  - fixed the encoding, so umlauts showed correctly in Excel;
+  - repaired corrupted § signs in a teammate's rows;
+  - flagged issues in teammates' rows: a page range turning into a date, and "more than" vs "at least two years".
+- Shared docs: a team glossary of 68 terms, and a demo layout sketch (3 screens) for the team to review.
+- Lecture material reviewed: the case-study brief and lectures 04–06, and suggested changes to the plan: closed-book baseline, penalty score, calibration, McNemar's test.
+
+### AI use (also in `AI_USE_LOG.md`)
+Claude Code generated the answer-step code, scripts, tests, CLAUDE.md, the glossary and the demo sketch. I gave the specs and decided the variant design.
+
+What the AI got wrong, caught during review (for the AI-use slide):
+1. Wrong line endings when appending to the CSV.
+2. Absolute home-folder paths saved in run configs.
+3. The V1T prompt contradicting itself.
+4. The confidence parser missing bold and inline formats.
+
+### Open / next
+- Blockers:
+  - Role D: practice set, the 50 locked, label format;
+  - Roles A and B: `chunks.jsonl`, `retrieval.jsonl`;
+  - team: choice of the shared model.
+- Next: check my labels; run a bigger model in gold mode; tell Role B about the laptop/*Hilfsmittel* gap.
+- For Thilo on 30 Nov:
+  - Is gold vs retrieval a valid way to separate my errors from search errors?
+  - Our 50 + 15 split vs his "40 development / 10 held out" advice.
+  - Is a free-tier model acceptable?
+  - Is the RAG sandbox available?
