@@ -43,6 +43,6 @@ API keys go in a local `.env` file (git-ignored), e.g. `GEMINI_API_KEY=...`.
 |---|---|---|
 | A | Data: PDFs to chunks | |
 | B | Search | |
-| C | Answers: citations, refusals | Johnson |
+| C | Answers: citations, refusals | Chang Hsuan Yang |
 | D | Testing: questions, scoring | |
 | E | Business and law | |
