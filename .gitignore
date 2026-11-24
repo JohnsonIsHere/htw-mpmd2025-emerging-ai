@@ -1,0 +1,23 @@
+# secrets: API keys live here, never commit
+.env
+.env.*
+!.env.example
+
+# local caches and generated data
+.cache/
+.venv/
+.pytest_cache/
+.coverage
+htmlcov/
+__pycache__/
+*.pyc
+data/fixtures/
+
+# regulation PDFs, course slides and the team question sheet come from the team Google Drive:
+# everyone downloads them into document/ locally, nothing in it is tracked
+document/
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/

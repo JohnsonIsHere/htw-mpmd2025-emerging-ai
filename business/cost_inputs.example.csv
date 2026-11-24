@@ -1,0 +1,10 @@
+item,value,unit,source,source_grade,checked_on,checked_by
+questions_to_programme_office_per_month,,questions/month,own enquiry to programme office (estimate),B,,
+share_of_questions_becoming_email,,%,own enquiry to programme office (estimate),B,,
+minutes_per_email_answer,,min,own enquiry to programme office (estimate),B,,
+staff_cost_per_hour,,EUR/h,"own enquiry 24 Nov (Reißmann, Sieland, Annett); fallback: public TV-L pay table + employer share, own assumption",B,,
+price_input_tokens,,EUR per 1M tokens,provider pricing page (shared final model),A,,
+price_output_tokens,,EUR per 1M tokens,provider pricing page (shared final model),A,,
+avg_input_tokens_per_answer,,tokens,runs/<final>/answers.jsonl,own run,,
+avg_output_tokens_per_answer,,tokens,runs/<final>/answers.jsonl,own run,,
+fixed_cost_per_month,,EUR/month,"hosting estimate, own assumption",B,,

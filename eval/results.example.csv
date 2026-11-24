@@ -1,0 +1,2 @@
+exp,variant,mode,model,n,correct,partial,wrong,refused_ok,refused_wrong,accuracy,accuracy_ci95,hallucination_rate,penalty_score,brier,eur_per_answer,median_latency_s,recall_at_5
+c_v1_retrieval_shared,V1,retrieval,[shared model],50,,,,,,,,,,,,,

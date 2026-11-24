@@ -1,0 +1,56 @@
+{
+  "tokenizer": "BAAI/bge-m3",
+  "max_tokens": 500,
+  "overlap_tokens": 50,
+  "documents": [
+    {
+      "doc": "15_25",
+      "document_name": "15_25.pdf",
+      "version": "",
+      "lang": "de",
+      "page_count": 60,
+      "empty_pages": [],
+      "page_errors": [],
+      "warnings": [],
+      "fixed_size_chunks": 46,
+      "section_based_chunks": 183
+    },
+    {
+      "doc": "19_22",
+      "document_name": "19_22.pdf",
+      "version": "",
+      "lang": "de",
+      "page_count": 14,
+      "empty_pages": [],
+      "page_errors": [],
+      "warnings": [],
+      "fixed_size_chunks": 10,
+      "section_based_chunks": 62
+    },
+    {
+      "doc": "module_handbook_mpmd_2024",
+      "document_name": "module_handbook_mpmd_2024.pdf",
+      "version": "",
+      "lang": "en",
+      "page_count": 31,
+      "empty_pages": [],
+      "page_errors": [],
+      "warnings": [],
+      "fixed_size_chunks": 41,
+      "section_based_chunks": 108
+    },
+    {
+      "doc": "RStPO_23_25_EN",
+      "document_name": "RStPO_23_25_EN.pdf",
+      "version": "",
+      "lang": "en",
+      "page_count": 39,
+      "empty_pages": [],
+      "page_errors": [],
+      "warnings": [],
+      "fixed_size_chunks": 46,
+      "section_based_chunks": 76
+    }
+  ],
+  "failed_documents": []
+}

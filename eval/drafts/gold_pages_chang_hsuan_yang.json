@@ -1,0 +1,13 @@
+{
+  "_note": "Gold PDF pages (doc stem, 1-based PDF page) for Chang Hsuan Yang's 10 questions, temporary qids in sheet order. No-answer questions list the near-miss pages: the model sees the related topic and must still refuse.",
+  "chang-hsuan-yang-01": [["23_25", 20]],
+  "chang-hsuan-yang-02": [["23_25", 29]],
+  "chang-hsuan-yang-03": [["23_25", 30]],
+  "chang-hsuan-yang-04": [["23_25", 28]],
+  "chang-hsuan-yang-05": [["23_25", 32]],
+  "chang-hsuan-yang-06": [["23_25", 34]],
+  "chang-hsuan-yang-07": [["15_25", 10], ["15_25", 11], ["23_25", 31]],
+  "chang-hsuan-yang-08": [["15_25", 7], ["15_25", 11], ["17_19", 7]],
+  "chang-hsuan-yang-09": [["15_25", 8], ["15_25", 9]],
+  "chang-hsuan-yang-10": [["23_25", 6]]
+}
