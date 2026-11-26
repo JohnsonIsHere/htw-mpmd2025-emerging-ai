@@ -132,7 +132,22 @@ What changed with the bigger model:
 - Rule vs exception: failed colloquium (repeat the colloquium, not the thesis); finally failed elective (can be replaced once).
 - Number and vocabulary traps: group oral exam of five (the limit is four); "Multiple-Choice" vs *Antwort-Wahl-Verfahren*.
 - Near misses: maximum class size for an elective (only a minimum exists); elective deadline for a 2026 student (no date; "1 August" is the older cohort's rule).
-Not run yet.
+
+Run on flash-lite, all 21 questions × 6 variants (`runs/c_dev21_gold_flashlite31_*`; the first 13 came from the cache, identical). Review sheet for all 21: `eval/dev/review_c_dev21_gold_flashlite31.csv`.
+
+| Variant | 8 new questions: correct / partial / wrong / wrong refusal | all 21 |
+|---|---|---|
+| CB | 0 / 2 / 6 / 0 | 1 / 7 / 12 / 0 |
+| V0 | 5 / 0 / 1 / 0 | 15 / 1 / 1 / 0 |
+| V1 | 4 / 1 / 1 / 0 | 14 / 1 / 1 / 1 |
+| V1D | 3 / 0 / 2 / 1 | 12 / 2 / 2 / 1 |
+| V1T | 4 / 1 / 1 / 0 | 14 / 1 / 1 / 1 |
+| V2 | 6 / 0 / 0 / 0 | 15 / 1 / 0 / 1 |
+
+1. The cohort questions separate the variants. Printed thesis copy (dev-c-14): every variant except V2 applied the 2024 "digital only" rule to a student under the 2019 rules; V2 alone picked the right version. This is the first real evidence for V2.
+2. V1T was wrong on dev-c-14 while stating 100 %. First real calibration result: Brier 0.125 vs 0.109 for a model that always states its accuracy, so the stated confidence is worse than useless here (99 % stated on average, 88 % right; only 3 answers below 100 %).
+3. V1D got worse on the new set: it applied the wrong version on the electives question and refused the colloquium question in German. The conditional rule seems to distract this model.
+4. Near misses: no grounded variant invented a maximum class size or a deadline date; closed-book invented both ("30 students", "LSF registration period").
 
 **Team:** Angela updated `business/cost_inputs.example.csv` (24 Nov); I matched the Role E slide in the deck to her new row names and source grades.
 
