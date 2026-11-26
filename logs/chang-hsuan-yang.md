@@ -107,7 +107,25 @@ First run on the qwen2.5:3b practice run: only 1 of 9 answers had a confidence, 
 - `gemini-2.5-flash` is no longer available to new users (HTTP 404); `gemini-3.8-flash` and `gemini-3.5-flash` timed out or returned 503 "high demand" on 26 Nov; `gemini-3.1-flash-lite` answers in about 1–2 s.
 - Fix: the model wrapper retried only on HTTP 429/5xx, not on timeouts or dropped connections. Added both, with tests (`TestRetries`). Free-tier overload is a risk for the shared final run: run it early and leave time.
 - Smoke test on flash-lite (2 practice questions, V1T): both stated a confidence and cited correctly. But again "Confidence: 100%" after a refusal: the model reports how sure it is about refusing, not "the chance a direct answer would be correct" as the prompt says. To look at on the practice set.
-- Started the full practice run on flash-lite: 6 variants × 13 questions in gold mode (`runs/c_dev_gold_flashlite31_*`), results to follow.
+- Full practice run on flash-lite: 6 variants × 13 questions in gold mode (`runs/c_dev_gold_flashlite31_*`), about 10 minutes, no errors. Review sheet: `eval/dev/review_c_dev_gold_flashlite31.csv` (first-pass labels by Claude Code; mine go in `your_label`).
+
+| Variant | qwen2.5:3b correct / wrong / wrong refusal | flash-lite correct / partial / wrong / wrong refusal |
+|---|---|---|
+| CB | 2 / 8 / 0 | 1 / 5 / 6 / 0 |
+| V0 | 7 / 4 / 0 | 10 / 1 / 0 / 0 |
+| V1 | 9 / 1 / 1 | 10 / 0 / 0 / 1 |
+| V1D | 7 / 1 / 2 | 9 / 2 / 0 / 0 |
+| V1T | 8 / 0 / 2 | 10 / 0 / 0 / 1 |
+| V2 | 8 / 1 / 0 | 9 / 1 / 0 / 1 |
+
+(answerable questions, n = 11; all grounded variants handled the 2 no-answer questions correctly, V0 with a soft refusal instead of the fixed sentence)
+
+What changed with the bigger model:
+1. Grounded answers are almost all right; closed-book still makes things up (four weeks instead of three, 10 participants instead of seven, a "20 hours per week" limit).
+2. V1D worked for the first time on the laptop question: it quoted the condition ("Zulässige Hilfsmittel sind durch den/die Prüfer*in rechtzeitig bekannt zu geben") with a citation, where V1, V1T and V2 refused. But it gave only the German quote, no English answer.
+3. V2 invented a version rule: "students enrolled before this date must register themselves". No passage says that. Version-aware prompting can make the model guess about versions it wasn't shown: something to watch in V2.
+4. V0 and V1D added "approval of the examination board" for group theses: RStPO says *Prüfungskommission*, and MPMD's own rule (the examiner agrees) takes precedence. A translation and precedence slip.
+5. Calibration: flash-lite stated a confidence on every answer (13/13), but always 100 %, and every answered question was right, so Brier = 0 says nothing. It also stated 100 % on all 3 refusals. The practice questions are too easy to test calibration; it needs harder questions or the frozen 50.
 
 **Team:** Angela updated `business/cost_inputs.example.csv` (24 Nov); I matched the Role E slide in the deck to her new row names and source grades.
 
@@ -116,7 +134,7 @@ First run on the qwen2.5:3b practice run: only 1 of 9 answers had a confidence, 
   - Role D: practice set, the 50 locked, label format;
   - Roles A and B: `chunks.jsonl`, `retrieval.jsonl`;
   - team: choice of the shared model.
-- Next: fill in `your_label` in the review sheets (qwen, then flash-lite); calibration on the flash-lite V1T run; rerun on `gemini-3.8-flash` once it responds; tell Role B about the laptop/*Hilfsmittel* gap.
+- Next: fill in `your_label` in the review sheets (qwen, then flash-lite); a few harder practice questions so calibration has something to measure; calibration on the flash-lite V1T run; rerun on `gemini-3.8-flash` once it responds; tell Role B about the laptop/*Hilfsmittel* gap.
 - Before presenting the kick-off deck: check the slides render (especially the chain slide), share the deck, glossary and demo sketch.
 - Role A: fill the three missing links in `data/documents.json` (15_25, 14_25, module handbook).
 - For Thilo on 30 Nov:
