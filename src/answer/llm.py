@@ -118,6 +118,12 @@ def _http_chat(messages, cfg):
                 time.sleep(min(wait, 60))
                 continue
             raise RuntimeError(f"{cfg.provider} HTTP {e.code}: {e.read()[:300]!r}") from e
+        except (TimeoutError, urllib.error.URLError) as e:
+            # no reply in time or connection dropped (overloaded free tiers): wait and retry
+            if attempt < cfg.max_retries - 1:
+                time.sleep(min(2 ** (attempt + 1), 60))
+                continue
+            raise RuntimeError(f"{cfg.provider}: no reply after {cfg.max_retries} tries ({e})") from e
     raise RuntimeError("unreachable")
 
 

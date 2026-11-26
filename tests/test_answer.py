@@ -122,5 +122,30 @@ class TestPipeline(unittest.TestCase):
         self.assertEqual(shown, "Ja [RStPO Ba/Ma 2024/2025 (AMBl. 23/25), PDF p. 20].")
 
 
+class TestRetries(unittest.TestCase):
+    """Free tiers time out or drop connections: the wrapper waits and tries again."""
+
+    def _cfg(self):
+        return LLMConfig(provider="ollama", model="m", cache_dir=tempfile.mkdtemp(), max_retries=3)
+
+    def test_timeout_then_success(self):
+        import io, json
+        from unittest import mock
+        from answer import llm
+        reply = io.BytesIO(json.dumps({"choices": [{"message": {"content": "ok"}}],
+                                       "usage": {"prompt_tokens": 3, "completion_tokens": 1}}).encode())
+        with mock.patch.object(llm.urllib.request, "urlopen", side_effect=[TimeoutError(), reply]), \
+                mock.patch.object(llm.time, "sleep"):
+            self.assertEqual(llm._http_chat([{"role": "user", "content": "hi"}], self._cfg()), ("ok", 3, 1))
+
+    def test_gives_up_with_clear_error(self):
+        from unittest import mock
+        from answer import llm
+        with mock.patch.object(llm.urllib.request, "urlopen", side_effect=TimeoutError()), \
+                mock.patch.object(llm.time, "sleep"):
+            with self.assertRaisesRegex(RuntimeError, "no reply after 3 tries"):
+                llm._http_chat([{"role": "user", "content": "hi"}], self._cfg())
+
+
 if __name__ == "__main__":
     unittest.main()
