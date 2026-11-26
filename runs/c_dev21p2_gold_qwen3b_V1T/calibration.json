@@ -1,0 +1,32 @@
+{
+  "run": "runs/c_dev21p2_gold_qwen3b_V1T",
+  "variant": "V1T",
+  "t": 0.75,
+  "labels": "eval/dev/review_c_dev21p2_gold_qwen3b.csv",
+  "label_source": {
+    "claude_label": 21
+  },
+  "partial_counts_as": 0.0,
+  "n_questions": 21,
+  "n_answered": 9,
+  "n_with_confidence": 3,
+  "answered_without_confidence": [
+    "dev-c-02",
+    "dev-c-04",
+    "dev-c-06",
+    "dev-c-09",
+    "dev-c-11",
+    "dev-c-15"
+  ],
+  "missing_label": [],
+  "answered_below_t": [],
+  "refused_at_or_above_t": [
+    "dev-c-08",
+    "dev-c-12"
+  ],
+  "brier": 0.0,
+  "reference_brier": 0.0,
+  "ece": 0.0,
+  "accuracy": 1.0,
+  "mean_confidence": 1.0
+}
