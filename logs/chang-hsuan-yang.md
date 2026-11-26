@@ -162,7 +162,20 @@ Run on flash-lite, all 21 questions × 6 variants (`runs/c_dev21_gold_flashlite3
 - V1T: refusals now come with 0 % (was 100 %), so the model follows its own target. But answers are still all 100 %, including the wrong one (dev-c-14): Brier 0.0625 vs 0.0586 reference. Prompting alone doesn't fix overconfidence on this model.
 - V2: the invented older-cohort rule (dev-c-10) is gone, but a new misapplication appeared (dev-c-09: RStPO presented as the rule "for all other students"). Net: no better.
 - Caution: n = 17; a difference of one answer is noise, and some answers changed wording although the relevant rule didn't change.
- `business/cost_inputs.example.csv` (24 Nov); I matched the Role E slide in the deck to her new row names and source grades.
+
+**qwen2.5:3b with the p2 V1T prompt** (21 questions, local, `runs/c_dev21p2_gold_qwen3b_V1T`, labels in `eval/dev/review_c_dev21p2_gold_qwen3b.csv`): to see whether the clearer confidence rule helps a small model.
+
+| V1T | answers with a confidence | answered questions with a confidence | correct / partial / wrong / wrong refusal |
+|---|---|---|---|
+| qwen 3B, p1 (13 questions) | 3 / 13 | 1 / 9 | 8 / 1 / 0 / 2 (of 11) |
+| qwen 3B, p2 | 8 / 21 | 3 / 9 | 6 / 2 / 2 / 7 (of 17) |
+| flash-lite, p2 | 21 / 21 | 16 / 17 | 15 / 0 / 1 / 1 (of 17) |
+
+- The clearer wording helped only a little: still no confidence on 6 of 9 answers, and the 3 it gave were all 100 %. Two refusals still came with 100 %. Calibration is impossible on this model.
+- The harder questions break the 3B model: 7 wrong refusals out of 17, one answer that pasted unrelated passage text, one that gave the right answer and then the refusal sentence.
+- Finding for the report: verbal confidence needs a capable model. On the small model it is missing or always 100 %; on flash-lite it is present but still 100 % on a wrong answer.
+
+**Team:** Angela updated `business/cost_inputs.example.csv` (24 Nov); I matched the Role E slide in the deck to her new row names and source grades.
 
 ### Open / next
 - Blockers:
