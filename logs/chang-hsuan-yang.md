@@ -127,6 +127,13 @@ What changed with the bigger model:
 4. V0 and V1D added "approval of the examination board" for group theses: RStPO says *Prüfungskommission*, and MPMD's own rule (the examiner agrees) takes precedence. A translation and precedence slip.
 5. Calibration: flash-lite stated a confidence on every answer (13/13), but always 100 %, and every answered question was right, so Brier = 0 says nothing. It also stated 100 % on all 3 refusals. The practice questions are too easy to test calibration; it needs harder questions or the frozen 50.
 
+**8 harder practice questions** (dev-c-14 to dev-c-21), because the first 13 were too easy to test calibration. Now 21: 9 simple, 8 tricky, 4 no-answer; 3 in German. Each checked against the PDF page, and against the frozen 50 so they don't test the same sentence.
+- Cohort traps: printed thesis copy for a 2024 student (2019 rule still applies: the 2022 amendment only changes § 7 (3), § 13 and Anlage 3); electives for a 2022 student (amendment: MPMD 1.4 and 3.5, at least 3 per winter semester).
+- Rule vs exception: failed colloquium (repeat the colloquium, not the thesis); finally failed elective (can be replaced once).
+- Number and vocabulary traps: group oral exam of five (the limit is four); "Multiple-Choice" vs *Antwort-Wahl-Verfahren*.
+- Near misses: maximum class size for an elective (only a minimum exists); elective deadline for a 2026 student (no date; "1 August" is the older cohort's rule).
+Not run yet.
+
 **Team:** Angela updated `business/cost_inputs.example.csv` (24 Nov); I matched the Role E slide in the deck to her new row names and source grades.
 
 ### Open / next
@@ -134,7 +141,7 @@ What changed with the bigger model:
   - Role D: practice set, the 50 locked, label format;
   - Roles A and B: `chunks.jsonl`, `retrieval.jsonl`;
   - team: choice of the shared model.
-- Next: fill in `your_label` in the review sheets (qwen, then flash-lite); a few harder practice questions so calibration has something to measure; calibration on the flash-lite V1T run; rerun on `gemini-3.8-flash` once it responds; tell Role B about the laptop/*Hilfsmittel* gap.
+- Next: fill in `your_label` in the review sheets (qwen, then flash-lite); run the 8 new practice questions, then calibration on all 21; calibration on the flash-lite V1T run; rerun on `gemini-3.8-flash` once it responds; tell Role B about the laptop/*Hilfsmittel* gap.
 - Before presenting the kick-off deck: check the slides render (especially the chain slide), share the deck, glossary and demo sketch.
 - Role A: fill the three missing links in `data/documents.json` (15_25, 14_25, module handbook).
 - For Thilo on 30 Nov:
