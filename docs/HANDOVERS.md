@@ -222,7 +222,9 @@ Why hybrid: BM25 misses English questions against German text ("laptop" vs *Hilf
    `uv run python scripts/run_answers.py --exp c_<variant>_gold_<model> --mode gold --variant V1 --provider ollama --model qwen2.5:3b`
 2. **Retrieval mode** (uses Role B's file; adds search errors):
    `... --mode retrieval --retrieval runs/b_hybrid_rrf_<model>/retrieval.jsonl`
-3. Compare variants (`CB`, `V0`, `V1`, `V1D`, `V1T`, `V2`) and classify failures with lecture 05's four causes: retrieval miss, passage ignored, outdated passage, citation does not support the claim. Calibration (Brier, reliability diagram) from `confidence` in `V1T`.
+3. Compare variants (`CB`, `V0`, `V1`, `V1D`, `V1T`, `V2`) and classify failures with lecture 05's four causes: retrieval miss, passage ignored, outdated passage, citation does not support the claim. Calibration (Brier, reliability diagram) from `confidence` in `V1T`:
+   `uv run python scripts/calibrate.py --run runs/c_v1t_gold_<model> --labels runs/c_v1t_gold_<model>/labels.csv`
+   writes `calibration.json`, `calibration_bins.csv` and `reliability.svg` into the run folder.
 
 ### Role D · Testing: questions in, grades out
 1. **Start:** convert the team sheet into `eval/questions.jsonl` (50, frozen) and `eval/practice.jsonl` (15, for tuning); check every `gold_pages` entry against the PDF.

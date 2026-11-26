@@ -85,6 +85,15 @@ What the AI got wrong, caught during review (for the AI-use slide):
 3. The V1T prompt contradicting itself.
 4. The confidence parser missing bold and inline formats.
 
+## 2026-11-26
+
+**Calibration script** (`scripts/calibrate.py`, maths in `src/answer/calibration.py`): reads a V1T run and the labels, writes `calibration.json`, `calibration_bins.csv` and `reliability.svg` into the run folder.
+- Only answered questions count: the prompt defines confidence as "probability that a direct answer would be correct", and a refusal has no answer to check.
+- Brier score next to a reference Brier (always stating the overall accuracy), so the number means something; ECE and few bins (0–50, 50–75, 75–90, 90–100 %) because n is small.
+- Also checks whether the model followed its own target: answers below t, refusals at or above t.
+
+First run on the qwen2.5:3b practice run: only 1 of 9 answers had a confidence, so no calibration result yet. It did show a new problem: the model refused on dev-c-08 and dev-c-12 while stating 100 % confidence, so it doesn't follow its own target. Needs the bigger model.
+
 ### Open / next
 - Blockers:
   - Role D: practice set, the 50 locked, label format;
