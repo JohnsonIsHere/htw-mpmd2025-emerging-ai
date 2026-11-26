@@ -31,7 +31,7 @@ sys.path.insert(0, str(ROOT / "src"))
 
 from answer.llm import PROVIDERS, LLMConfig, load_dotenv  # noqa: E402
 from answer.pipeline import answer_question  # noqa: E402
-from answer.prompts import VARIANTS  # noqa: E402
+from answer.prompts import PROMPT_VERSION, VARIANTS  # noqa: E402
 
 TEAM_CSV = ROOT / "document" / "3.4 Emerging Technology Project Documents - Questions.csv"
 
@@ -184,6 +184,7 @@ def main():
             return str(v)
 
     settings = {k: rel(v) for k, v in vars(args).items()}
+    settings["prompt_version"] = PROMPT_VERSION
     settings.update(chunks_used=str(chunks_path.relative_to(ROOT)), n_questions=len(records),
                     run_at=datetime.now(timezone.utc).isoformat(timespec="seconds"))
     write_config(out_dir / "config.yaml", settings)

@@ -101,6 +101,8 @@ Stack: **Python 3.12 for everyone** (pinned in `.python-version` / `pyproject.to
 | V1T | V1 + confidence target t: answer only if ≥ t confident; model states `Confidence: NN%` | Kalai et al. 2025: grading that rewards guessing causes hallucination; gives calibration data for block 5 |
 | V2 | V1 + scope line per passage + version/precedence rules | the "hard part" of the AI task: which rule version applies |
 
+Prompt texts are versioned (`PROMPT_VERSION` and its history in `prompts.py`; every run's `config.yaml` records it). Tune only on the practice questions.
+
 Optional if time: a self-check pass (second call verifies each claim against its cited passage; "RAG 2.0" self-correcting pattern, lecture 04), at roughly double the cost. Run every variant in **gold mode** (gold passages: answer-step errors only) and **retrieval mode** (adds retrieval errors), and classify failures with lecture 05's four causes: retrieval miss, passage ignored, outdated passage, citation does not support the claim.
 
 Scoring next to plain accuracy: **penalty score** with the same t, +1 correct, 0 refusal, −t/(1−t) wrong, so refusing is not punished like a wrong answer. Calibration for V1T: Brier score and a coarse reliability diagram (n = 50, few bins: state this as a limit). Track pass rate, cost and latency together.

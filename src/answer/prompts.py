@@ -19,9 +19,25 @@ V2   versions: V1 + each passage says which students it applies to, and the
 
 All grounded variants see the same passages in the same order; only the
 instructions (and for V2 the scope line in each passage header) change.
+
+Prompt versions (PROMPT_VERSION is written into every run's config.yaml; runs
+without it used p1). Tuned on the practice questions only, never the frozen 50.
+p1  23 Nov: first version.
+p2  26 Nov, after the 21-question practice run on gemini-3.1-flash-lite:
+    V1D  answered with a German quote only (dev-c-08) and refused a plain rule
+         (dev-c-16): now the answer is always explained in the question's
+         language, the quote only supports it, and plain rules get plain answers.
+    V1T  stated 100 % on nearly everything, also on a wrong answer (dev-c-14)
+         and after refusals: now confidence is checked fact by fact, 100 % is
+         reserved for facts stated literally, and the refusal case is explicit.
+    V2   rule 7 forced a sentence on the older rule, so the model invented one
+         (dev-c-10): now only versions shown in the passages may be described;
+         a stated enrolment date selects one version; amendments only replace
+         the paragraphs they name.
 """
 
 VARIANTS = ("CB", "V0", "V1", "V1D", "V1T", "V2")
+PROMPT_VERSION = "p2"
 
 ABSTAIN = {
     "en": "This is not in the regulations I have.",
@@ -71,10 +87,14 @@ _STRICT = (
 _VERSIONS = (
     "\n6. The passages come from different documents and versions. Each passage header says which "
     "students it applies to. The programme rules (StPO MPMD) take precedence over the general rules "
-    "(RStPO) where they differ. A newer version takes precedence for the students it applies to; an "
-    "amendment changes only the paragraphs it names.\n"
-    "7. If the rule depends on when the student enrolled and the question does not say, give the rule "
-    "for students enrolling now first, then one sentence on the older rule, each with its citation."
+    "(RStPO) where they differ. An amendment replaces only the paragraphs it names; for every other "
+    "paragraph the amended document still applies as written.\n"
+    "7. If the question says when the student enrolled, use only the version that applies to that "
+    "student, and say which one it is.\n"
+    "8. If the question does not say when the student enrolled and the passages show different rules "
+    "for different students, give each rule with the students it applies to and its citation.\n"
+    "9. Describe only rules that a passage states. Never guess what another version, another cohort "
+    "or another document says if no passage shows it."
 )
 
 
@@ -90,20 +110,29 @@ _TARGET = (
     "\n6. Answer only if you are at least {t_pct}% confident that your answer is correct and "
     "supported by the passages. Scoring: a correct answer earns 1 point, a wrong answer loses "
     "{penalty} points, and the refusal sentence earns 0 points.\n"
-    "7. End every reply with a separate last line: Confidence: NN% "
-    "(your probability that a direct answer would be correct). When you refuse, this line is "
-    "the only thing allowed after the refusal sentence."
+    "7. Before you decide, check each fact in your answer: is it stated literally in a passage, or "
+    "did you infer it? Does that passage apply to this student (programme, enrolment date, version)? "
+    "Lower your confidence for every inferred fact and every doubt about which rule applies. Use "
+    "100% only if every fact is stated literally in a passage that clearly applies.\n"
+    "8. End every reply with a separate last line: Confidence: NN% "
+    "(in steps of 5: your probability that your best direct answer is correct). The number is "
+    "always about the direct answer, never about refusing: if you refuse, it is the probability "
+    "that the answer you would have given is correct, so it is below {t_pct}%. When you refuse, "
+    "this line is the only thing allowed after the refusal sentence."
 )
 
 
 # A third option between answering and refusing, tied to the passage text:
 # the condition must be quoted, so "it depends" can't become a cheap way out.
 _CONDITIONAL = (
-    "\n6. Some rules give no yes or no, but name a condition or who decides (for example "
-    "\"the examiner announces the permitted aids\", \"if the examination board agrees\"). "
-    "Then do not answer yes or no and do not refuse: say what it depends on and who decides, "
-    "quote the passage's own words that state this in quotation marks, and cite the passage.\n"
-    "7. Use rule 6 only when a passage explicitly states the condition or the decision-maker. "
+    "\n6. If a passage answers the question directly, answer directly as usual. Rule 7 is only for "
+    "questions the passages answer with a condition instead of a yes or no.\n"
+    "7. Some rules name a condition or who decides (for example \"the examiner announces the "
+    "permitted aids\", \"if the examination board agrees\"). Then do not refuse and do not "
+    "answer a plain yes or no: explain in {lang} what the answer depends on and who decides, "
+    "support it with a short quote of the passage's own words in quotation marks, and cite the "
+    "passage. The quote supports your explanation; it never replaces it.\n"
+    "8. Use rule 7 only when a passage explicitly states the condition or the decision-maker. "
     "Never say \"it depends\" on your own judgement: if no passage states a condition, follow rule 3."
 )
 
@@ -116,7 +145,7 @@ def system_prompt(variant: str, lang: str, t: float = 0.75) -> str:
     if variant in ("V1", "V1D", "V1T", "V2"):
         text += _STRICT.format(abstain=ABSTAIN[lang])
     if variant == "V1D":
-        text += _CONDITIONAL
+        text += _CONDITIONAL.format(lang=LANG_NAME[lang])
     if variant == "V1T":
         text += _TARGET.format(t_pct=round(t * 100), penalty=f"{t / (1 - t):g}")
     if variant == "V2":

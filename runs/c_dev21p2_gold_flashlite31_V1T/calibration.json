@@ -1,0 +1,22 @@
+{
+  "run": "runs/c_dev21p2_gold_flashlite31_V1T",
+  "variant": "V1T",
+  "t": 0.75,
+  "labels": "eval/dev/review_c_dev21p2_gold_flashlite31.csv",
+  "label_source": {
+    "claude_label": 21
+  },
+  "partial_counts_as": 0.0,
+  "n_questions": 21,
+  "n_answered": 17,
+  "n_with_confidence": 16,
+  "answered_without_confidence": [],
+  "missing_label": [],
+  "answered_below_t": [],
+  "refused_at_or_above_t": [],
+  "brier": 0.0625,
+  "reference_brier": 0.0586,
+  "ece": 0.0625,
+  "accuracy": 0.9375,
+  "mean_confidence": 1.0
+}

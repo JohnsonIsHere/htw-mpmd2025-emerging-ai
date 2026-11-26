@@ -149,7 +149,20 @@ Run on flash-lite, all 21 questions × 6 variants (`runs/c_dev21_gold_flashlite3
 3. V1D got worse on the new set: it applied the wrong version on the electives question and refused the colloquium question in German. The conditional rule seems to distract this model.
 4. Near misses: no grounded variant invented a maximum class size or a deadline date; closed-book invented both ("30 students", "LSF registration period").
 
-**Team:** Angela updated `business/cost_inputs.example.csv` (24 Nov); I matched the Role E slide in the deck to her new row names and source grades.
+**Prompt version p2 for V1D, V1T, V2** (tuned on the practice set only; history in `src/answer/prompts.py`, `prompt_version` now in every `config.yaml`). Rerun on all 21 (`runs/c_dev21p2_gold_flashlite31_*`, labels in `eval/dev/review_c_dev21p2_gold_flashlite31.csv`).
+
+| Variant | p1 correct / partial / wrong / wrong refusal | p2 |
+|---|---|---|
+| V1D | 12 / 2 / 2 / 1 | 14 / 2 / 1 / 0 |
+| V1T | 14 / 1 / 1 / 1 | 15 / 0 / 1 / 1 |
+| V2 | 15 / 1 / 0 / 1 | 14 / 2 / 0 / 1 |
+
+(17 answerable; all variants handled the 4 no-answer questions in both versions)
+- V1D: the fix worked. Laptop question now explained in English with the quote as support; the colloquium question no longer refused; the electives question now uses the right version.
+- V1T: refusals now come with 0 % (was 100 %), so the model follows its own target. But answers are still all 100 %, including the wrong one (dev-c-14): Brier 0.0625 vs 0.0586 reference. Prompting alone doesn't fix overconfidence on this model.
+- V2: the invented older-cohort rule (dev-c-10) is gone, but a new misapplication appeared (dev-c-09: RStPO presented as the rule "for all other students"). Net: no better.
+- Caution: n = 17; a difference of one answer is noise, and some answers changed wording although the relevant rule didn't change.
+ `business/cost_inputs.example.csv` (24 Nov); I matched the Role E slide in the deck to her new row names and source grades.
 
 ### Open / next
 - Blockers:
