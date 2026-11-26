@@ -74,6 +74,12 @@ Correct and wrong count answerable questions; partial answers are left out. Sour
   - Adjusted my code to match: citation check accepts paragraph chunk ids; gold mode takes all chunks on the gold pages; the runner reads `gold_pages` from `questions.jsonl`.
 - Kick-off deck (16 slides, with speaker notes) to present the setup, the chain of roles, the data in each layer and how to start, to a team with no RAG experience.
 - Review sheet format for grading (`eval/dev/review_c_dev_gold_qwen3b.csv`): question, gold answer, model answer and label on one row, with columns for my own verdict. Replaces the separate labels file.
+- Team set-up, later on 23 Nov:
+  - names for roles A–E in `README.md` and `CLAUDE.md`;
+  - the PDFs come from the team Google Drive, not git: `document/` is git-ignored, and the README says to keep the file names (the ids are built from them);
+  - hand-over guide: explained why Role D appears twice (questions at the start, grades at the end); added the embeddings file (one numpy file, no vector database) and a step-by-step workflow for every role (section 8);
+  - deck: updated 5 slides to match (search, chain, repo, day one, documents) and added a slide for Role E (17 slides now).
+- Advice to Role B, written into the guide: no vector database at our size (about 2,000 chunks); embeddings worth testing because English questions must find German text; hybrid needs both BM25 and embeddings; easiest embedding route is a model through Ollama.
 - Lecture material reviewed: the case-study brief and lectures 04–06, and suggested changes to the plan: closed-book baseline, penalty score, calibration, McNemar's test.
 
 ### AI use (also in `AI_USE_LOG.md`)
@@ -84,6 +90,7 @@ What the AI got wrong, caught during review (for the AI-use slide):
 2. Absolute home-folder paths saved in run configs.
 3. The V1T prompt contradicting itself.
 4. The confidence parser missing bold and inline formats.
+5. The model wrapper retried on server errors but not on timeouts, which is what the overloaded free tier actually did (found 26 Nov).
 
 ## 2026-11-26
 
@@ -100,13 +107,16 @@ First run on the qwen2.5:3b practice run: only 1 of 9 answers had a confidence, 
 - `gemini-2.5-flash` is no longer available to new users (HTTP 404); `gemini-3.8-flash` and `gemini-3.5-flash` timed out or returned 503 "high demand" on 26 Nov; `gemini-3.1-flash-lite` answers in about 1–2 s.
 - Fix: the model wrapper retried only on HTTP 429/5xx, not on timeouts or dropped connections. Added both, with tests (`TestRetries`). Free-tier overload is a risk for the shared final run: run it early and leave time.
 - Smoke test on flash-lite (2 practice questions, V1T): both stated a confidence and cited correctly. But again "Confidence: 100%" after a refusal: the model reports how sure it is about refusing, not "the chance a direct answer would be correct" as the prompt says. To look at on the practice set.
+- Started the full practice run on flash-lite: 6 variants × 13 questions in gold mode (`runs/c_dev_gold_flashlite31_*`), results to follow.
+
+**Team:** Angela updated `business/cost_inputs.example.csv` (24 Nov); I matched the Role E slide in the deck to her new row names and source grades.
 
 ### Open / next
 - Blockers:
   - Role D: practice set, the 50 locked, label format;
   - Roles A and B: `chunks.jsonl`, `retrieval.jsonl`;
   - team: choice of the shared model.
-- Next: fill in `your_label` in the review sheet; run a bigger model in gold mode; tell Role B about the laptop/*Hilfsmittel* gap.
+- Next: fill in `your_label` in the review sheets (qwen, then flash-lite); calibration on the flash-lite V1T run; rerun on `gemini-3.8-flash` once it responds; tell Role B about the laptop/*Hilfsmittel* gap.
 - Before presenting the kick-off deck: check the slides render (especially the chain slide), share the deck, glossary and demo sketch.
 - Role A: fill the three missing links in `data/documents.json` (15_25, 14_25, module handbook).
 - For Thilo on 30 Nov:
