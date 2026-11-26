@@ -94,6 +94,8 @@ What the AI got wrong, caught during review (for the AI-use slide):
 
 First run on the qwen2.5:3b practice run: only 1 of 9 answers had a confidence, so no calibration result yet. It did show a new problem: the model refused on dev-c-08 and dev-c-12 while stating 100 % confidence, so it doesn't follow its own target. Needs the bigger model.
 
+**Testing it:** unit tests for the maths (`tests/test_calibration.py`), plus end-to-end tests that run the script on made-up runs with known answers (`tests/test_calibrate_script.py`): a well-calibrated model (says 80 %, right 8 of 10: Brier 0.16, ECE 0), an overconfident one (says 100 %, right 5 of 10: Brier 0.5, worse than the 0.25 reference), refusals, missing confidence, missing labels, `partial`, and both label formats. Still to do: check about 5 real answers by hand once the bigger model has run.
+
 ### Open / next
 - Blockers:
   - Role D: practice set, the 50 locked, label format;
