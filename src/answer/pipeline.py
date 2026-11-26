@@ -48,6 +48,7 @@ def answer_question(
         "abstained": abstained,
         "tokens_in": res.tokens_in,
         "tokens_out": res.tokens_out,
+        "tokens_reasoning": res.tokens_reasoning,
         "cost_eur": round(res.cost_eur, 6),
         # extra fields for Role C analysis
         "variant": variant,

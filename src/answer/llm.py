@@ -43,10 +43,11 @@ class LLMConfig:
 class LLMResult:
     text: str
     tokens_in: int
-    tokens_out: int
+    tokens_out: int  # billed output: visible answer + hidden reasoning ("thinking") tokens
     cost_eur: float
     latency_s: float
     cached: bool
+    tokens_reasoning: int = 0  # part of tokens_out the model used for thinking (0 for most models)
 
 
 def load_dotenv(path: str = ".env") -> None:
@@ -72,10 +73,11 @@ def generate(messages: list[dict], cfg: LLMConfig) -> LLMResult:
     start = time.time()
     if cfg.provider == "mock":
         text, t_in, t_out = _mock_reply(messages)
+        t_reason = 0
     else:
-        text, t_in, t_out = _http_chat(messages, cfg)
+        text, t_in, t_out, t_reason = _http_chat(messages, cfg)
     cost = (t_in * cfg.price_in_eur_per_m + t_out * cfg.price_out_eur_per_m) / 1e6
-    result = LLMResult(text, t_in, t_out, cost, round(time.time() - start, 2), False)
+    result = LLMResult(text, t_in, t_out, cost, round(time.time() - start, 2), False, t_reason)
 
     cache_file.parent.mkdir(parents=True, exist_ok=True)
     cache_file.write_text(json.dumps(asdict(result), ensure_ascii=False), encoding="utf-8")
@@ -110,7 +112,13 @@ def _http_chat(messages, cfg):
                 data = json.loads(resp.read())
             usage = data.get("usage") or {}
             text = data["choices"][0]["message"]["content"] or ""
-            return text.strip(), usage.get("prompt_tokens", 0), usage.get("completion_tokens", 0)
+            t_in, t_answer = usage.get("prompt_tokens", 0), usage.get("completion_tokens", 0)
+            # Thinking models (e.g. gemini-3.8-flash) bill hidden reasoning tokens as output.
+            # Some providers report them in completion_tokens_details, Gemini only in total_tokens.
+            t_reason = (usage.get("completion_tokens_details") or {}).get("reasoning_tokens")
+            if t_reason is None:
+                t_reason = max(0, usage.get("total_tokens", 0) - t_in - t_answer)
+            return text.strip(), t_in, t_answer + t_reason, t_reason
         except urllib.error.HTTPError as e:
             # 429 = rate limit (common on free tiers), 5xx = server trouble: wait and retry
             if e.code in (429, 500, 502, 503, 504) and attempt < cfg.max_retries - 1:

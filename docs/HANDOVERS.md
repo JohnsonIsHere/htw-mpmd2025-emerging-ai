@@ -143,7 +143,8 @@ Rules: questions and chunks must be embedded with **the same model** (vectors fr
 | `abstained` | `true` if it refused ("This is not in the regulations I have.") |
 | `confidence` | stated confidence 0–1 (variant `V1T` only), for calibration |
 | `passage_ids` | the chunks it was given |
-| `tokens_in`, `tokens_out`, `cost_eur`, `latency_s` | size, price and time of the answer, for Role E |
+| `tokens_in`, `tokens_out`, `cost_eur`, `latency_s` | size, price and time of the answer, for Role E. `tokens_out` is the **billed** output: the visible answer plus any hidden reasoning tokens |
+| `tokens_reasoning` | the part of `tokens_out` a "thinking" model (e.g. `gemini-3.8-flash`) used before answering; 0 for most models |
 
 **Role E's long-context baseline** (all documents in the prompt, no search) writes answers in this same format with `variant: "LC"`, so Role D grades it the same way.
 
@@ -175,7 +176,7 @@ When human and AI-judge labels both exist, keep both files (`labels_human.csv`, 
 **File:** `business/cost_inputs.csv`
 **Example:** [`business/cost_inputs.example.csv`](../business/cost_inputs.example.csv)
 
-One row per number used in the business case: `item`, `value`, `unit`, `source`, `source_grade` (A/B/C as in `SOURCES.md`), `checked_on`, `checked_by`. Token counts per answer come from the final run's `answers.jsonl`, never from estimates.
+One row per number used in the business case: `item`, `value`, `unit`, `source`, `source_grade` (A/B/C as in `SOURCES.md`), `checked_on`, `checked_by`. Token counts per answer come from the final run's `answers.jsonl`, never from estimates. Use `tokens_out` (it already includes hidden reasoning tokens); for a thinking model these can be many times the visible answer, so a price per answer based only on the answer text would be far too low.
 
 ---
 

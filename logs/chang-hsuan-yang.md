@@ -91,6 +91,8 @@ What the AI got wrong, caught during review (for the AI-use slide):
 3. The V1T prompt contradicting itself.
 4. The confidence parser missing bold and inline formats.
 5. The model wrapper retried on server errors but not on timeouts, which is what the overloaded free tier actually did (found 26 Nov).
+6. The wrapper counted only visible output tokens; thinking models bill hidden reasoning tokens too, so cost per answer would have been far too low (found 26 Nov).
+7. A log edit by the AI deleted the start of an existing line in this work log; caught on the next edit and restored.
 
 ## 2026-11-26
 
@@ -174,6 +176,9 @@ Run on flash-lite, all 21 questions × 6 variants (`runs/c_dev21_gold_flashlite3
 - The clearer wording helped only a little: still no confidence on 6 of 9 answers, and the 3 it gave were all 100 %. Two refusals still came with 100 %. Calibration is impossible on this model.
 - The harder questions break the 3B model: 7 wrong refusals out of 17, one answer that pasted unrelated passage text, one that gave the right answer and then the refusal sentence.
 - Finding for the report: verbal confidence needs a capable model. On the small model it is missing or always 100 %; on flash-lite it is present but still 100 % on a wrong answer.
+
+**gemini-3.8-flash, second try:** answered a 1-word test in 62 s, but the 21-question V1T run failed again with 503 "high demand" (the first question took 8 minutes of retries, the second gave up). Deleted the partial run; to retry at a quieter time.
+- Found a cost bug while testing: 3.8-flash is a "thinking" model. The 1-word reply had 8 input and 1 output token, but 83 in total: 74 hidden reasoning tokens, billed as output. The wrapper only recorded the visible tokens. Fixed: `tokens_out` now includes reasoning tokens, and `tokens_reasoning` shows them separately; test added; hand-over guide tells Role E. Deleted the one cached answer saved without them.
 
 **Team:** Angela updated `business/cost_inputs.example.csv` (24 Nov); I matched the Role E slide in the deck to her new row names and source grades.
 

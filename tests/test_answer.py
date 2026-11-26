@@ -148,7 +148,18 @@ class TestRetries(unittest.TestCase):
                                        "usage": {"prompt_tokens": 3, "completion_tokens": 1}}).encode())
         with mock.patch.object(llm.urllib.request, "urlopen", side_effect=[TimeoutError(), reply]), \
                 mock.patch.object(llm.time, "sleep"):
-            self.assertEqual(llm._http_chat([{"role": "user", "content": "hi"}], self._cfg()), ("ok", 3, 1))
+            self.assertEqual(llm._http_chat([{"role": "user", "content": "hi"}], self._cfg()), ("ok", 3, 1, 0))
+
+    def test_reasoning_tokens_count_as_output(self):
+        """gemini-3.8-flash: 8 in, 1 visible out, total 83 -> 74 hidden thinking tokens are billed."""
+        import io, json
+        from unittest import mock
+        from answer import llm
+        reply = io.BytesIO(json.dumps({"choices": [{"message": {"content": "ok"}}],
+                                       "usage": {"prompt_tokens": 8, "completion_tokens": 1,
+                                                 "total_tokens": 83}}).encode())
+        with mock.patch.object(llm.urllib.request, "urlopen", return_value=reply):
+            self.assertEqual(llm._http_chat([{"role": "user", "content": "hi"}], self._cfg()), ("ok", 8, 75, 74))
 
     def test_gives_up_with_clear_error(self):
         from unittest import mock
