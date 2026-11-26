@@ -2,9 +2,9 @@
   "run": "runs/c_dev_gold_flashlite31_V1T",
   "variant": "V1T",
   "t": 0.75,
-  "labels": "eval/dev/review_c_dev_gold_flashlite31.csv",
+  "labels": "eval/dev/review_c_dev21_gold_flashlite31.csv",
   "label_source": {
-    "claude_label": 13
+    "claude_label": 21
   },
   "partial_counts_as": 0.0,
   "n_questions": 13,

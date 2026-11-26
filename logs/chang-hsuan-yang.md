@@ -107,7 +107,7 @@ First run on the qwen2.5:3b practice run: only 1 of 9 answers had a confidence, 
 - `gemini-2.5-flash` is no longer available to new users (HTTP 404); `gemini-3.8-flash` and `gemini-3.5-flash` timed out or returned 503 "high demand" on 26 Nov; `gemini-3.1-flash-lite` answers in about 1–2 s.
 - Fix: the model wrapper retried only on HTTP 429/5xx, not on timeouts or dropped connections. Added both, with tests (`TestRetries`). Free-tier overload is a risk for the shared final run: run it early and leave time.
 - Smoke test on flash-lite (2 practice questions, V1T): both stated a confidence and cited correctly. But again "Confidence: 100%" after a refusal: the model reports how sure it is about refusing, not "the chance a direct answer would be correct" as the prompt says. To look at on the practice set.
-- Full practice run on flash-lite: 6 variants × 13 questions in gold mode (`runs/c_dev_gold_flashlite31_*`), about 10 minutes, no errors. Review sheet: `eval/dev/review_c_dev_gold_flashlite31.csv` (first-pass labels by Claude Code; mine go in `your_label`).
+- Full practice run on flash-lite: 6 variants × 13 questions in gold mode (`runs/c_dev_gold_flashlite31_*`), about 10 minutes, no errors. Review sheet: now part of `eval/dev/review_c_dev21_gold_flashlite31.csv` (first-pass labels by Claude Code; mine go in `your_label`).
 
 | Variant | qwen2.5:3b correct / wrong / wrong refusal | flash-lite correct / partial / wrong / wrong refusal |
 |---|---|---|
