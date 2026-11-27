@@ -182,12 +182,21 @@ Run on flash-lite, all 21 questions × 6 variants (`runs/c_dev21_gold_flashlite3
 
 **Team:** Angela updated `business/cost_inputs.example.csv` (24 Nov); I matched the Role E slide in the deck to her new row names and source grades.
 
+## 2026-11-27
+
+**gemini-3.8-flash overnight retry (V1T, prompt p2, 21 practice questions, gold mode):** a script retried the run every 15 minutes from 00:11 to 09:10 (35 attempts), then three more tries at 09:11–09:24. Result: **1 of 21 answers**. No results to compare; the partial run stays in `runs/c_dev21p2_gold_flash38_V1T/` (not committed).
+- 00:11–08:54: every attempt failed with HTTP 429 "You exceeded your current quota". The first question (dev-c-01) got through at 01:35; every later attempt stopped at dev-c-02.
+- From 09:09: the error changed to HTTP 503 "high demand", then a timeout after 5 tries. The quota block lifting around 09:00 CET fits a daily limit that resets at midnight Pacific time. My guess, not checked: yesterday's test calls used up the free daily limit, so retrying overnight could not help.
+- The one answer: 1,183 input tokens and 288 output tokens, of which **239 are hidden reasoning** (about 6× the visible answer); 55 s; stated confidence 100%. One answer is no evidence for accuracy, but it shows what a thinking model costs: Role E has to price `tokens_out`, not the visible answer.
+- Conclusion: on the free tier, `gemini-3.8-flash` cannot carry the final run (50 questions × 6 variants × 2 modes at about 1 min per answer, with a small daily limit and frequent 503s). I'll propose `gemini-3.1-flash-lite`, which finished every run on 26 Nov.
+- What went wrong in my set-up (with Claude Code): the loop's stop rule ("give up at 09:00") ended it just when the quota reset. A retry loop for a daily quota should wait for the reset, not stop at it. To check: the real daily limit for 3.8-flash at https://ai.dev/rate-limit.
+
 ### Open / next
 - Blockers:
   - Role D: practice set, the 50 locked, label format;
   - Roles A and B: `chunks.jsonl`, `retrieval.jsonl`;
   - team: choice of the shared model.
-- Next: fill in `your_label` in the review sheets (qwen, then flash-lite); run the 8 new practice questions, then calibration on all 21; calibration on the flash-lite V1T run; rerun on `gemini-3.8-flash` once it responds; tell Role B about the laptop/*Hilfsmittel* gap.
+- Next: fill in `your_label` in the review sheets (qwen, then flash-lite) and rerun calibration with my labels; check dev-c-14, 15, 20 and 21 in the PDFs; propose `gemini-3.1-flash-lite` as the shared model (see 27 Nov); tell Role B about the laptop/*Hilfsmittel* gap.
 - Before presenting the kick-off deck: check the slides render (especially the chain slide), share the deck, glossary and demo sketch.
 - Role A: fill the three missing links in `data/documents.json` (15_25, 14_25, module handbook).
 - For Thilo on 30 Nov:
