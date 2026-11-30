@@ -131,7 +131,7 @@ What changed with the bigger model:
 5. Calibration: flash-lite stated a confidence on every answer (13/13), but always 100 %, and every answered question was right, so Brier = 0 says nothing. It also stated 100 % on all 3 refusals. The practice questions are too easy to test calibration; it needs harder questions or the frozen 50.
 
 **8 harder practice questions** (dev-c-14 to dev-c-21), because the first 13 were too easy to test calibration. Now 21: 9 simple, 8 tricky, 4 no-answer; 3 in German. Each checked against the PDF page, and against the frozen 50 so they don't test the same sentence.
-- Cohort traps: printed thesis copy for a 2024 student (2019 rule still applies: the 2022 amendment only changes § 7 (3), § 13 and Anlage 3); electives for a 2022 student (amendment: MPMD 1.4 and 3.5, at least 3 per winter semester).
+- Cohort traps: printed thesis copy for a 2024 student (2019 rule still applies: the 2022 amendment only changes § 7 (3), § 13 and Anlage 3 and adds Anlage 5, the module overview); electives for a 2022 student (amendment: MPMD 1.4 and 3.5, at least 3 per winter semester).
 - Rule vs exception: failed colloquium (repeat the colloquium, not the thesis); finally failed elective (can be replaced once).
 - Number and vocabulary traps: group oral exam of five (the limit is four); "Multiple-Choice" vs *Antwort-Wahl-Verfahren*.
 - Near misses: maximum class size for an elective (only a minimum exists); elective deadline for a 2026 student (no date; "1 August" is the older cohort's rule).
@@ -219,7 +219,7 @@ Run on flash-lite, all 21 questions × 6 variants (`runs/c_dev21_gold_flashlite3
   - Role D: practice set, the 50 locked, label format;
   - Roles A and B: `chunks.jsonl`, `retrieval.jsonl`;
   - team: choice of the shared model.
-- Next: agree the partial vs correct rule with Tales; check dev-c-14, 15, 20 and 21 in the PDFs; propose `gemini-3.1-flash-lite` as the shared model (see 27 Nov); tell Role B about the laptop/*Hilfsmittel* gap.
+- Next: agree the partial vs correct rule with Tales; ~~check dev-c-14, 15, 20 and 21 in the PDFs~~ (done 30 Nov); propose `gemini-3.1-flash-lite` as the shared model (see 27 Nov); tell Role B about the laptop/*Hilfsmittel* gap.
 - Before presenting the kick-off deck: check the slides render (especially the chain slide), share the deck, glossary and demo sketch.
 - Role A: fill the three missing links in `data/documents.json` (15_25, 14_25, module handbook).
 - For Thilo (asked 30 Nov; open items still to confirm):
