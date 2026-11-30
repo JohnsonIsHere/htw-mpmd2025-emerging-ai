@@ -104,6 +104,14 @@ class TestCalibrateScript(unittest.TestCase):
         self.assertEqual(s["refused_at_or_above_t"], ["q03"])
         self.assertAlmostEqual(s["brier"], (0.1 ** 2 + 0.1 ** 2) / 2)  # partial = 0.5 vs 0.6
 
+    def test_answered_but_labelled_refused(self):
+        """An answer without the fixed refusal sentence, labelled as a refusal: listed, not calibrated."""
+        self.write_answers([answer("q01", 0.9), answer("q02", 1.0)])
+        s = self.calibrate(self.write_labels({"q01": "correct", "q02": "refused_ok"}))
+        self.assertEqual(s["answered_but_labelled_refused"], ["q02"])
+        self.assertEqual(s["n_with_confidence"], 1)          # only q01 counts for the Brier score
+        self.assertAlmostEqual(s["brier"], 0.1 ** 2)
+
     def test_review_sheet_format(self):
         """your_label wins over claude_label; rows of other variants are ignored."""
         self.write_answers([answer("q01", 1.0), answer("q02", 1.0)])

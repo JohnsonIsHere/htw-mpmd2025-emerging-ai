@@ -19,7 +19,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 
 from answer.calibration import (  # noqa: E402
-    DEFAULT_EDGES, brier, ece, outcome, reference_brier, reliability_bins, target_consistency)
+    DEFAULT_EDGES, REFUSED_LABELS, brier, ece, outcome, reference_brier, reliability_bins, target_consistency)
 
 
 def load_labels(path, variant):
@@ -78,6 +78,9 @@ def main():
     missing_label = [r["qid"] for r in records if r["qid"] not in labels]
     answered = [r for r in records if not r["abstained"] and r["qid"] in labels]
     no_confidence = [r["qid"] for r in answered if r.get("confidence") is None]
+    # answered without the fixed refusal sentence, but labelled as a refusal (e.g. "the rules give no date"):
+    # left out of the Brier score, so list them instead of dropping them silently
+    labelled_refused = [r["qid"] for r in answered if labels[r["qid"]].strip().lower() in REFUSED_LABELS]
     pairs = []
     for r in answered:
         y = outcome(labels[r["qid"]], args.partial)
@@ -89,6 +92,7 @@ def main():
         "labels": args.labels.as_posix(), "label_source": label_source, "partial_counts_as": args.partial,
         "n_questions": len(records), "n_answered": len(answered),
         "n_with_confidence": len(pairs), "answered_without_confidence": no_confidence,
+        "answered_but_labelled_refused": labelled_refused,
         "missing_label": missing_label, **target_consistency(records, t),
     }
     bins = reliability_bins(pairs, edges) if pairs else []
@@ -118,7 +122,8 @@ def main():
     for b in bins:
         if b["n"]:
             print(f"{b['lo']:.2f}-{b['hi']:.2f}  {b['n']:3}  {b['mean_confidence']:9.0%}  {b['accuracy']:7.0%}")
-    for key in ("answered_without_confidence", "answered_below_t", "refused_at_or_above_t", "missing_label"):
+    for key in ("answered_without_confidence", "answered_but_labelled_refused", "answered_below_t",
+                "refused_at_or_above_t", "missing_label"):
         if summary[key]:
             print(f"{key}: {', '.join(summary[key])}")
     if len(pairs) < 30:
