@@ -191,6 +191,14 @@ Run on flash-lite, all 21 questions × 6 variants (`runs/c_dev21_gold_flashlite3
 - Conclusion: on the free tier, `gemini-3.8-flash` cannot carry the final run (50 questions × 6 variants × 2 modes at about 1 min per answer, with a small daily limit and frequent 503s). I'll propose `gemini-3.1-flash-lite`, which finished every run on 26 Nov.
 - What went wrong in my set-up (with Claude Code): the loop's stop rule ("give up at 09:00") ended it just when the quota reset. A retry loop for a daily quota should wait for the reset, not stop at it. To check: the real daily limit for 3.8-flash at https://ai.dev/rate-limit.
 
+## 2026-11-30
+
+**Q&A with Thilo, his answers (my notes, in his words where I have them):**
+- "If chunking is not important, then pre-index is a better way. It depends on the answer." My reading: don't spend time tuning chunking unless it changes the answers; index the documents once in advance, and let answer quality decide whether the chunking comparison matters. "Pre-index" could also mean a ready-made index, so I still need to confirm what he meant.
+  - For Role A: judge fixed vs section chunks by answer accuracy, not only recall@5 (to raise with Sujay; I have not changed shared docs).
+  - For me: gold mode uses gold pages, so it doesn't depend on chunking. `scripts/make_page_chunks.py` already gives a page-level pre-index of all documents, a possible fallback for retrieval mode if the chunks stay incomplete.
+- "Evals don't need to follow certain cross-validation holdouts." Our split (50 frozen test questions + separate practice questions) is fine; we don't need lecture 05's 40 dev / 10 held out. In the report: "split chosen by design, confirmed with the lecturer on 30 Nov". The rule not to tune on the 50 stays.
+
 ### Open / next
 - Blockers:
   - Role D: practice set, the 50 locked, label format;
@@ -199,8 +207,8 @@ Run on flash-lite, all 21 questions × 6 variants (`runs/c_dev21_gold_flashlite3
 - Next: fill in `your_label` in the review sheets (qwen, then flash-lite) and rerun calibration with my labels; check dev-c-14, 15, 20 and 21 in the PDFs; propose `gemini-3.1-flash-lite` as the shared model (see 27 Nov); tell Role B about the laptop/*Hilfsmittel* gap.
 - Before presenting the kick-off deck: check the slides render (especially the chain slide), share the deck, glossary and demo sketch.
 - Role A: fill the three missing links in `data/documents.json` (15_25, 14_25, module handbook).
-- For Thilo on 30 Nov:
+- For Thilo (asked 30 Nov; open items still to confirm):
   - Is gold vs retrieval a valid way to separate my errors from search errors?
-  - Our 50 + 15 split vs his "40 development / 10 held out" advice.
+  - ~~Our 50 + 15 split vs his "40 development / 10 held out" advice.~~ Answered 30 Nov: our split is fine.
   - Is a free-tier model acceptable?
   - Is the RAG sandbox available?
