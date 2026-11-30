@@ -212,10 +212,22 @@ Run on flash-lite, all 21 questions × 6 variants (`runs/c_dev21_gold_flashlite3
 - Missing citations or a missing `Confidence:` line go in the note, not the label (for Role D's `cited_page_supports_claim`).
 - Borderline: dev-c-07 V1D p1 (omits the three working days and leaves "who decides" in German): I chose partial.
 
+**PDF check of the 8 harder practice questions:** I checked dev-c-14, 15, 20 and 21 against the PDFs by hand. All four gold answers hold. One correction to the notes: the 2022 amendment (19/22) also adds Anlage 5, the module overview (Nr. 5), so it changes § 7 (3), § 13 and Anlage 3 *and adds* Anlage 5. § 9 (6) is still untouched, so dev-c-14's answer stands. Updated in `eval/dev/chang_hsuan_yang_dev.csv` and the 26 Nov entry. The practice set (21 questions) is now final.
+
 **calibrate.py fix:** an answer without the fixed refusal sentence but labelled `refused_ok` (dev-c-21) was left out of the Brier score without being listed. It is now listed as `answered_but_labelled_refused` (test added). Reran all five V1T runs; dev-c-21 shows up in both 21-question flash-lite runs. The 13-question flash-lite run uses the labels from the 21-question sheet (same 13 answers, word for word).
 
 **For Role E:** every answer stores `tokens_in`, `tokens_out` (incl. hidden reasoning), `cost_eur` (0 on the free tier) and `latency_s`, but there was no summary per run. New `scripts/summarize_runs.py`: one row per run folder with average tokens per answer, € per answer at a given paid-tier price, and median latency; column names match `eval/results.csv` and `business/cost_inputs.csv`. Practice runs on flash-lite: about 1,450 input and 55 output tokens per grounded answer, median latency 1–2 s; Angela's long-context run sends about 138,500 input tokens per question (mock test), roughly 100× more. Gold-mode practice numbers only: the business case needs the final run.
 - Saved the summary of all 22 committed Role C practice runs as `business/run_costs_role_c_practice.csv` (no price given, so cost is 0; Role E adds the paid-tier price). The 13-question flash-lite runs are the first 13 answers of the 21-question runs (same cached answers), so don't count both.
+
+**Reviewed and merged Angela's PR #3** (`scripts/run_longcontext.py`, the long-context baseline for Role E): checked that its imports from `run_answers.py` and `pipeline.py` exist, ran the dry run (8 documents, 270 pages, about 153k tokens) and a mock run on 2 practice questions, and ran all tests. Approved with five non-blocking suggestions: use flash-lite rather than 3.8-flash, state which documents go into the prompt, a clear error when the chunk file is missing, send the API key in a header instead of the URL, add a PR description and commit message.
+
+**My contributions to the team, 26–30 Nov** (beyond Role C):
+- Tested which Gemini models work on the free tier for the shared-model decision: 2.5-flash is retired for new users, 3.8-flash hit the daily quota and 503s, flash-lite finished every run.
+- Retry on timeouts and dropped connections in the shared model wrapper (`src/answer/llm.py`), used by every role's runs, including Role E's long-context script.
+- Hidden reasoning tokens counted as billed output (`tokens_out`, `tokens_reasoning`), so Role E's cost per answer isn't too low for thinking models; hand-over guide updated for Role E.
+- Labelling rule for partial vs correct, written for Role D to agree before the 50 are labelled.
+- Review of Role E's PR #3, with test runs.
+- `scripts/summarize_runs.py` (tokens, cost at a paid-tier price, median latency per run) and the summary of all 22 Role C practice runs in `business/run_costs_role_c_practice.csv`, so Role E doesn't have to run it for our part.
 
 ### Open / next
 - Blockers:
