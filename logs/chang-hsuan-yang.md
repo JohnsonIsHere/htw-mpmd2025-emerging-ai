@@ -32,16 +32,17 @@ One entry per working day. What I tried, what failed, what I changed, with point
 
 **First experiment:** 13 practice questions (`eval/dev/`, not part of the 50) × 6 variants on qwen2.5:3b, locally, gold mode.
 
-| Variant | Correct | Wrong | Wrong refusal |
-|---|---|---|---|
-| CB | 2/11 | 8 | 0 |
-| V0 | 7/11 | 4 | 0 |
-| V1 | 9/11 | 1 | 1 |
-| V1D | 7/11 | 1 | 2 |
-| V1T | 8/11 | 0 | 2 |
-| V2 | 8/11 | 1 | 0 |
+| Variant | Correct | Partial | Wrong | Wrong refusal |
+|---|---|---|---|---|
+| CB | 1/11 | 2 | 8 | 0 |
+| V0 | 8/11 | 0 | 3 | 0 |
+| V1 | 8/11 | 1 | 1 | 1 |
+| V1D | 7/11 | 1 | 1 | 2 |
+| V1T | 7/11 | 2 | 0 | 2 |
+| V2 | 7/11 | 3 | 1 | 0 |
 
-Correct and wrong count answerable questions; partial answers are left out. Source: `eval/dev/review_c_dev_gold_qwen3b.csv` (question, gold answer, model answer and label on one row; first-pass labels by Claude Code, my own verdicts go in `your_label`). Runs: `runs/c_dev_gold_qwen3b_*`.
+All columns count the 11 answerable questions. On the 2 no-answer questions only V0 went wrong (it invented a working-hours limit). Source: `eval/dev/review_c_dev_gold_qwen3b.csv` (question, gold answer, model answer and label on one row). Runs: `runs/c_dev_gold_qwen3b_*`.
+*Updated 30 Nov with my own labels* (the first version used Claude Code's first-pass labels, counted V0's no-answer error as wrong and left partials out). Changes: CB 2 → 1 correct (dev-c-03), V0 7 → 8 (dev-c-09), V1, V1T and V2 one correct fewer each (dev-c-06).
 
 **What I learned**
 1. Closed-book makes things up: "MPMD is taught in German", "the colloquium is not public".
@@ -111,16 +112,16 @@ First run on the qwen2.5:3b practice run: only 1 of 9 answers had a confidence, 
 - Smoke test on flash-lite (2 practice questions, V1T): both stated a confidence and cited correctly. But again "Confidence: 100%" after a refusal: the model reports how sure it is about refusing, not "the chance a direct answer would be correct" as the prompt says. To look at on the practice set.
 - Full practice run on flash-lite: 6 variants × 13 questions in gold mode (`runs/c_dev_gold_flashlite31_*`), about 10 minutes, no errors. Review sheet: now part of `eval/dev/review_c_dev21_gold_flashlite31.csv` (first-pass labels by Claude Code; mine go in `your_label`).
 
-| Variant | qwen2.5:3b correct / wrong / wrong refusal | flash-lite correct / partial / wrong / wrong refusal |
+| Variant | qwen2.5:3b correct / partial / wrong / wrong refusal | flash-lite correct / partial / wrong / wrong refusal |
 |---|---|---|
-| CB | 2 / 8 / 0 | 1 / 5 / 6 / 0 |
-| V0 | 7 / 4 / 0 | 10 / 1 / 0 / 0 |
-| V1 | 9 / 1 / 1 | 10 / 0 / 0 / 1 |
-| V1D | 7 / 1 / 2 | 9 / 2 / 0 / 0 |
-| V1T | 8 / 0 / 2 | 10 / 0 / 0 / 1 |
-| V2 | 8 / 1 / 0 | 9 / 1 / 0 / 1 |
+| CB | 1 / 2 / 8 / 0 | 2 / 4 / 5 / 0 |
+| V0 | 8 / 0 / 3 / 0 | 10 / 1 / 0 / 0 |
+| V1 | 8 / 1 / 1 / 1 | 10 / 0 / 0 / 1 |
+| V1D | 7 / 1 / 1 / 2 | 8 / 3 / 0 / 0 |
+| V1T | 7 / 2 / 0 / 2 | 10 / 0 / 0 / 1 |
+| V2 | 7 / 3 / 1 / 0 | 9 / 1 / 0 / 1 |
 
-(answerable questions, n = 11; all grounded variants handled the 2 no-answer questions correctly, V0 with a soft refusal instead of the fixed sentence)
+(answerable questions, n = 11; on flash-lite all grounded variants handled the 2 no-answer questions correctly, V0 with a soft refusal instead of the fixed sentence; closed-book invented a working-hours limit. *Updated 30 Nov with my own labels:* flash-lite CB 1 → 2 correct (dev-c-03), V1D 9 → 8 (dev-c-07); the first version also counted CB's no-answer error as wrong)
 
 What changed with the bigger model:
 1. Grounded answers are almost all right; closed-book still makes things up (four weeks instead of three, 10 participants instead of seven, a "20 hours per week" limit).
@@ -139,12 +140,14 @@ Run on flash-lite, all 21 questions × 6 variants (`runs/c_dev21_gold_flashlite3
 
 | Variant | 8 new questions: correct / partial / wrong / wrong refusal | all 21 |
 |---|---|---|
-| CB | 0 / 2 / 6 / 0 | 1 / 7 / 12 / 0 |
+| CB | 0 / 2 / 6 / 0 | 2 / 6 / 12 / 0 |
 | V0 | 5 / 0 / 1 / 0 | 15 / 1 / 1 / 0 |
 | V1 | 4 / 1 / 1 / 0 | 14 / 1 / 1 / 1 |
-| V1D | 3 / 0 / 2 / 1 | 12 / 2 / 2 / 1 |
+| V1D | 3 / 0 / 2 / 1 | 11 / 3 / 2 / 1 |
 | V1T | 4 / 1 / 1 / 0 | 14 / 1 / 1 / 1 |
 | V2 | 6 / 0 / 0 / 0 | 15 / 1 / 0 / 1 |
+
+(all questions; correct refusals not shown, so closed-book's "wrong" includes its invented answers to the no-answer questions. *Updated 30 Nov with my own labels:* all 21, CB 1 → 2 correct and V1D 12 → 11, the same two rows as above)
 
 1. The cohort questions separate the variants. Printed thesis copy (dev-c-14): every variant except V2 applied the 2024 "digital only" rule to a student under the 2019 rules; V2 alone picked the right version. This is the first real evidence for V2.
 2. V1T was wrong on dev-c-14 while stating 100 %. First real calibration result: Brier 0.125 vs 0.109 for a model that always states its accuracy, so the stated confidence is worse than useless here (99 % stated on average, 88 % right; only 3 answers below 100 %).
@@ -155,11 +158,11 @@ Run on flash-lite, all 21 questions × 6 variants (`runs/c_dev21_gold_flashlite3
 
 | Variant | p1 correct / partial / wrong / wrong refusal | p2 |
 |---|---|---|
-| V1D | 12 / 2 / 2 / 1 | 14 / 2 / 1 / 0 |
+| V1D | 11 / 3 / 2 / 1 | 14 / 2 / 1 / 0 |
 | V1T | 14 / 1 / 1 / 1 | 15 / 0 / 1 / 1 |
 | V2 | 15 / 1 / 0 / 1 | 14 / 2 / 0 / 1 |
 
-(17 answerable; all variants handled the 4 no-answer questions in both versions)
+(17 answerable; all variants handled the 4 no-answer questions in both versions; V1D p1 updated 30 Nov with my own labels, was 12 / 2 / 2 / 1)
 - V1D: the fix worked. Laptop question now explained in English with the quote as support; the colloquium question no longer refused; the electives question now uses the right version.
 - V1T: refusals now come with 0 % (was 100 %), so the model follows its own target. But answers are still all 100 %, including the wrong one (dev-c-14): Brier 0.0625 vs 0.0586 reference. Prompting alone doesn't fix overconfidence on this model.
 - V2: the invented older-cohort rule (dev-c-10) is gone, but a new misapplication appeared (dev-c-09: RStPO presented as the rule "for all other students"). Net: no better.
@@ -169,7 +172,7 @@ Run on flash-lite, all 21 questions × 6 variants (`runs/c_dev21_gold_flashlite3
 
 | V1T | answers with a confidence | answered questions with a confidence | correct / partial / wrong / wrong refusal |
 |---|---|---|---|
-| qwen 3B, p1 (13 questions) | 3 / 13 | 1 / 9 | 8 / 1 / 0 / 2 (of 11) |
+| qwen 3B, p1 (13 questions) | 3 / 13 | 1 / 9 | 7 / 2 / 0 / 2 (of 11; was 8 / 1 / 0 / 2 before my labels) |
 | qwen 3B, p2 | 8 / 21 | 3 / 9 | 6 / 2 / 2 / 7 (of 17) |
 | flash-lite, p2 | 21 / 21 | 16 / 17 | 15 / 0 / 1 / 1 (of 17) |
 
@@ -199,12 +202,24 @@ Run on flash-lite, all 21 questions × 6 variants (`runs/c_dev21_gold_flashlite3
   - For me: gold mode uses gold pages, so it doesn't depend on chunking. `scripts/make_page_chunks.py` already gives a page-level pre-index of all documents, a possible fallback for retrieval mode if the chunks stay incomplete.
 - "Evals don't need to follow certain cross-validation holdouts." Our split (50 frozen test questions + separate practice questions) is fine; we don't need lecture 05's 40 dev / 10 held out. In the report: "split chosen by design, confirmed with the lecturer on 30 Nov". The rule not to tune on the 50 stays.
 
+**Review of all four practice sheets** (288 rows, my labels and notes in `your_label` / `your_note`): I agreed with Claude Code's first pass on 281 rows and changed 7 (flash-lite p1: dev-c-03 CB → correct, dev-c-07 V1D → partial; qwen 13 questions: dev-c-03 CB → partial, dev-c-06 V1/V1T/V2 → partial, dev-c-09 V0 → correct). Claude Code checked the facts and paragraph numbers in my notes against the PDFs; no corrections. Tables above updated. None of the V1T labels with a stated confidence changed (the one V1T change, qwen dev-c-06, had no confidence line), so the calibration numbers stay the same; they are now computed from my labels.
+
+**Rule I used for partial vs correct** (to agree with Tales before the 50 are labelled):
+- **correct:** every part the question asks is answered and right. Gold-answer details the question didn't ask for may be missing (e.g. the non-public deliberation in dev-c-06).
+- **partial:** the core is right, but a part the question asks for is missing (dev-c-18: the exam duration), a claim is invented or overstated, or the key sentence stays in German in an English answer.
+- **wrong:** the core is wrong, the wrong version is applied (dev-c-14), or a no-answer question gets an invented answer.
+- **refused_ok:** also a soft refusal without the fixed sentence, if it says the documents don't give the fact and invents nothing (dev-c-21).
+- Missing citations or a missing `Confidence:` line go in the note, not the label (for Role D's `cited_page_supports_claim`).
+- Borderline: dev-c-07 V1D p1 (omits the three working days and leaves "who decides" in German): I chose partial.
+
+**calibrate.py fix:** an answer without the fixed refusal sentence but labelled `refused_ok` (dev-c-21) was left out of the Brier score without being listed. It is now listed as `answered_but_labelled_refused` (test added). Reran all five V1T runs; dev-c-21 shows up in both 21-question flash-lite runs. The 13-question flash-lite run uses the labels from the 21-question sheet (same 13 answers, word for word).
+
 ### Open / next
 - Blockers:
   - Role D: practice set, the 50 locked, label format;
   - Roles A and B: `chunks.jsonl`, `retrieval.jsonl`;
   - team: choice of the shared model.
-- Next: fill in `your_label` in the review sheets (qwen, then flash-lite) and rerun calibration with my labels; check dev-c-14, 15, 20 and 21 in the PDFs; propose `gemini-3.1-flash-lite` as the shared model (see 27 Nov); tell Role B about the laptop/*Hilfsmittel* gap.
+- Next: agree the partial vs correct rule with Tales; check dev-c-14, 15, 20 and 21 in the PDFs; propose `gemini-3.1-flash-lite` as the shared model (see 27 Nov); tell Role B about the laptop/*Hilfsmittel* gap.
 - Before presenting the kick-off deck: check the slides render (especially the chain slide), share the deck, glossary and demo sketch.
 - Role A: fill the three missing links in `data/documents.json` (15_25, 14_25, module handbook).
 - For Thilo (asked 30 Nov; open items still to confirm):
