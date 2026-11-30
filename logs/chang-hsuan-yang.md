@@ -215,6 +215,7 @@ Run on flash-lite, all 21 questions × 6 variants (`runs/c_dev21_gold_flashlite3
 **calibrate.py fix:** an answer without the fixed refusal sentence but labelled `refused_ok` (dev-c-21) was left out of the Brier score without being listed. It is now listed as `answered_but_labelled_refused` (test added). Reran all five V1T runs; dev-c-21 shows up in both 21-question flash-lite runs. The 13-question flash-lite run uses the labels from the 21-question sheet (same 13 answers, word for word).
 
 **For Role E:** every answer stores `tokens_in`, `tokens_out` (incl. hidden reasoning), `cost_eur` (0 on the free tier) and `latency_s`, but there was no summary per run. New `scripts/summarize_runs.py`: one row per run folder with average tokens per answer, € per answer at a given paid-tier price, and median latency; column names match `eval/results.csv` and `business/cost_inputs.csv`. Practice runs on flash-lite: about 1,450 input and 55 output tokens per grounded answer, median latency 1–2 s; Angela's long-context run sends about 138,500 input tokens per question (mock test), roughly 100× more. Gold-mode practice numbers only: the business case needs the final run.
+- Saved the summary of all 22 committed Role C practice runs as `business/run_costs_role_c_practice.csv` (no price given, so cost is 0; Role E adds the paid-tier price). The 13-question flash-lite runs are the first 13 answers of the 21-question runs (same cached answers), so don't count both.
 
 ### Open / next
 - Blockers:
