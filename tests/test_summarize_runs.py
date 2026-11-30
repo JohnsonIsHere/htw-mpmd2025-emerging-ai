@@ -64,6 +64,14 @@ class TestSummarizeRuns(unittest.TestCase):
         self.assertEqual(s["avg_reasoning_tokens_per_answer"], 119.5)
         self.assertEqual(s["avg_output_tokens_per_answer"], 169)   # reasoning is already inside tokens_out
 
+    def test_hand_written_config(self):
+        """Comment lines are skipped; unquoted YAML values are kept as plain strings."""
+        run = make_run(self.dir / "r", [answer(1000, 100, 1.0)], {})
+        (run / "config.yaml").write_text("# Role E run\nexp: e_longcontext\nmodel: \"m\"\nprice_in: 0.5\n",
+                                         encoding="utf-8")
+        s = summarize_run(run)
+        self.assertEqual((s["exp"], s["model"], s["price_in_eur_per_m"]), ("e_longcontext", "m", 0.5))
+
     def test_script_writes_one_row_per_run_and_skips_empty_folders(self):
         a = make_run(self.dir / "a", [answer(1000, 100, 1.0)], {**self.config, "exp": "a"})
         b = make_run(self.dir / "b", [answer(2000, 200, 2.0)], {**self.config, "exp": "b"})

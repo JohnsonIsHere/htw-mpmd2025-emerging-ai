@@ -33,15 +33,20 @@ def read_config(path: Path) -> dict:
         return {}
     config = {}
     for line in path.read_text(encoding="utf-8").splitlines():
-        if ": " in line:
-            key, value = line.split(": ", 1)
+        if line.lstrip().startswith("#") or ": " not in line:
+            continue
+        key, value = line.split(": ", 1)
+        try:
             config[key] = json.loads(value)
+        except json.JSONDecodeError:  # hand-written YAML, e.g. an unquoted string
+            config[key] = value.strip()
     return config
 
 
 def summarize_run(run_dir: Path, price_in: float | None = None, price_out: float | None = None) -> dict:
     """One summary row for one run folder."""
-    records = [json.loads(line) for line in (run_dir / "answers.jsonl").open(encoding="utf-8") if line.strip()]
+    with (run_dir / "answers.jsonl").open(encoding="utf-8") as f:
+        records = [json.loads(line) for line in f if line.strip()]
     if not records:
         raise ValueError(f"{run_dir}: answers.jsonl is empty")
     config = read_config(run_dir / "config.yaml")
