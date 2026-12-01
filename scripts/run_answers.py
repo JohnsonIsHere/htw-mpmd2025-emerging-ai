@@ -12,6 +12,15 @@ Retrieval mode (once Role B writes runs/<exp>/retrieval.jsonl):
     python3 scripts/run_answers.py --mode retrieval --retrieval runs/b_hybrid/retrieval.jsonl \
         --variant V1 --provider gemini --model <model id> --sleep 4 --exp c_v1_hybrid
 
+Long-context baseline (Role E: ALL chunks in the prompt, no search). Same answer
+instructions as --variant, but the record is tagged variant "LC" so Role D grades it
+like every other run. Use whole-page chunks so nothing is cut:
+    python3 scripts/run_answers.py --mode longcontext --variant V1 \
+        --chunks data/fixtures/page_chunks.jsonl \
+        --provider gemini --model gemini-3.1-flash-lite --sleep 60 \
+        --exp e_dev21_longcontext_flashlite31
+Add --estimate-only first: prints the prompt size and expected cost, calls no model.
+
 Variants: CB (closed-book), V0, V1, V1T, V2 - see src/answer/prompts.py
 
 Output: runs/<exp>/answers.jsonl and runs/<exp>/config.yaml
@@ -96,6 +105,15 @@ def retrieved_passages(qid, retrieval, chunks, top_k):
     return [chunks[i] for i in ids], (max(scores[:top_k]) if scores else None)
 
 
+def all_passages(chunks, docs=None):
+    """Long-context baseline: every chunk (optionally only some documents), in reading order."""
+    picked = [c for c in chunks.values() if not docs or c["doc"] in docs]
+    picked.sort(key=lambda c: (c["doc"], int(c["page"]), c["chunk_id"]))
+    if not picked:
+        raise SystemExit("longcontext: no chunks left after --docs filter")
+    return picked
+
+
 def write_config(path: Path, settings: dict) -> None:
     """Flat key: value YAML, written by hand so no yaml package is needed."""
     lines = [f"{k}: {json.dumps(v, ensure_ascii=False)}" for k, v in settings.items()]
@@ -105,7 +123,10 @@ def write_config(path: Path, settings: dict) -> None:
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--exp", required=True, help="run name, output goes to runs/<exp>/")
-    ap.add_argument("--mode", choices=["gold", "retrieval"], default="gold")
+    ap.add_argument("--mode", choices=["gold", "retrieval", "longcontext"], default="gold")
+    ap.add_argument("--docs", nargs="*", help="longcontext: only these doc ids (default: all)")
+    ap.add_argument("--estimate-only", action="store_true",
+                    help="longcontext: print prompt size and expected cost, call no model")
     ap.add_argument("--variant", choices=VARIANTS, default="V1")
     ap.add_argument("--questions", type=Path, default=TEAM_CSV)
     ap.add_argument("--qids", nargs="*", help="only these qids")
@@ -142,6 +163,24 @@ def main():
         if not gold:
             gold = json.loads(args.gold.read_text(encoding="utf-8"))
         questions = [q for q in questions if q["qid"] in gold]
+    elif args.mode == "longcontext":
+        # gold pages are NOT given to the model; they only pick the same question set
+        # as Role C's gold-mode runs, so the comparison is like for like
+        gold = {q["qid"]: q["gold_pages"] for q in questions if q.get("gold_pages")}
+        if not gold and args.gold.exists():
+            gold = json.loads(args.gold.read_text(encoding="utf-8"))
+        if gold:
+            questions = [q for q in questions if q["qid"] in gold]
+        lc_passages = all_passages(chunks, args.docs)
+        lc_chars = sum(len(c.get("text", "")) for c in lc_passages)
+        est_in = lc_chars / 4  # rough: ~4 characters per token; real count comes from the API
+        print(f"longcontext: {len(lc_passages)} chunks from {len({c['doc'] for c in lc_passages})} documents, "
+              f"{lc_chars:,} characters, ~{est_in:,.0f} input tokens per question (rough)")
+        if args.estimate_only:
+            n = len(questions) if not args.qids else len(set(args.qids))
+            eur = n * est_in * args.price_in / 1e6
+            print(f"{n} questions -> ~{n * est_in:,.0f} input tokens, ~EUR {eur:.4f} at --price-in {args.price_in}")
+            return
     else:
         retrieval = {}
         for line in args.retrieval.read_text(encoding="utf-8").splitlines():
@@ -164,9 +203,15 @@ def main():
         for i, q in enumerate(questions, 1):
             if args.mode == "gold":
                 passages, top = gold_passages(q["qid"], gold, chunks, args.distractors, rng)
+            elif args.mode == "longcontext":
+                passages, top = lc_passages, None
             else:
                 passages, top = retrieved_passages(q["qid"], retrieval, chunks, args.top_k)
             rec = answer_question(q, passages, args.variant, cfg, t=args.t, top_score=top)
+            if args.mode == "longcontext":
+                rec["prompt_variant"] = args.variant  # which instructions were used
+                rec["variant"] = "LC"                 # HANDOVERS.md section 4
+                rec["passage_ids"] = "ALL"            # keeps answers.jsonl small
             rec["type"] = q.get("type", "")
             out.write(json.dumps(rec, ensure_ascii=False) + "\n")
             records.append(rec)
@@ -185,7 +230,10 @@ def main():
 
     settings = {k: rel(v) for k, v in vars(args).items()}
     settings["prompt_version"] = PROMPT_VERSION
-    settings.update(chunks_used=str(chunks_path.relative_to(ROOT)), n_questions=len(records),
+    if args.mode == "longcontext":
+        settings.update(lc_prompt_variant=args.variant, lc_n_passages=len(lc_passages),
+                        lc_docs=sorted({c["doc"] for c in lc_passages}))
+    settings.update(chunks_used=rel(chunks_path), n_questions=len(records),
                     run_at=datetime.now(timezone.utc).isoformat(timespec="seconds"))
     write_config(out_dir / "config.yaml", settings)
     summarize(records)
