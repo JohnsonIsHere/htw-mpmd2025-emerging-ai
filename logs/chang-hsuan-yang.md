@@ -242,3 +242,26 @@ Run on flash-lite, all 21 questions × 6 variants (`runs/c_dev21_gold_flashlite3
   - ~~Our 50 + 15 split vs his "40 development / 10 held out" advice.~~ Answered 30 Nov: our split is fine.
   - Is a free-tier model acceptable?
   - Is the RAG sandbox available?
+
+## 2026-12-01
+
+**Review of Role E's PR #10** (`--mode longcontext` in `scripts/run_answers.py`, practice run `runs/e_dev21_longcontext_flashlite31`). Checked on the branch: 42 unit tests OK; `--estimate-only` on the 21 practice questions prints 270 chunks from 8 documents, ~132,700 input tokens per question (characters ÷ 4), ~€0.62 for 21 at €0.2238 per 1M, and calls no model; `scripts/summarize_runs.py` on the run gives 143,307 input and 64 output tokens per answer, €0.032158 per answer, median latency 2.8 s. Approved and merged. Three non-blocking items left for Angela:
+- retire the older `scripts/run_longcontext.py` (PR #3) once she confirms this is the runner, so there is one long-context runner;
+- a guard against `--mode longcontext --variant CB`: the pipeline drops all passages for CB (`src/answer/pipeline.py:30`), so that run would be closed-book but tagged `LC`;
+- record the source of the 0.2238 / 1.3426 €/1M prices in `business/cost_inputs.csv`, and log her AI use.
+Also noted: `data/fixtures/page_chunks.jsonl` is git-ignored, so rerunning needs `scripts/make_page_chunks.py` first.
+
+**Review sheet for the LC answers:** `eval/dev/review_e_dev21_longcontext_flashlite31.csv`, same format as the Role C sheets plus `cited_chunk_ids`, my V1 p1 label for comparison, and a `cited_page_supports_claim` column (first pass by Claude Code in `claude_cited_page_supports_claim`). First pass, same partial vs correct rule as 30 Nov: 13 correct, 1 partial, 3 wrong, 3 refused_ok, 1 refused_wrong (RAG V1 p1 with gold pages: 14 / 1 / 1 / 4 / 1). Points to check:
+- dev-c-14: wrong version (applies 15/25 to an October 2024 enrolment), although 17/19 was in the prompt;
+- dev-c-21: answers from the repealed admission rules 02/18 § 4 (3) ("1 August", change only with written permission; almost word for word the English part, p. 10) and cites 14_25 p. 9, which only has application deadlines: an answer to a no-answer question from a repealed text, with a citation that does not support it;
+- dev-c-10: general RStPO registration rule only, the 15/25 override missed;
+- dev-c-18: takes the colloquium group duration (§ 28 (6)) for an oral exam;
+- dev-c-09 and dev-c-14 cite 15_25 p. 8 for text on p. 9.
+LC has every page in the prompt, so these are "passage ignored" and "outdated passage" errors, not retrieval misses. Its fair comparison is RAG in retrieval mode on the final run; the gold-mode practice runs are a ceiling.
+
+**Rubric:** one rubric for every run (CB, V0–V2, V1T, LC and the AI judge), owned by Role D. Proposed to Tales: start from my 30 Nov rule, plus one rule LC needs more than gold mode: citing an older version that says the same thing is fine; following an outdated rule is `wrong`.
+
+**My labels on the LC sheet (1 Dec):** I filled in `your_label`, `cited_page_supports_claim` and `your_note` on all 21 rows; all match the first pass: 13 correct, 1 partial, 3 wrong, 3 refused_ok, 1 refused_wrong. Cited page does not support the claim on 4 answers (dev-c-09, 14, 18, 21), so they count as hallucinations even though dev-c-09's content is right. One note corrected on checking: dev-c-21's second sentence is not invented but taken from 02/18 § 4 (3) (repealed); the first pass had wrongly traced "1 August" to 19/22 (AI error, logged).
+
+**LC vs RAG is like for like on the prompt:** V1's prompt text did not change between p1 and p2; p2 changed only V1D, V1T and V2 (`src/answer/prompts.py`, commit 27f3280). Checked by building V1's full messages (system prompt and passage format, EN and DE) from both versions: identical. So the LC run (V1, recorded as p2) and the RAG V1 run (recorded as p1) use the same instructions; the only difference is the context (all 270 pages vs the gold pages). Same model (gemini-3.1-flash-lite), same 21 questions. On the same questions, LC gets 13 correct vs 14 for RAG V1 with gold pages, but 3 wrong vs 1, at about 100× the input tokens.
+
