@@ -265,3 +265,18 @@ LC has every page in the prompt, so these are "passage ignored" and "outdated pa
 
 **LC vs RAG is like for like on the prompt:** V1's prompt text did not change between p1 and p2; p2 changed only V1D, V1T and V2 (`src/answer/prompts.py`, commit 27f3280). Checked by building V1's full messages (system prompt and passage format, EN and DE) from both versions: identical. So the LC run (V1, recorded as p2) and the RAG V1 run (recorded as p1) use the same instructions; the only difference is the context (all 270 pages vs the gold pages). Same model (gemini-3.1-flash-lite), same 21 questions. On the same questions, LC gets 13 correct vs 14 for RAG V1 with gold pages, but 3 wrong vs 1, at about 100× the input tokens.
 
+
+**Role C prompt ablation on long context: LC with V2** (`runs/c_dev21p2_longcontext_flashlite31_V2`, my run, not Role E's). Same setup as Angela's LC run (all 270 pages, gemini-3.1-flash-lite, 21 practice questions, `--sleep 60` to stay under the free tier's 250k tokens per minute), only the prompt changed: V2 (p2) instead of V1, so every page header gets an "Applies to:" line and the version/precedence rules are added. Cost: 149,411 input and 73 output tokens per answer (V1: 143,307 / 64; the 270 scope lines and the extra rules add about 6,100 tokens), €0.0335 per answer at €0.2238 / €1.3426 per 1M, median latency 2.3 s.
+
+Review sheet `eval/dev/review_c_dev21p2_longcontext_flashlite31_V2.csv` (same columns as the LC V1 sheet; comparison columns `lc_v1_label` and `rag_v2_p2_label`). First pass by Claude Code, every cited page checked against its text; all 21 labels and notes confirmed by me on 1 Dec:
+
+| Run (21 practice questions, flash-lite) | correct | partial | wrong | refused_ok | refused_wrong | cited page does not support |
+|---|---|---|---|---|---|---|
+| LC V1 (Role E's run, my labels) | 13 | 1 | 3 | 3 | 1 | 4 |
+| LC V2 (my labels) | 14 | 2 | 1 | 3 | 1 | 4 |
+| RAG V2 p2, gold pages (my labels) | 14 | 2 | 0 | 4 | 1 | – |
+
+- V2 fixes two of LC V1's three wrong answers, both version/precedence errors: dev-c-14 now picks 17/19 for an October 2024 enrolment, dev-c-10 now applies the 15/25 § 8 (6) automatic registration. dev-c-09's citation is fixed too (p009).
+- dev-c-21 still fails: the "repealed" scope line on 02/18 did not stop the model from answering with 02/18 § 4 (3) (1 August, written permission), now cited to 14_25 p. 4 and p. 9.
+- New problems: dev-c-07 adds an invented "the examination will be rescheduled" (partial) and cites p030 for a rule on p031; dev-c-17 cites p022 for § 18 (5), (6) on p023.
+- Practice set, n = 21, one run: a direction, not a result. The comparison for the business case is still LC vs RAG in retrieval mode on the final 50.
