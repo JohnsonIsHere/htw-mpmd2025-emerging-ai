@@ -148,6 +148,8 @@ def main():
     ap.add_argument("--sleep", type=float, default=0.0, help="seconds between calls (free-tier limits)")
     ap.add_argument("--seed", type=int, default=42)
     args = ap.parse_args()
+    if args.mode == "longcontext" and args.variant == "CB":
+        ap.error("--mode longcontext needs the documents, but CB (closed-book) drops all passages; use V0, V1, V1D, V1T or V2")
 
     load_dotenv(str(ROOT / ".env"))
     chunks_path = args.chunks or next(
