@@ -1,0 +1,11 @@
+chunks: data/processed/chunks_section.jsonl
+questions: eval/questions.jsonl
+method: dense
+exp: b_8pdf_dense_section
+emb_tag: bgem3_section_8pdf
+model: bge-m3
+reranker: BAAI/bge-reranker-v2-m3
+rerank_k: 15
+w_bm25: 0.5
+w_dense: 0.5
+top_k: 10

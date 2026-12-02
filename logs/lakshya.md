@@ -78,3 +78,77 @@ Wrote 50 queries -> runs\b_hybrid_rrf_bgem3_fixed/retrieval.jsonl
 - Cross-encoder reranking (`BAAI/bge-reranker-v2-m3`, `max_length=512`, top-15) gave the highest overall Recall@5 (41.7%).
 - Bilingual translation trap accounts for 4 of 7 misses (`p02`, `p04`, `p06`, `p10`): EN queries retrieve the non-binding English translation page instead of the binding German page in `gold_pages`.
 - Off-by-1 page splits (`p07`, `p08`) caused by whole-page chunks — expected to improve with Sujay's multi-page `chunks_section.jsonl`.
+
+
+
+
+
+Latest runs
+
+Wrote 50 queries -> runs\b_8pdf_bm25_section/retrieval.jsonl
+=== runs/b_8pdf_bm25_section/retrieval.jsonl ===
+  Recall@5 [all]: 19/40 (47.5%)
+  Recall@5 [en]: 8/28 (28.6%)
+  Recall@5 [de]: 11/12 (91.7%)
+  Misses (21): ['q03', 'q05', 'q07', 'q08', 'q11', 'q12', 'q13', 'q14', 'q15', 'q16']
+  Wrote 50 queries -> runs\b_8pdf_dense_section/retrieval.jsonl
+=== runs/b_8pdf_dense_section/retrieval.jsonl ===
+  Recall@5 [all]: 27/40 (67.5%)
+  Recall@5 [en]: 15/28 (53.6%)
+  Recall@5 [de]: 12/12 (100.0%)
+  Misses (13): ['q07', 'q12', 'q13', 'q15', 'q16', 'q17', 'q31', 'q32', 'q34', 'q37']
+Wrote 50 queries -> runs\b_8pdf_hybrid_rrf_section/retrieval.jsonl
+=== runs/b_8pdf_hybrid_rrf_section/retrieval.jsonl ===
+  Recall@5 [all]: 22/40 (55.0%)
+  Recall@5 [en]: 10/28 (35.7%)
+  Recall@5 [de]: 12/12 (100.0%)
+  Misses (18): ['q07', 'q08', 'q11', 'q12', 'q13', 'q14', 'q15', 'q16', 'q17', 'q18']
+Wrote 50 queries -> runs\b_8pdf_bm25_fixed/retrieval.jsonl
+=== runs/b_8pdf_bm25_fixed/retrieval.jsonl ===
+  Recall@5 [all]: 13/40 (32.5%)
+  Recall@5 [en]: 6/28 (21.4%)
+  Recall@5 [de]: 7/12 (58.3%)
+  Misses (27): ['q03', 'q05', 'q06', 'q07', 'q08', 'q11', 'q12', 'q13', 'q14', 'q15']
+Wrote 50 queries -> runs\b_8pdf_dense_fixed/retrieval.jsonl
+=== runs/b_8pdf_dense_fixed/retrieval.jsonl ===
+  Recall@5 [all]: 22/40 (55.0%)
+  Recall@5 [en]: 13/28 (46.4%)
+  Recall@5 [de]: 9/12 (75.0%)
+  Misses (18): ['q07', 'q08', 'q11', 'q12', 'q13', 'q15', 'q16', 'q17', 'q26', 'q27']
+Wrote 50 queries -> runs\b_8pdf_hybrid_rrf_fixed/retrieval.jsonl
+=== runs/b_8pdf_hybrid_rrf_fixed/retrieval.jsonl ===
+  Recall@5 [all]: 21/40 (52.5%)
+  Recall@5 [en]: 9/28 (32.1%)
+  Recall@5 [de]: 12/12 (100.0%)
+  Misses (19): ['q07', 'q08', 'q11', 'q12', 'q13', 'q14', 'q15', 'q16', 'q17', 'q18']
+
+  === runs/b_8pdf_hybrid_rerank_section/retrieval.jsonl ===
+  Recall@5 [all]: 23/40 (57.5%)
+  Recall@5 [en]: 11/28 (39.3%)
+  Recall@5 [de]: 12/12 (100.0%)
+  Misses (17): ['q07', 'q08', 'q11', 'q12', 'q13', 'q14', 'q15', 'q16', 'q17', 'q18']
+=== runs/b_8pdf_hybrid_rerank_fixed/retrieval.jsonl ===
+  Recall@5 [all]: 23/40 (57.5%)
+  Recall@5 [en]: 11/28 (39.3%)
+  Recall@5 [de]: 12/12 (100.0%)
+  Misses (17): ['q07', 'q08', 'q11', 'q12', 'q13', 'q14', 'q15', 'q16', 'q17', 'q18']
+
+
+## 2026-11-30 — Phase 1 Practice Runs (`page_chunks.jsonl`, all 8 PDFs, `eval/practice.jsonl`)
+
+  "Experiment (eval/questions.jsonl, 8 PDFs)",Chunking,Method,Recall@5 [all] (n=40),Recall@5 [en] (n=28),Recall@5 [de] (n=12)
+
+| Run (`runs/<exp>/`) | Method | Recall@5 All (n=12) | Recall@5 EN (n=8) | Recall@5 DE (n=4) |
+|---|---|---:|---:|---:|
+| `b_8pdf_bm25_section` | BM25 | 47.5% (19/40) | 28.6% (8/28) | 91.7% (11/12) |
+| `b_8pdf_dense_section` | Dense (`bge-m3`) | 67.5% (27/40) | 53.6% (15/28) | 100.0% (12/12) |
+| `b_8pdf_hybrid_rrf_section` | Hybrid RRF (50/50) | 55.0% (22/40) | 35.7% (10/28) | 100.0% (12/12) | 
+| `b_8pdf_hybrid_rerank_section` | Hybrid RRF + `bge-reranker-v2-m3` | 57.5% (23/40) | 39.3% (11/28) | 100.0% (12/12) | 
+| `b_8pdf_bm25_fixed` | BM25 | 32.5% (13/40) | 21.4% (6/28) | 58.3% (7/12) |
+| `b_8pdf_dense_fixed` | Dense (`bge-m3`) | 55.0% (22/40) | 46.4% (13/28) | 75.0% (9/12) | 
+| `b_8pdf_hybrid_rrf_fixed` | Hybrid RRF (50/50) | 52.5% (21/40) | 32.1% (9/28) | 100.0% (12/12) | 
+| `b_8pdf_hybrid_rerank_fixed` | Hybrid RRF + `bge-reranker-v2-m3` | 57.5% (23/40) | 39.3% (11/28)| 100.0% (12/12)
+
+  "Experiment (eval/questions.jsonl, 8 PDFs)",Chunking,Method,Recall@5 [all] (n=40),Recall@5 [en] (n=28),Recall@5 [de] (n=12)
+
+Key Takeaways for Your Report & Log:Winner: b_8pdf_dense_section (67.5% overall, 100.0% DE, 53.6% EN), beating Hybrid RRF + Rerank by +10.0% overall.Why Dense beat Hybrid/Rerank on the 8-PDF set: BM25 struggles on cross-lingual EN→DE regulation queries (28.6% EN on section, 21.4% EN on fixed). Weighting BM25 at 50/50 degraded the RRF candidate pool for English queries (53.6% → 35.7%), and reranking the top-15 RRF candidates only recovered +1 EN hit (39.3%).Chunking: section chunks beat or tied fixed chunks on every method (+15.0% on BM25, +12.5% on Dense, +2.5% on Hybrid RRF, tied at 57.5% on Hybrid Rerank).   
