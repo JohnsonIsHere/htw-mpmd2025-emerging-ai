@@ -1,0 +1,7 @@
+chunks: data/fixtures/page_chunks.jsonl
+questions: eval/practice.jsonl
+method: dense
+exp: b_dense_bgem3_page_practice
+emb_tag: bgem3_page
+model: bge-m3
+top_k: 10
