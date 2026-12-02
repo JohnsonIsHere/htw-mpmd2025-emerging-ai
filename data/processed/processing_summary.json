@@ -6,7 +6,7 @@
     {
       "doc": "15_25",
       "document_name": "15_25.pdf",
-      "version": "",
+      "version": "2024",
       "lang": "de",
       "page_count": 60,
       "empty_pages": [],
@@ -18,7 +18,7 @@
     {
       "doc": "19_22",
       "document_name": "19_22.pdf",
-      "version": "",
+      "version": "2022",
       "lang": "de",
       "page_count": 14,
       "empty_pages": [],
@@ -30,7 +30,7 @@
     {
       "doc": "module_handbook_mpmd_2024",
       "document_name": "module_handbook_mpmd_2024.pdf",
-      "version": "",
+      "version": "2024",
       "lang": "en",
       "page_count": 31,
       "empty_pages": [],
@@ -42,7 +42,7 @@
     {
       "doc": "RStPO_23_25_EN",
       "document_name": "RStPO_23_25_EN.pdf",
-      "version": "",
+      "version": "2024/2025",
       "lang": "en",
       "page_count": 39,
       "empty_pages": [],
@@ -50,6 +50,54 @@
       "warnings": [],
       "fixed_size_chunks": 46,
       "section_based_chunks": 76
+    },
+    {
+      "doc": "02_18_Zulassungsordnung",
+      "document_name": "02_18_Zulassungsordnung.pdf",
+      "version": "2017",
+      "lang": "de",
+      "page_count": 12,
+      "empty_pages": [],
+      "page_errors": [],
+      "warnings": [],
+      "fixed_size_chunks": 11,
+      "section_based_chunks": 35
+    },
+    {
+      "doc": "14_25",
+      "document_name": "14_25.pdf",
+      "version": "2024",
+      "lang": "de",
+      "page_count": 12,
+      "empty_pages": [],
+      "page_errors": [],
+      "warnings": [],
+      "fixed_size_chunks": 11,
+      "section_based_chunks": 34
+    },
+    {
+      "doc": "17_19",
+      "document_name": "17_19.pdf",
+      "version": "2019",
+      "lang": "de",
+      "page_count": 58,
+      "empty_pages": [],
+      "page_errors": [],
+      "warnings": [],
+      "fixed_size_chunks": 47,
+      "section_based_chunks": 155
+    },
+    {
+      "doc": "23_25",
+      "document_name": "23_25.pdf",
+      "version": "2024/2025",
+      "lang": "de",
+      "page_count": 44,
+      "empty_pages": [],
+      "page_errors": [],
+      "warnings": [],
+      "fixed_size_chunks": 50,
+      "section_based_chunks": 84
     }
   ],
   "failed_documents": []
