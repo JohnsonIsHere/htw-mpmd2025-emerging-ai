@@ -1,0 +1,24 @@
+{
+  "a": "Tales (eval/judge/t1_human_vs_human/labels_human.csv, column label)",
+  "b": "Chang (eval/dev/review_c_dev21_gold_flashlite31.csv, column your_label)",
+  "n_compared": 30,
+  "only_in_a": 0,
+  "only_in_b": 96,
+  "percent_agreement": 83.3,
+  "cohen_kappa": 0.713,
+  "percent_agreement_correct_vs_not": 83.3,
+  "cohen_kappa_correct_vs_not": 0.658,
+  "labels_a": {
+    "correct": 21,
+    "refused_wrong": 1,
+    "wrong": 4,
+    "refused_ok": 4
+  },
+  "labels_b": {
+    "correct": 16,
+    "partial": 3,
+    "refused_wrong": 1,
+    "wrong": 6,
+    "refused_ok": 4
+  }
+}

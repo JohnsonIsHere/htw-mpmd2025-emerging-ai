@@ -1,0 +1,6 @@
+Tales \ Chang,correct,partial,wrong,refused_ok,refused_wrong
+correct,16,3,2,0,0
+partial,0,0,0,0,0
+wrong,0,0,4,0,0
+refused_ok,0,0,0,4,0
+refused_wrong,0,0,0,0,1
