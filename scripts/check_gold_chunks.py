@@ -24,7 +24,8 @@ def main():
     for line in args.chunks.read_text(encoding="utf-8").splitlines():
         if line.strip():
             c = json.loads(line)
-            have.add((c["doc"], int(c["page"])))
+            # a chunk can span pages: count every page in `pages`, not only the first (`page`)
+            have.update((c["doc"], int(pg)) for pg in c.get("pages") or [c["page"]])
 
     missing = 0
     for qfile in args.questions:
