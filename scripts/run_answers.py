@@ -81,6 +81,12 @@ def load_chunks(path: Path) -> dict[str, dict]:
     return chunks
 
 
+def chunk_pages(c: dict) -> set[tuple[str, int]]:
+    """Every (doc, page) a chunk covers. Role A's chunks can span pages and list them all in
+    `pages`; `page` is only the first one. Older chunk files have no `pages` field."""
+    return {(c["doc"], int(p)) for p in c.get("pages") or [c["page"]]}
+
+
 def gold_passages(qid, gold, chunks, n_distractors, rng):
     """All chunks on the gold pages for qid, plus optional random distractor chunks, shuffled.
 
@@ -88,8 +94,8 @@ def gold_passages(qid, gold, chunks, n_distractors, rng):
     whatever way Role A cuts the pages into chunks.
     """
     wanted = {(doc, int(page)) for doc, page in gold[qid]}
-    ids = [cid for cid, c in chunks.items() if (c["doc"], int(c["page"])) in wanted]
-    found = {(chunks[i]["doc"], int(chunks[i]["page"])) for i in ids}
+    ids = [cid for cid, c in chunks.items() if chunk_pages(c) & wanted]
+    found = set().union(*(chunk_pages(chunks[i]) for i in ids)) & wanted
     if found != wanted:
         raise KeyError(f"{qid}: no chunks for gold pages {sorted(wanted - found)}")
     pool = [c for c in chunks if c not in ids]

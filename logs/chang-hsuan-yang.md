@@ -280,3 +280,26 @@ Review sheet `eval/dev/review_c_dev21p2_longcontext_flashlite31_V2.csv` (same co
 - dev-c-21 still fails: the "repealed" scope line on 02/18 did not stop the model from answering with 02/18 § 4 (3) (1 August, written permission), now cited to 14_25 p. 4 and p. 9.
 - New problems: dev-c-07 adds an invented "the examination will be rescheduled" (partial) and cites p030 for a rule on p031; dev-c-17 cites p022 for § 18 (5), (6) on p023.
 - Practice set, n = 21, one run: a direction, not a result. The comparison for the business case is still LC vs RAG in retrieval mode on the final 50.
+
+## 2026-12-02
+
+**Integration of the four teammate branches into main** (so the final 50-question run can use the complete data). Done by me; the work itself is the teammates':
+- PR #13 (Role D, Tales Thury Vieira Hauache): the frozen 50, the 15 practice questions, `eval/LABELLING_GUIDE.md` (one rubric, merged with my 30 Nov rule), label and agreement scripts, `scripts/check_gold_chunks.py`. Merged.
+- PR #14 (Role E, Angela Salapa): the CB guard for `--mode longcontext`, `business/cost_inputs.csv`, her AI-log rows. Merged.
+- PR #15 (Role B, Lakshya Garg): `role-b-search` as is: `scripts/build_embeddings.py`, `run_search.py`, `eval_retrieval.py`, his runs and log. Merged without conflicts. Merged before Role A so his `pyproject.toml` / `uv.lock` changes went in without conflicts.
+- PR #16 (Role A, Sujay Suhas Gaikwad): his branch `feature/emerging-ai-upload` has an unrelated git history, so I checked out only his files from commit d8aafca (chunks_fixed, chunks_section, processing summary, documents.json, `scripts/process_pdfs.py`, `src/pdf_processing/`, his tests and log), byte-identical, and committed them with him as author. My own commit on top: PyMuPDF (`>=1.24,<2`, his pin) and pytest (dev) as dependencies, `pythonpath = src` for pytest. `check_gold_chunks.py` on both chunk files: 0 gold pages missing (50 frozen + 15 practice). Tests: 42 unittest + 21 Role A pytest, all pass.
+
+**Multi-page chunk safeguard:** Sujay's chunks can span pages (231 of 262 fixed chunks, 486 of 737 section chunks); `page` is only the first page, `pages` lists all. `gold_passages()` in `scripts/run_answers.py` and `scripts/check_gold_chunks.py` (Role D's script, change asked for by me) only looked at `page`, so gold mode could miss a gold page that sits inside a chunk starting on an earlier page. New `chunk_pages()` uses `c.get("pages") or [c["page"]]` (old chunk files without `pages` still work); test `tests/test_gold_pages_multipage.py` (5 tests). Pages covered by at least one chunk: fixed 220 → 270, section 255 → 269. `uv run pytest tests`: 68 passed.
+
+**Retrieval rerun on the 8 documents** with Lakshya's scripts unchanged, bge-m3 via local Ollama (pulled today), reranker `BAAI/bge-reranker-v2-m3`. His earlier 50-question runs (`runs/b_*_fixed`, `runs/b_*_section`) used chunk files with only 4 of the 8 PDFs (no 23_25, 17_19, 14_25, 02_18), hence Recall@5 of 22–32 %; they stay as they are. New runs are named `runs/b_<method>_bgem3_<chunks>_8doc`, embeddings `data/processed/embeddings_bgem3_<chunks>_8doc.npy`. Recall@5 on the 40 answerable frozen questions (28 EN, 12 DE; any gold page in the top-5 chunks' pages):
+
+| Method | section all | section EN | section DE | fixed all | fixed EN | fixed DE | old 4-doc (section / fixed) |
+|---|---|---|---|---|---|---|---|
+| bm25 | 19/40 (47.5 %) | 8/28 (28.6 %) | 11/12 (91.7 %) | 13/40 (32.5 %) | 6/28 (21.4 %) | 7/12 (58.3 %) | 25.0 % / 22.5 % |
+| dense | **27/40 (67.5 %)** | **15/28 (53.6 %)** | 12/12 (100 %) | 22/40 (55.0 %) | 13/28 (46.4 %) | 9/12 (75.0 %) | 32.5 % / 30.0 % |
+| hybrid_rrf | 22/40 (55.0 %) | 10/28 (35.7 %) | 12/12 (100 %) | 21/40 (52.5 %) | 9/28 (32.1 %) | 12/12 (100 %) | 30.0 % / 30.0 % |
+| hybrid_rrf_rerank | 23/40 (57.5 %) | 11/28 (39.3 %) | 12/12 (100 %) | 23/40 (57.5 %) | 11/28 (39.3 %) | 12/12 (100 %) | not run |
+
+- Best: dense on section chunks. BM25 is weak on English questions and pulls the hybrid below dense alone.
+- English Recall@5 is a strict lower bound: gold pages are mostly the binding German pages, and an English question often retrieves the official English translation of the same paragraph, which does not count. Checked: q12's top hit is 14/25 § 3 (2) in English (p. 9, gold p. 4), q17's top hit is RStPO § 21 (1) in English (gold 23_25 p. 24). Whether to add translation pages to `gold_pages` is Role D's call.
+- n = 40: one question is 2.5 points; differences of a few questions are within noise.
