@@ -1,0 +1,7 @@
+chunks: data/processed/chunks_fixed.jsonl
+questions: eval/questions.jsonl
+method: hybrid_rrf
+exp: b_hybrid_rrf_bgem3_fixed
+emb_tag: bgem3_fixed
+model: bge-m3
+top_k: 10

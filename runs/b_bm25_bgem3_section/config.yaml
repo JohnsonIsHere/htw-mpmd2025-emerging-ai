@@ -1,0 +1,7 @@
+chunks: data/processed/chunks_section.jsonl
+questions: eval/questions.jsonl
+method: bm25
+exp: b_bm25_bgem3_section
+emb_tag: bgem3_section
+model: bge-m3
+top_k: 10
