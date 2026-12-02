@@ -152,3 +152,13 @@ Wrote 50 queries -> runs\b_8pdf_hybrid_rrf_fixed/retrieval.jsonl
   "Experiment (eval/questions.jsonl, 8 PDFs)",Chunking,Method,Recall@5 [all] (n=40),Recall@5 [en] (n=28),Recall@5 [de] (n=12)
 
 Key Takeaways for Your Report & Log:Winner: b_8pdf_dense_section (67.5% overall, 100.0% DE, 53.6% EN), beating Hybrid RRF + Rerank by +10.0% overall.Why Dense beat Hybrid/Rerank on the 8-PDF set: BM25 struggles on cross-lingual EN→DE regulation queries (28.6% EN on section, 21.4% EN on fixed). Weighting BM25 at 50/50 degraded the RRF candidate pool for English queries (53.6% → 35.7%), and reranking the top-15 RRF candidates only recovered +1 EN hit (39.3%).Chunking: section chunks beat or tied fixed chunks on every method (+15.0% on BM25, +12.5% on Dense, +2.5% on Hybrid RRF, tied at 57.5% on Hybrid Rerank).   
+
+
+
+Role B (Phase 2) is complete on all 8 PDFs (origin/role-b-search).
+
+All 8 runs (bm25, dense, hybrid_rrf, hybrid_rerank × section & fixed) are pushed under runs/b_8pdf_*/ with retrieval.jsonl and config.yaml.
+
+Best run for Role C / Role D: runs/b_8pdf_dense_section/retrieval.jsonl (67.5% Recall@5 overall — 100.0% DE, 53.6% EN).
+
+Full breakdown and findings are logged in logs/lakshya.md. Ready to open a PR into main whenever you're ready.
