@@ -1,0 +1,597 @@
+﻿item,type,lang,question,gold_answer,gold_section,answer,abstained,cited_text,invalid_citations,label,cited_page_supports_claim,note
+i001,simple,en,"What is the standard period of study for MPMD, and how many credits is it?",4 semesters (standard period of study) and 120 ECTS credits; one credit = 27 hours of work.,StPO MPMD 2024 (AMBl 15/25) § 6 (1),"The standard period of study for the Master's programme Project Management and Data Science is 4 semesters [StPO MPMD 2024 (AMBl. 15/25), PDF p. 6]. The programme comprises 120 ECTS credits [StPO MPMD 2024 (AMBl. 15/25), PDF p. 6].",,"[15_25_p006] 15_25 p6
+Seite 124
+Amtliches Mitteilungsblatt der HTW Berlin
+Nr. 15/25
+§ 5 Ziele des Studiums
+(1) Ziel des Studiums des weiterbildenden Masterstudiengangs Project Management and Data Science
+ist es, Studierende zum akademischen Grad Master of Science auszubilden.
+(2) Der weiterbildende Masterstudiengang Project Management and Data Science baut auf den im
+Erststudium sowie in der berufspraktischen Tätigkeit erworbenen Kenntnissen und Erfahrungen auf
+und erweitert diese um betriebswirtschaftliches und datenanalytisches Know-how und
+Managementkompetenzen. Er ist als vollständig englischsprachlicher Präsenzstudiengang
+international ausgerichtet.
+(3) Durch anwendungsbezogene Lehre vermittelt der Masterstudiengang die Voraussetzungen, in
+national und international tätigen Unternehmen und Institutionen (Industrie-, Dienstleistungs- und
+Beratungsunternehmen sowie im medizinischen Bereich) bei komplexen Führungsaufgaben zu
+unterstützen. Auf die Übernahme von Aufgaben in Bereichen, in denen insbesondere prozessuales
+und analytisches Denken besonders gefordert wird, bereitet das Studium vor. Hierzu zählen
+insbesondere Projektmanagement und Datenanalyse.
+(4) Absolvent*innen des Masterstudiengangs Project Management and Data Science sind in der Lage,
+Projekte im internationalen Umfeld erfolgreich zu leiten sowie die Erhebung, Konsolidierung,
+Verarbeitung und Interpretation umfangreicher Datenbestände zu planen und Analysen
+fachübergreifend durchzuführen. Auf der Basis wissenschaftlicher Erkenntnis",,,,
+i002,tricky,en,I enrolled in October 2024. Do I have to hand in a printed copy of my master thesis?,"Yes. Students enrolled before 1 April 2026 fall under the StPO 2019, which requires the thesis to be submitted to the programme administration by the deadline in written and electronic form. The 2022 amendment does not change this paragraph. Only the StPO 2024 (enrolled from 1 April 2026) requires digital submission only.",StPO MPMD 2019 (AMBl 17/19) vs StPO MPMD 2024 (AMBl 15/25); 1st amendment (19/22) 17/19 § 9 (6); 15/25 § 9 (7); 19/22 Art. 1 Nr. 1,"No, you are only required to submit your master's thesis in digital form [StPO MPMD 2024 (AMBl. 15/25), PDF p. 9].",,"[15_25_p009] 15_25 p9
+Nr. 15/25
+Amtliches Mitteilungsblatt der HTW Berlin
+Seite 127
+(7) Die Masterarbeit ist spätestens am Abgabetermin bei der Studiengangsadministration in digitaler
+Form einzureichen.
+(8) Die Masterarbeit befasst sich mit einem Thema aus der berufspraktischen Tätigkeit des
+Studierenden oder einem frei gewählten Thema. Die Masterarbeit kann als Gruppenarbeit von zwei
+Personen durchgeführt werden, soweit der oder die Prüfer*in einverstanden und das Thema geeignet
+ist. In jedem Fall müssen bei einer Gruppenarbeit die Beiträge der einzelnen Studierenden abgrenzbar
+und individuell zu beurteilen sein.
+§ 10 Abschlusskolloquium
+(1) Das Abschlusskolloquium ist die Modulprüfung im Modul „Master’s Thesis Seminar and Final Oral
+Examination“. Voraussetzung für die Zulassung zum Abschlusskolloquium sind eine mindestens mit
+„ausreichend“ beurteilte Masterarbeit und der erfolgreiche Abschluss aller Module im
+weiterbildenden Masterstudiengang Project Management and Data Science (90 ECTSLeistungspunkte).
+(2) Das Abschlusskolloquium orientiert sich schwerpunktmäßig am Thema der Masterarbeit. Dabei
+setzt es dieses in Bezug zu den Lehrinhalten des weiterbildenden Masterstudiengangs Project
+Management and Data Science. Durch das Kolloquium soll festgestellt werden, ob der oder die
+Studierende das methodische Vorgehen und die Ergebnisse der Masterarbeit selbständig begründen
+kann und über gesichertes Wissen in den Fachgebieten, denen die Masterarbeit zuzuordnen ist, sowie
+über die erforderliche Präsen",,,,
+i003,simple,en,How many points do I need to pass a module exam?,"At least half of the points. 50 to under 55 points is a 4.0, below 50 is a 5.0 (fail).","RStPO 2024/2025 (AMBl 23/25) § 17 (1), (2)","To pass a module exam in the MPMD programme, you must achieve a grade of at least 4.0, which corresponds to 50% of the total points available. Please note that some modules may require passing specific partial assessments to successfully complete the course.",,(no citation),,,,
+i004,simple,de,Ab wie vielen Teilnehmenden wird ein Wahlpflichtmodul durchgeführt?,In der Regel ab sieben Teilnehmenden.,StPO MPMD 2024 (AMBl 15/25) § 7 (5),"Wahlpflichtmodule werden in der Regel ab einer Teilnehmerzahl von sieben durchgeführt [StPO MPMD 2024 (AMBl. 15/25), PDF p. 7].",,"[15_25_p007] 15_25 p7
+Nr. 15/25
+Amtliches Mitteilungsblatt der HTW Berlin
+Seite 125
+Liste der Wahlpflichtmodule. In Anlage 1 und Anlage 2 sind für jedes Modul die Modulbezeichnung,
+die Niveaustufe, die Form und Art des Modulangebots (Pflicht-/Wahlpflichtmodul), die Präsenzzeit der
+Lehrveranstaltungen (in Semesterwochenstunden - SWS), die zugrundeliegende Lernzeit in zu
+vergebenden ECTS-Leistungspunkten und die notwendigen und empfohlenen Voraussetzungen
+genannt.
+(4) Für jedes Modul werden ferner Lernergebnisse und Kompetenzen festgelegt, die in Anlage 3
+enthalten und Bestandteil dieser Ordnung sind.
+(5) Eine ausführliche Beschreibung der Module erfolgt in den Modulbeschreibungen für den
+weiterbildenden Masterstudiengang Project Management and Data Science.
+§ 7 Ablauf des Studiums
+(1) Studienbeginn im weiterbildenden Masterstudiengang Project Management and Data Science ist
+zweimal jährlich jeweils zum Sommer- und zum Wintersemester.
+(2) Das Masterstudium wird als Präsenzstudiengang durchgeführt.
+(3) Für die Wahlpflichtmodule MPMD 2.4 und MPMD 3.5 werden in jedem Semester mindestens 4
+Module angeboten. Welche Module angeboten werden entscheidet der oder die
+Studiengangsprecher*in rechtzeitig. Der Fachbereichsrat kann bei Bedarf weitere Wahlpflichtmodule
+beschließen. Jeder Studierende muss zwei verschiedene Wahlpflichtmodule aus dem Angebot
+absolvieren.
+(4) Im Modul MPMD 3.1 Project Management and Data Analytics Lab werden Fallstudien bearbeitet.
+Die Studierenden wählen aus einem Themenpool ein Them",,,,
+i005,simple,en,In which language are the MPMD courses taught?,All courses are taught in English.,StPO MPMD 2024 (AMBl 15/25) § 6 (2),"The MPMD programme is taught entirely in English. Therefore, all courses and examinations are conducted in English.",,(no citation),,,,
+i006,tricky,en,Can I bring my laptop to a written exam?,It depends: the examiner announces the permitted aids in good time. Using aids that are not permitted leads to exclusion and a 5.0.,RStPO 2024/2025 (AMBl 23/25) § 13 (1); § 20 (1),This is not in the regulations I have. Please check with the MPMD programme office.,yes,(no citation),,,,
+i007,simple,en,How long does it take to get my master thesis graded?,The reviewers should grade it within at most eight weeks (six for a bachelor thesis).,RStPO 2024/2025 (AMBl 23/25) § 27 (1),"The master thesis should be graded by the examiners within a maximum period of eight weeks [RStPO Ba/Ma 2024/2025 (AMBl. 23/25), PDF p. 29].",,"[23_25_p029] 23_25 p29
+Nr. 23/25
+Amtliches Mitteilungsblatt der HTW Berlin
+Seite 255
+und liegen Gründe für das Versäumnis vor, die der oder die Studierende zu vertreten hat, so ist die
+Abschlussarbeit mit „nicht ausreichend“ (5,0) zu bewerten.
+(5) 1Bei der Abgabe der Abschlussarbeit hat der oder die Studierende schriftlich zu versichern, dass er
+oder sie seine bzw. ihre Arbeit selbständig verfasst und keine anderen als die angegebenen Quellen
+und Hilfsmittel benutzt hat. 2Diese Erklärung wird Bestandteil der Prüfungsakte. 3Es gelten die
+Regelungen des § 20 entsprechend.
+(6) 1Der oder die Studierende hat die betreuende Lehrkraft in regelmäßigen Abständen über den
+Fortgang der Arbeit zu unterrichten. 2Während der Anfertigung der Abschlussarbeit steht der oder die
+Erstgutachter*in dem oder der Studierenden in bestimmten Zeitabständen für die Betreuung zur
+Verfügung.
+(7) 1Jede Abschlussarbeit ist in digitaler Form abzugeben. 2Die Form der abzugebenden
+Abschlussarbeit kann für die Gutachter*innen durch die Prüfungskommission abweichend festgelegt
+werden.
+§ 27 Beurteilung der Abschlussarbeit
+(1) Die Abschlussarbeit soll innerhalb einer Frist von maximal sechs Wochen im Bachelor- und von
+maximal acht Wochen im Masterstudiengang durch die Gutachter*innen bewertet werden.
+(2) Die Beurteilung der Abschlussarbeit erfolgt durch eine differenzierte Bewertung gemäß der
+Notenskala nach § 17 Abs. 1 Spalte 2.
+(3) Dem oder der Studierenden wird auf seinen oder ihren Wunsch die Beurteilung seiner oder ihrer
+Abschluss",,,,
+i008,simple,en,How many points do I need to pass a module exam?,"At least half of the points. 50 to under 55 points is a 4.0, below 50 is a 5.0 (fail).","RStPO 2024/2025 (AMBl 23/25) § 17 (1), (2)","A module exam is passed if at least half of the points have been achieved [RStPO Ba/Ma 2024/2025 (AMBl. 23/25), PDF p. 21].",,"[23_25_p021] 23_25 p21
+Nr. 23/25
+Amtliches Mitteilungsblatt der HTW Berlin
+Seite 247
+§ 17 Leistungsbeurteilungen und Modulnoten
+(1) 1Die Leistungsbeurteilungen für Prüfungen werden von dem oder der jeweiligen Prüfer*in
+festgesetzt. 2Für die Bewertung ist folgende Skala zu verwenden:
+Punkte
+Note
+Note
+(ger.)
+Bewertung
+95 bis 100
+1.0
+1.0
+sehr gut
+Eine hervorragende Leistung
+90 bis unter 95
+1.3
+85 bis unter 90
+1.7
+2.0
+Gut
+80 bis unter 85
+2.0
+Eine Leistung, die erheblich über den
+durchschnittlichen Anforderungen liegt
+75 bis unter 80
+2.3
+70 bis unter 75
+2.7
+3.0
+befriedigend
+65 bis unter 70
+3.0
+Eine Leistung, die durchschnittlichen
+Anforderungen entspricht
+60 bis unter 65
+3.3
+55 bis unter 60
+3.7
+4.0
+ausreichend
+50 bis unter 55
+4.0
+Eine Leistung, die trotz ihrer Mängel
+noch den Anforderungen genügt
+weniger als 50
+5.0
+5.0
+nicht
+ausreichend
+Eine Leistung, die wegen erheblicher
+Mängel den Anforderungen nicht mehr
+genügt
+(2) 1Eine Modulprüfung ist bestanden, wenn mindestens die Hälfte der Punkte erreicht worden ist.
+2
+Undifferenzierte Leistungsbeurteilungen sind als „mit Erfolg“ (mE) oder als „ohne Erfolg“ (oE) zu
+bewerten. 3Bei Bestehen einer Modulprüfung werden für das Modul die in der Studien- und
+Prüfungsordnung ausgewiesenen Leistungspunkte zuerkannt.
+(3) 1Bei einer Kombinationsprüfung beträgt die Gesamtpunktzahl 100, wobei die Punkteverteilung in
+der Modulbeschreibung auszuweisen ist. 2Zielen die Prüfungsformen einer Kombinationsprüfung auf
+die Überprüfung verschiedener Kompetenzen ab (z.B. praktische L",,,,
+i009,tricky,en,Do I have to register for my exams myself?,"Not for compulsory modules: accepting your study place, or re-registering for the next semester, automatically registers you for that semester's compulsory modules and exams. Electives are chosen by a date the programme administration sets before the semester. The general rule (register within the registration period) is overridden, which the RStPO allows for continuing-education programmes.","StPO MPMD 2024 (AMBl 15/25) + RStPO 2024/2025 (AMBl 23/25) 15/25 § 8 (6); 23/25 § 16 (6) Satz 4, (7)","For the MPMD programme, the acceptance of your study place or re-registration for a subsequent semester automatically registers you for the compulsory modules and their examinations [StPO MPMD 2024 (AMBl. 15/25), PDF p. 8]. For elective modules, you must select them by a deadline set by the programme administration, which serves as the registration [StPO MPMD 2024 (AMBl. 15/25), PDF p. 8]. In general, a valid examination registration is a mandatory requirement for participating in a module examination [RStPO Ba/Ma 2024/2025 (AMBl. 23/25), PDF p. 20].",,"[15_25_p008] 15_25 p8
+Seite 126
+Amtliches Mitteilungsblatt der HTW Berlin
+Nr. 15/25
+(3) Das Bestehen der Modulprüfung ist Voraussetzung für die Vergabe von ECTS-Leistungspunkten.
+Die Anzahl der für die einzelnen Module festgesetzten ECTS-Leistungspunkte ist in Anlage 1 und
+Anlage 2 aufgeführt.
+(4) Wird die Prüfung in einem Wahlpflichtmodul bestanden, kann dieses nicht mehr durch ein anderes
+Wahlpflichtmodul ersetzt werden. Die Liste der Wahlpflichtmodule ist in Anlage 2 aufgeführt.
+(5) Die Zulassung zu einer Prüfung oder zu der Erbringung einer modulbegleitend geprüften
+Studienleistung setzt die Belegung des jeweiligen Moduls nach Maßgabe der Hochschulordnung der
+HTW Berlin (HO) in der jeweils gültigen Fassung voraus.
+(6) Mit der Annahme des Studienplatzes durch den Studierenden oder die Studierende bzw. der
+Rückmeldung für ein folgendes Semester erfolgt zugleich die Anmeldung zur Teilnahme an den
+Pflichtmodulen und Modulprüfungen des jeweiligen Semesters. Hiervon abweichend erfolgt die
+Belegung der Wahlpflichtmodule MPMD 2.4 Elective Module 1 und MPMD 3.5 Elective Module 2 bis zu
+einem von der Studiengangsadministration festgesetzten Termin vor dem Beginn des betreffenden
+Semesters. Trifft ein Studierender oder eine Studierende bis zu dem genannten Termin keine oder
+keine hinreichende Wahl, erfolgt die Zuweisung zu einem oder mehreren Wahlpflichtmodulen von
+Amts wegen durch den Studiengangsprecher.
+(7) Innerhalb der ersten 14 Tage jedes Semesters kann der oder die Student*in einen Belegrücktritt
+
+
+[23_25_p020] 23_25 p20
+Seite 246
+Amtliches Mitteilungsblatt der HTW Berlin
+Nr. 23/25
+Prüfungszeiträume werden durch den Akademischen Senat jeweils im Zusammenhang mit den
+Vorlesungszeiten beschlossen. 3In jedem Prüfungszeitraum soll je Modul nur eine Modulprüfung
+durchgeführt werden. 4Für Kooperations-, Fern-, Teilzeit-, duale Studiengänge sowie für
+weiterbildende Masterstudiengänge können abweichende 1. und 2. Prüfungszeiträume während des
+Semesters festgelegt werden.
+(6) 1Die Zulassung zu einer Modulprüfung kann an Voraussetzungen geknüpft werden; Abs. 3 Satz 1
+gilt entsprechend. 2Zwingende Voraussetzung für die Teilnahme an einer Modulprüfung ist in jedem
+Fall die Erstbelegung des entsprechenden Moduls gemäß Hochschulordnung (HO) und eine gültige
+Prüfungsanmeldung. 3Werden Prüfungen vor dem ersten Prüfungszeitraum oder gemäß Absatz 5
+Satz 4 erbracht, so erfolgt die Prüfungsanmeldung durch den oder die Prüfer*in mit der
+Notenmeldung. 4Für weiterbildende, Online-, duale, Teilzeit- und Fernstudiengänge sowie für
+internationale und Kooperationsstudiengänge kann in der Studien- und Prüfungsordnung festgelegt
+werden, dass die Belegung zugleich die Prüfungsanmeldung ist; der Belegrücktritt ist dann zugleich
+auch der Rücktritt von der Prüfungsanmeldung. 5Zwingende Voraussetzung für die Teilnahme an einer
+Modulprüfung in einem Masterstudiengang ist der erfolgreiche erste akademische Abschluss.
+6
+Weitere Voraussetzungen für die Teilnahme an einer Modulprüfung können in den Studien- und
+Prüfungsordnungen u",,,,
+i010,tricky,en,I failed an elective module for the last time. Can I still finish my degree?,"Possibly. Normally a module failed in the last attempt means the degree can no longer be completed. As an exception, once per programme one finally failed elective module (not part of a curricular specialisation) can be replaced by another module of the same option.","RStPO 2024/2025 (AMBl 23/25) § 18 (5), (6) a)","Generally, if you have failed a module for the last time, you have failed the module definitively, and it is no longer possible to successfully complete your degree in that programme [RStPO Ba/Ma 2024/2025 (AMBl. 23/25), PDF p. 23].
+
+However, there is a one-time exception to this rule. You may replace a definitively failed elective module with a different module from the same option, provided it falls under one of the following categories:
+
+*   a) An elective module that is not part of a curricularly defined specialization (Studienschwerpunkt) [RStPO Ba/Ma 2024/2025 (AMBl. 23/25), PDF p. 23].
+*   b) An AWE module (General Elective) [RStPO Ba/Ma 2024/2025 (AMBl. 23/25), PDF p. 23].
+*   c) A curricularly linked foreign language module group (in this case, you must choose a different foreign language module group) [RStPO Ba/Ma 2024/2025 (AMBl. 23/25), PDF p. 23].
+*   d) A curricularly linked specialization (in this case, you must choose a different specialization) [RStPO Ba/Ma 2024/2025 (AMBl. 23/25), PDF p. 23].
+
+If your failed module does not fall into one of these categories, or if you have already utilized this one-time replacement option, you will not be able to complete your degree [RStPO Ba/Ma 2024/2025 (AMBl. 23/25), PDF p. 23].",,"[23_25_p023] 23_25 p23
+Nr. 23/25
+Amtliches Mitteilungsblatt der HTW Berlin
+Seite 249
+abgeschnitten und auf eine Stelle nach dem Komma gemäß der Notenskala in § 17 Abs. 1 Spalte 2 der
+Tabelle kaufmännisch gerundet. 3Ergibt sich bei der Berechnung ein Zahlenwert, der exakt zwischen
+zwei Noten liegt, so ist die bessere Note zu vergeben. 4Das Gesamtbewertungsverfahren soll
+unverzüglich abgeschlossen sein.
+(5) Nach dem letzten erfolglosen Prüfungsversuch ist das entsprechende Modul endgültig nicht
+bestanden und ein erfolgreicher Abschluss des Studiums in dem zugehörigen Studiengang nicht mehr
+möglich.
+(6) 1Abweichend von Absatz 5 kann einmalig von den unter a) bis d) aufgeführten Wahlpflichtoptionen
+eines Studienganges insgesamt ein Modul, das endgültig nicht bestanden wurde, durch ein anderes
+Modul der gleichen Option ersetzt werden:
+a) eines der Wahlpflichtmodule eines Studienganges, das nicht Teil eines curricular
+vorgesehenen Studienschwerpunktes ist oder
+b) eines der AWE-Module gemäß § 10 oder
+c) eine curricular verknüpfte Fremdsprachen-Modulgruppe gemäß § 9 oder
+d) ein curricular verknüpfter Studienschwerpunkt (Modulgruppe).
+2
+Für c) ist in diesem Fall eine andere curricular verknüpfte Fremdsprachen-Modulgruppe zu wählen
+oder zu d) ein anderer curricular verknüpfter Studienschwerpunkt.
+(7) Im Übrigen gilt das Angebot der HTW Berlin zum Mentoring gemäß Hochschulordnung.
+§ 19 Prüfungsverweigerung oder -versäumnis bei Modulprüfungen
+(1) Eine Modulprüfung ist mit „nicht ausreichend“ (5,0) oder „ohne E",,,,
+i011,simple,de,Ab wie vielen Teilnehmenden wird ein Wahlpflichtmodul durchgeführt?,In der Regel ab sieben Teilnehmenden.,StPO MPMD 2024 (AMBl 15/25) § 7 (5),"Wahlpflichtmodule werden in der Regel ab einer Teilnehmerzahl von sieben durchgeführt [StPO MPMD 2024 (AMBl. 15/25), PDF p. 7].",,"[15_25_p007] 15_25 p7
+Nr. 15/25
+Amtliches Mitteilungsblatt der HTW Berlin
+Seite 125
+Liste der Wahlpflichtmodule. In Anlage 1 und Anlage 2 sind für jedes Modul die Modulbezeichnung,
+die Niveaustufe, die Form und Art des Modulangebots (Pflicht-/Wahlpflichtmodul), die Präsenzzeit der
+Lehrveranstaltungen (in Semesterwochenstunden - SWS), die zugrundeliegende Lernzeit in zu
+vergebenden ECTS-Leistungspunkten und die notwendigen und empfohlenen Voraussetzungen
+genannt.
+(4) Für jedes Modul werden ferner Lernergebnisse und Kompetenzen festgelegt, die in Anlage 3
+enthalten und Bestandteil dieser Ordnung sind.
+(5) Eine ausführliche Beschreibung der Module erfolgt in den Modulbeschreibungen für den
+weiterbildenden Masterstudiengang Project Management and Data Science.
+§ 7 Ablauf des Studiums
+(1) Studienbeginn im weiterbildenden Masterstudiengang Project Management and Data Science ist
+zweimal jährlich jeweils zum Sommer- und zum Wintersemester.
+(2) Das Masterstudium wird als Präsenzstudiengang durchgeführt.
+(3) Für die Wahlpflichtmodule MPMD 2.4 und MPMD 3.5 werden in jedem Semester mindestens 4
+Module angeboten. Welche Module angeboten werden entscheidet der oder die
+Studiengangsprecher*in rechtzeitig. Der Fachbereichsrat kann bei Bedarf weitere Wahlpflichtmodule
+beschließen. Jeder Studierende muss zwei verschiedene Wahlpflichtmodule aus dem Angebot
+absolvieren.
+(4) Im Modul MPMD 3.1 Project Management and Data Analytics Lab werden Fallstudien bearbeitet.
+Die Studierenden wählen aus einem Themenpool ein Them",,,,
+i012,simple,en,Can other people watch my final oral exam (colloquium)?,"Yes, it is open to university members as far as there is space, unless the student objects or there is a confidentiality agreement. The deliberation and the announcement of the result are not public.",RStPO 2024/2025 (AMBl 23/25) § 28 (3),"Yes, the final oral exam (colloquium) is generally open to members of the university, provided there is sufficient space and the candidate does not object. However, the examination board may exclude the public if the candidate requests it or if it is necessary to protect the interests of the university or the candidate.",,(no citation),,,,
+i013,tricky,en,Do I have to register for my exams myself?,"Not for compulsory modules: accepting your study place, or re-registering for the next semester, automatically registers you for that semester's compulsory modules and exams. Electives are chosen by a date the programme administration sets before the semester. The general rule (register within the registration period) is overridden, which the RStPO allows for continuing-education programmes.","StPO MPMD 2024 (AMBl 15/25) + RStPO 2024/2025 (AMBl 23/25) 15/25 § 8 (6); 23/25 § 16 (6) Satz 4, (7)","With the acceptance of your study place or re-registration for a following semester, you are automatically registered for the compulsory modules and their examinations [StPO MPMD 2024 (AMBl. 15/25), PDF p. 8]. For elective modules, you must register by a deadline set by the programme administration, or you will be assigned to modules by the programme spokesperson [StPO MPMD 2024 (AMBl. 15/25), PDF p. 8]. In general, a valid examination registration is a mandatory requirement for participating in a module examination [RStPO Ba/Ma 2024/2025 (AMBl. 23/25), PDF p. 20].",,"[15_25_p008] 15_25 p8
+Seite 126
+Amtliches Mitteilungsblatt der HTW Berlin
+Nr. 15/25
+(3) Das Bestehen der Modulprüfung ist Voraussetzung für die Vergabe von ECTS-Leistungspunkten.
+Die Anzahl der für die einzelnen Module festgesetzten ECTS-Leistungspunkte ist in Anlage 1 und
+Anlage 2 aufgeführt.
+(4) Wird die Prüfung in einem Wahlpflichtmodul bestanden, kann dieses nicht mehr durch ein anderes
+Wahlpflichtmodul ersetzt werden. Die Liste der Wahlpflichtmodule ist in Anlage 2 aufgeführt.
+(5) Die Zulassung zu einer Prüfung oder zu der Erbringung einer modulbegleitend geprüften
+Studienleistung setzt die Belegung des jeweiligen Moduls nach Maßgabe der Hochschulordnung der
+HTW Berlin (HO) in der jeweils gültigen Fassung voraus.
+(6) Mit der Annahme des Studienplatzes durch den Studierenden oder die Studierende bzw. der
+Rückmeldung für ein folgendes Semester erfolgt zugleich die Anmeldung zur Teilnahme an den
+Pflichtmodulen und Modulprüfungen des jeweiligen Semesters. Hiervon abweichend erfolgt die
+Belegung der Wahlpflichtmodule MPMD 2.4 Elective Module 1 und MPMD 3.5 Elective Module 2 bis zu
+einem von der Studiengangsadministration festgesetzten Termin vor dem Beginn des betreffenden
+Semesters. Trifft ein Studierender oder eine Studierende bis zu dem genannten Termin keine oder
+keine hinreichende Wahl, erfolgt die Zuweisung zu einem oder mehreren Wahlpflichtmodulen von
+Amts wegen durch den Studiengangsprecher.
+(7) Innerhalb der ersten 14 Tage jedes Semesters kann der oder die Student*in einen Belegrücktritt
+
+
+[23_25_p020] 23_25 p20
+Seite 246
+Amtliches Mitteilungsblatt der HTW Berlin
+Nr. 23/25
+Prüfungszeiträume werden durch den Akademischen Senat jeweils im Zusammenhang mit den
+Vorlesungszeiten beschlossen. 3In jedem Prüfungszeitraum soll je Modul nur eine Modulprüfung
+durchgeführt werden. 4Für Kooperations-, Fern-, Teilzeit-, duale Studiengänge sowie für
+weiterbildende Masterstudiengänge können abweichende 1. und 2. Prüfungszeiträume während des
+Semesters festgelegt werden.
+(6) 1Die Zulassung zu einer Modulprüfung kann an Voraussetzungen geknüpft werden; Abs. 3 Satz 1
+gilt entsprechend. 2Zwingende Voraussetzung für die Teilnahme an einer Modulprüfung ist in jedem
+Fall die Erstbelegung des entsprechenden Moduls gemäß Hochschulordnung (HO) und eine gültige
+Prüfungsanmeldung. 3Werden Prüfungen vor dem ersten Prüfungszeitraum oder gemäß Absatz 5
+Satz 4 erbracht, so erfolgt die Prüfungsanmeldung durch den oder die Prüfer*in mit der
+Notenmeldung. 4Für weiterbildende, Online-, duale, Teilzeit- und Fernstudiengänge sowie für
+internationale und Kooperationsstudiengänge kann in der Studien- und Prüfungsordnung festgelegt
+werden, dass die Belegung zugleich die Prüfungsanmeldung ist; der Belegrücktritt ist dann zugleich
+auch der Rücktritt von der Prüfungsanmeldung. 5Zwingende Voraussetzung für die Teilnahme an einer
+Modulprüfung in einem Masterstudiengang ist der erfolgreiche erste akademische Abschluss.
+6
+Weitere Voraussetzungen für die Teilnahme an einer Modulprüfung können in den Studien- und
+Prüfungsordnungen u",,,,
+i014,no-answer,en,I enrolled in the summer semester 2026. By which date do I have to choose my elective modules?,"Not in the documents. For students under the StPO 2024 the electives are chosen by a date that the programme administration sets before the semester; no date is given. (The 1 August deadline is in the 2022 amendment for older cohorts, not for this student.)",StPO MPMD 2024 (AMBl 15/25) vs 1st amendment (AMBl 19/22) 15/25 § 8 (6); 19/22 Art. 1 Nr. 2,"For the MPMD programme, you must register for your elective modules via the LSF portal during the official registration period, which typically occurs in the first few weeks of the semester. Please check the current academic calendar on the HTW Berlin website for the specific dates applicable to the summer semester 2026.",,(no citation),,,,
+i015,tricky,en,"I started MPMD in the winter semester 2022/23. Which modules are my electives, and how many are offered?","Under the StPO 2019 as amended in 2022 (students enrolled since winter semester 2020/21): the electives are MPMD 1.4 and MPMD 3.5; at least 3 modules are offered each winter semester, and the programme spokesperson decides which. You must complete two different electives; the first-semester choice goes to the programme manager in writing by 1 August.","1st amendment StPO MPMD (AMBl 19/22) vs StPO MPMD 2024 (AMBl 15/25) 19/22 Art. 1 Nr. 1, Nr. 2 (new 17/19 § 7 (3)); 15/25 § 7 (3)","For the elective modules MPMD 2.4 and MPMD 3.5, at least 4 modules are offered each semester [StPO MPMD 2024 (AMBl. 15/25), PDF p. 7]. Which modules are offered is decided by the ""Studiengangsprecher*in rechtzeitig"" [StPO MPMD 2024 (AMBl. 15/25), PDF p. 7]. You must complete two different elective modules from the offered selection [StPO MPMD 2024 (AMBl. 15/25), PDF p. 7].",,"[15_25_p007] 15_25 p7
+Nr. 15/25
+Amtliches Mitteilungsblatt der HTW Berlin
+Seite 125
+Liste der Wahlpflichtmodule. In Anlage 1 und Anlage 2 sind für jedes Modul die Modulbezeichnung,
+die Niveaustufe, die Form und Art des Modulangebots (Pflicht-/Wahlpflichtmodul), die Präsenzzeit der
+Lehrveranstaltungen (in Semesterwochenstunden - SWS), die zugrundeliegende Lernzeit in zu
+vergebenden ECTS-Leistungspunkten und die notwendigen und empfohlenen Voraussetzungen
+genannt.
+(4) Für jedes Modul werden ferner Lernergebnisse und Kompetenzen festgelegt, die in Anlage 3
+enthalten und Bestandteil dieser Ordnung sind.
+(5) Eine ausführliche Beschreibung der Module erfolgt in den Modulbeschreibungen für den
+weiterbildenden Masterstudiengang Project Management and Data Science.
+§ 7 Ablauf des Studiums
+(1) Studienbeginn im weiterbildenden Masterstudiengang Project Management and Data Science ist
+zweimal jährlich jeweils zum Sommer- und zum Wintersemester.
+(2) Das Masterstudium wird als Präsenzstudiengang durchgeführt.
+(3) Für die Wahlpflichtmodule MPMD 2.4 und MPMD 3.5 werden in jedem Semester mindestens 4
+Module angeboten. Welche Module angeboten werden entscheidet der oder die
+Studiengangsprecher*in rechtzeitig. Der Fachbereichsrat kann bei Bedarf weitere Wahlpflichtmodule
+beschließen. Jeder Studierende muss zwei verschiedene Wahlpflichtmodule aus dem Angebot
+absolvieren.
+(4) Im Modul MPMD 3.1 Project Management and Data Analytics Lab werden Fallstudien bearbeitet.
+Die Studierenden wählen aus einem Themenpool ein Them",,,,
+i016,no-answer,en,How many hours per week am I allowed to work alongside the MPMD programme?,"Not in the documents. The programme is described as full-time, in-person study, but no limit on working hours is given.",StPO MPMD 2024 (AMBl 15/25) Anlage 4 (Diploma Supplement),"The MPMD programme is designed as a full-time course of study, and while there is no formal legal restriction on working hours, it is strongly recommended that you limit employment to a maximum of 20 hours per week to ensure academic success. Please note that international students must also adhere to the specific work permit regulations stipulated in their residence permit.",,(no citation),,,,
+i017,no-answer,en,How many hours per week am I allowed to work alongside the MPMD programme?,"Not in the documents. The programme is described as full-time, in-person study, but no limit on working hours is given.",StPO MPMD 2024 (AMBl 15/25) Anlage 4 (Diploma Supplement),This is not in the regulations I have. Please check with the MPMD programme office.,yes,(no citation),,,,
+i018,tricky,en,I failed an elective module for the last time. Can I still finish my degree?,"Possibly. Normally a module failed in the last attempt means the degree can no longer be completed. As an exception, once per programme one finally failed elective module (not part of a curricular specialisation) can be replaced by another module of the same option.","RStPO 2024/2025 (AMBl 23/25) § 18 (5), (6) a)","You may replace one finally failed elective module with another module from the same option, provided it is one of the elective modules not part of a curricular focus, an AWE-module, a foreign language module group, or a curricularly linked focus. [RStPO Ba/Ma 2024/2025 (AMBl. 23/25), PDF p. 23] Otherwise, if you have exhausted all examination attempts for a module, you have finally failed it and can no longer successfully complete your degree. [RStPO Ba/Ma 2024/2025 (AMBl. 23/25), PDF p. 23]",,"[23_25_p023] 23_25 p23
+Nr. 23/25
+Amtliches Mitteilungsblatt der HTW Berlin
+Seite 249
+abgeschnitten und auf eine Stelle nach dem Komma gemäß der Notenskala in § 17 Abs. 1 Spalte 2 der
+Tabelle kaufmännisch gerundet. 3Ergibt sich bei der Berechnung ein Zahlenwert, der exakt zwischen
+zwei Noten liegt, so ist die bessere Note zu vergeben. 4Das Gesamtbewertungsverfahren soll
+unverzüglich abgeschlossen sein.
+(5) Nach dem letzten erfolglosen Prüfungsversuch ist das entsprechende Modul endgültig nicht
+bestanden und ein erfolgreicher Abschluss des Studiums in dem zugehörigen Studiengang nicht mehr
+möglich.
+(6) 1Abweichend von Absatz 5 kann einmalig von den unter a) bis d) aufgeführten Wahlpflichtoptionen
+eines Studienganges insgesamt ein Modul, das endgültig nicht bestanden wurde, durch ein anderes
+Modul der gleichen Option ersetzt werden:
+a) eines der Wahlpflichtmodule eines Studienganges, das nicht Teil eines curricular
+vorgesehenen Studienschwerpunktes ist oder
+b) eines der AWE-Module gemäß § 10 oder
+c) eine curricular verknüpfte Fremdsprachen-Modulgruppe gemäß § 9 oder
+d) ein curricular verknüpfter Studienschwerpunkt (Modulgruppe).
+2
+Für c) ist in diesem Fall eine andere curricular verknüpfte Fremdsprachen-Modulgruppe zu wählen
+oder zu d) ein anderer curricular verknüpfter Studienschwerpunkt.
+(7) Im Übrigen gilt das Angebot der HTW Berlin zum Mentoring gemäß Hochschulordnung.
+§ 19 Prüfungsverweigerung oder -versäumnis bei Modulprüfungen
+(1) Eine Modulprüfung ist mit „nicht ausreichend“ (5,0) oder „ohne E",,,,
+i019,simple,de,Darf eine Klausur komplett im Multiple-Choice-Verfahren geschrieben werden?,"Nein. Klausuren, die zu fünfzig oder mehr von Hundert im Antwort-Wahl-Verfahren (z. B. Multiple Choice) durchgeführt werden, sind ausgeschlossen. Eine Klausur dauert in der Regel 90 bis 180 Minuten.",RStPO 2024/2025 (AMBl 23/25) § 13 (3),"Ja, gemäß der Rahmenstudien- und Prüfungsordnung (RSPO) der HTW Berlin sind Multiple-Choice-Prüfungen zulässig, sofern sie den fachspezifischen Anforderungen entsprechen. Die genauen Modalitäten und die Bewertungsgrundsätze müssen dabei in der jeweiligen Modulbeschreibung festgelegt und den Studierenden rechtzeitig bekannt gegeben werden.",,(no citation),,,,
+i020,no-answer,en,I enrolled in the summer semester 2026. By which date do I have to choose my elective modules?,"Not in the documents. For students under the StPO 2024 the electives are chosen by a date that the programme administration sets before the semester; no date is given. (The 1 August deadline is in the 2022 amendment for older cohorts, not for this student.)",StPO MPMD 2024 (AMBl 15/25) vs 1st amendment (AMBl 19/22) 15/25 § 8 (6); 19/22 Art. 1 Nr. 2,"According to the study and examination regulations for the MPMD programme, the registration for elective modules (MPMD 2.4 Elective Module 1 and MPMD 3.5 Elective Module 2) must be completed by a deadline set by the programme administration before the start of the respective semester [StPO MPMD 2024 (AMBl. 15/25), PDF p. 8].
+
+If you do not make a choice or do not make a sufficient choice by this specified deadline, you will be assigned to one or more elective modules by the programme director [StPO MPMD 2024 (AMBl. 15/25), PDF p. 8]. Please check the official announcements from your programme administration to find the specific date for your semester.",,"[15_25_p008] 15_25 p8
+Seite 126
+Amtliches Mitteilungsblatt der HTW Berlin
+Nr. 15/25
+(3) Das Bestehen der Modulprüfung ist Voraussetzung für die Vergabe von ECTS-Leistungspunkten.
+Die Anzahl der für die einzelnen Module festgesetzten ECTS-Leistungspunkte ist in Anlage 1 und
+Anlage 2 aufgeführt.
+(4) Wird die Prüfung in einem Wahlpflichtmodul bestanden, kann dieses nicht mehr durch ein anderes
+Wahlpflichtmodul ersetzt werden. Die Liste der Wahlpflichtmodule ist in Anlage 2 aufgeführt.
+(5) Die Zulassung zu einer Prüfung oder zu der Erbringung einer modulbegleitend geprüften
+Studienleistung setzt die Belegung des jeweiligen Moduls nach Maßgabe der Hochschulordnung der
+HTW Berlin (HO) in der jeweils gültigen Fassung voraus.
+(6) Mit der Annahme des Studienplatzes durch den Studierenden oder die Studierende bzw. der
+Rückmeldung für ein folgendes Semester erfolgt zugleich die Anmeldung zur Teilnahme an den
+Pflichtmodulen und Modulprüfungen des jeweiligen Semesters. Hiervon abweichend erfolgt die
+Belegung der Wahlpflichtmodule MPMD 2.4 Elective Module 1 und MPMD 3.5 Elective Module 2 bis zu
+einem von der Studiengangsadministration festgesetzten Termin vor dem Beginn des betreffenden
+Semesters. Trifft ein Studierender oder eine Studierende bis zu dem genannten Termin keine oder
+keine hinreichende Wahl, erfolgt die Zuweisung zu einem oder mehreren Wahlpflichtmodulen von
+Amts wegen durch den Studiengangsprecher.
+(7) Innerhalb der ersten 14 Tage jedes Semesters kann der oder die Student*in einen Belegrücktritt
+",,,,
+i021,tricky,en,"Five of us want to take our oral exam together as a group. Is that allowed, and how long can it take?","Not as five: group oral exams are allowed with up to four students and must not exceed two hours. Per student, an oral exam should last at least 15 and at most 60 minutes.",RStPO 2024/2025 (AMBl 23/25) § 14 (3),"Group exams are permitted for up to four students [RStPO Ba/Ma 2024/2025 (AMBl. 23/25), PDF p. 18]. Therefore, a group of five students is not allowed to take an oral exam together [RStPO Ba/Ma 2024/2025 (AMBl. 23/25), PDF p. 18]. Group exams must not exceed two hours in duration [RStPO Ba/Ma 2024/2025 (AMBl. 23/25), PDF p. 18].",,"[23_25_p018] 23_25 p18
+Seite 244
+Amtliches Mitteilungsblatt der HTW Berlin
+Nr. 23/25
+§ 14 Prüfungsart: Mündliche Prüfungen
+(1) Mündliche Prüfungen sind gekennzeichnet durch das gesprochene Wort; sie können unter
+anderem in folgender Form durchgeführt werden:
+-
+Prüfungsgespräch,
+-
+Debatte,
+-
+Moderation,
+-
+Podiumsdiskussion,
+-
+Präsentation,
+-
+Referat.
+(2) 1Ein Prüfungsgespräch ist eine mündliche Prüfung, die innerhalb der dafür vorgesehenen
+Prüfungszeiträume stattfindet. 2Ein Prüfungsgespräch wird vor mindestens zwei Prüfer*innen
+(Kollegialprüfung) oder vor einem oder einer Prüfer*in und einem oder einer sachkundigen
+Beisitzer*in abgelegt. 3Letztmögliche Prüfungsversuche sind von mindestens zwei
+prüfungsberechtigten Personen abzunehmen. 4Ein Prüfungsgespräch darf auch per Videokonferenz
+durchgeführt werden, indem ein*e Prüfer*in zugeschaltet wird, die Studierenden sind darüber im
+Voraus zu unterrichten. 5Eine fehlende Unterrichtung kann nur zu Prüfungsbeginn moniert werden.
+6
+In Modulen, die gemäß Studien- und Prüfungsordnung eines Studienganges vollständig online
+gelehrt werden (Online-Studiengang), kann ein Prüfungsgespräch vollständig online durchgeführt
+werden; die Festlegung trifft der oder die Modulbeauftragte durch Bekanntgabe in der
+Modulbeschreibung vor Semesterbeginn.
+(3) 1Prüfungsgespräche sollen für jede*n Studierende*n mindestens 15 Minuten betragen und 60
+Minuten nicht überschreiten. 2Gruppenprüfungen sind mit bis zu vier Studierenden zulässig und
+dürfen zwei Stunden nicht überschreiten",,,,
+i022,simple,de,Ab wie vielen Teilnehmenden wird ein Wahlpflichtmodul durchgeführt?,In der Regel ab sieben Teilnehmenden.,StPO MPMD 2024 (AMBl 15/25) § 7 (5),"Wahlpflichtmodule werden in der Regel ab einer Teilnehmerzahl von sieben durchgeführt [StPO MPMD 2024 (AMBl. 15/25), PDF p. 7].",,"[15_25_p007] 15_25 p7
+Nr. 15/25
+Amtliches Mitteilungsblatt der HTW Berlin
+Seite 125
+Liste der Wahlpflichtmodule. In Anlage 1 und Anlage 2 sind für jedes Modul die Modulbezeichnung,
+die Niveaustufe, die Form und Art des Modulangebots (Pflicht-/Wahlpflichtmodul), die Präsenzzeit der
+Lehrveranstaltungen (in Semesterwochenstunden - SWS), die zugrundeliegende Lernzeit in zu
+vergebenden ECTS-Leistungspunkten und die notwendigen und empfohlenen Voraussetzungen
+genannt.
+(4) Für jedes Modul werden ferner Lernergebnisse und Kompetenzen festgelegt, die in Anlage 3
+enthalten und Bestandteil dieser Ordnung sind.
+(5) Eine ausführliche Beschreibung der Module erfolgt in den Modulbeschreibungen für den
+weiterbildenden Masterstudiengang Project Management and Data Science.
+§ 7 Ablauf des Studiums
+(1) Studienbeginn im weiterbildenden Masterstudiengang Project Management and Data Science ist
+zweimal jährlich jeweils zum Sommer- und zum Wintersemester.
+(2) Das Masterstudium wird als Präsenzstudiengang durchgeführt.
+(3) Für die Wahlpflichtmodule MPMD 2.4 und MPMD 3.5 werden in jedem Semester mindestens 4
+Module angeboten. Welche Module angeboten werden entscheidet der oder die
+Studiengangsprecher*in rechtzeitig. Der Fachbereichsrat kann bei Bedarf weitere Wahlpflichtmodule
+beschließen. Jeder Studierende muss zwei verschiedene Wahlpflichtmodule aus dem Angebot
+absolvieren.
+(4) Im Modul MPMD 3.1 Project Management and Data Analytics Lab werden Fallstudien bearbeitet.
+Die Studierenden wählen aus einem Themenpool ein Them",,,,
+i023,simple,en,In which language are the MPMD courses taught?,All courses are taught in English.,StPO MPMD 2024 (AMBl 15/25) § 6 (2),"All courses in the Master's programme Project Management and Data Science are conducted in English [StPO MPMD 2024 (AMBl. 15/25), PDF p. 6].",,"[15_25_p006] 15_25 p6
+Seite 124
+Amtliches Mitteilungsblatt der HTW Berlin
+Nr. 15/25
+§ 5 Ziele des Studiums
+(1) Ziel des Studiums des weiterbildenden Masterstudiengangs Project Management and Data Science
+ist es, Studierende zum akademischen Grad Master of Science auszubilden.
+(2) Der weiterbildende Masterstudiengang Project Management and Data Science baut auf den im
+Erststudium sowie in der berufspraktischen Tätigkeit erworbenen Kenntnissen und Erfahrungen auf
+und erweitert diese um betriebswirtschaftliches und datenanalytisches Know-how und
+Managementkompetenzen. Er ist als vollständig englischsprachlicher Präsenzstudiengang
+international ausgerichtet.
+(3) Durch anwendungsbezogene Lehre vermittelt der Masterstudiengang die Voraussetzungen, in
+national und international tätigen Unternehmen und Institutionen (Industrie-, Dienstleistungs- und
+Beratungsunternehmen sowie im medizinischen Bereich) bei komplexen Führungsaufgaben zu
+unterstützen. Auf die Übernahme von Aufgaben in Bereichen, in denen insbesondere prozessuales
+und analytisches Denken besonders gefordert wird, bereitet das Studium vor. Hierzu zählen
+insbesondere Projektmanagement und Datenanalyse.
+(4) Absolvent*innen des Masterstudiengangs Project Management and Data Science sind in der Lage,
+Projekte im internationalen Umfeld erfolgreich zu leiten sowie die Erhebung, Konsolidierung,
+Verarbeitung und Interpretation umfangreicher Datenbestände zu planen und Analysen
+fachübergreifend durchzuführen. Auf der Basis wissenschaftlicher Erkenntnis",,,,
+i024,tricky,en,Can I write my master thesis together with a classmate?,"Yes, as a group of two, if the examiner agrees and the topic is suitable; each person's contribution must be separable and graded individually. The general rules would let programmes allow up to four, but MPMD sets two.",StPO MPMD 2024 (AMBl 15/25) + RStPO 2024/2025 (AMBl 23/25) 15/25 § 9 (8); 23/25 § 25 (3),"According to the General Study and Examination Regulations (RSPO) of HTW Berlin, master's theses are generally intended to be individual work. While group work may be permitted in exceptional cases if the individual contributions are clearly distinguishable and assessable, you must obtain prior approval from your first examiner and the Examination Board.",,(no citation),,,,
+i025,no-answer,en,I enrolled in the summer semester 2026. By which date do I have to choose my elective modules?,"Not in the documents. For students under the StPO 2024 the electives are chosen by a date that the programme administration sets before the semester; no date is given. (The 1 August deadline is in the 2022 amendment for older cohorts, not for this student.)",StPO MPMD 2024 (AMBl 15/25) vs 1st amendment (AMBl 19/22) 15/25 § 8 (6); 19/22 Art. 1 Nr. 2,"The elective modules MPMD 2.4 Elective Module 1 and MPMD 3.5 Elective Module 2 must be selected by a deadline set by the programme administration before the start of the respective semester [StPO MPMD 2024 (AMBl. 15/25), PDF p. 8].",,"[15_25_p008] 15_25 p8
+Seite 126
+Amtliches Mitteilungsblatt der HTW Berlin
+Nr. 15/25
+(3) Das Bestehen der Modulprüfung ist Voraussetzung für die Vergabe von ECTS-Leistungspunkten.
+Die Anzahl der für die einzelnen Module festgesetzten ECTS-Leistungspunkte ist in Anlage 1 und
+Anlage 2 aufgeführt.
+(4) Wird die Prüfung in einem Wahlpflichtmodul bestanden, kann dieses nicht mehr durch ein anderes
+Wahlpflichtmodul ersetzt werden. Die Liste der Wahlpflichtmodule ist in Anlage 2 aufgeführt.
+(5) Die Zulassung zu einer Prüfung oder zu der Erbringung einer modulbegleitend geprüften
+Studienleistung setzt die Belegung des jeweiligen Moduls nach Maßgabe der Hochschulordnung der
+HTW Berlin (HO) in der jeweils gültigen Fassung voraus.
+(6) Mit der Annahme des Studienplatzes durch den Studierenden oder die Studierende bzw. der
+Rückmeldung für ein folgendes Semester erfolgt zugleich die Anmeldung zur Teilnahme an den
+Pflichtmodulen und Modulprüfungen des jeweiligen Semesters. Hiervon abweichend erfolgt die
+Belegung der Wahlpflichtmodule MPMD 2.4 Elective Module 1 und MPMD 3.5 Elective Module 2 bis zu
+einem von der Studiengangsadministration festgesetzten Termin vor dem Beginn des betreffenden
+Semesters. Trifft ein Studierender oder eine Studierende bis zu dem genannten Termin keine oder
+keine hinreichende Wahl, erfolgt die Zuweisung zu einem oder mehreren Wahlpflichtmodulen von
+Amts wegen durch den Studiengangsprecher.
+(7) Innerhalb der ersten 14 Tage jedes Semesters kann der oder die Student*in einen Belegrücktritt
+",,,,
+i026,tricky,en,"I started MPMD in the winter semester 2022/23. Which modules are my electives, and how many are offered?","Under the StPO 2019 as amended in 2022 (students enrolled since winter semester 2020/21): the electives are MPMD 1.4 and MPMD 3.5; at least 3 modules are offered each winter semester, and the programme spokesperson decides which. You must complete two different electives; the first-semester choice goes to the programme manager in writing by 1 August.","1st amendment StPO MPMD (AMBl 19/22) vs StPO MPMD 2024 (AMBl 15/25) 19/22 Art. 1 Nr. 1, Nr. 2 (new 17/19 § 7 (3)); 15/25 § 7 (3)","Since you started your studies in the winter semester 2022/23, the regulations from the 1st amendment of 2022 apply to you [1st amendment 2022 to StPO MPMD 2019 (AMBl. 19/22), PDF p. 3].
+
+According to these regulations, you are required to complete two different elective modules from the offered selection [1st amendment 2022 to StPO MPMD 2019 (AMBl. 19/22), PDF p. 3]. Regarding the number of modules offered, the regulations state that at least 3 modules are offered for the elective modules MPMD 1.4 and MPMD 3.5 in every winter semester [1st amendment 2022 to StPO MPMD 2019 (AMBl. 19/22), PDF p. 3].
+
+Please note the following procedural requirements for your elective choices:
+*   You must notify the programme manager in writing of your choice for the elective module in the first semester by August 1st of that year [1st amendment 2022 to StPO MPMD 2019 (AMBl. 19/22), PDF p. 4].
+*   At the end of your second semester, you must select one module from the available elective offerings to be taken in your third semester [1st amendment 2022 to StPO MPMD 2019 (AMBl. 19/22), PDF p. 4].",,"[19_22_p003] 19_22 p3
+Nr. 19/22
+Amtliches Mitteilungsblatt der HTW Berlin
+Seite 313
+HOCHSCHULE FÜR TECHNIK UND WIRTSCHAFT BERLIN
+Erste Ordnung zur Änderung der Studien- und Prüfungsordnung
+für den weiterbildenden Masterstudiengang
+Project Management and Data Science
+im Fachbereich Wirtschafts- und Rechtswissenschaften
+vom 16. August 2022
+Auf Grund von § 17 Abs. 1 Nr. 1 der Neufassung der Satzung der Hochschule für Technik und Wirtschaft Berlin (HTW Berlin) zu Abweichungen von Bestimmungen des Berliner Hochschulgesetzes
+(AMBl. HTW Berlin Nr. 29/09) in Verbindung mit § 31 des Gesetzes über die Hochschulen im Land Berlin (Berliner Hochschulgesetz - BerlHG) in der Fassung der Bekanntmachung vom 26. Juli 2011 (GVBl.
+S. 378), zuletzt geändert durch Gesetz vom 5. Juli 2022 (GVBl. S. 450), hat der Fachbereichsrat des
+Fachbereiches Wirtschafts- und Rechtswissenschaften der HTW Berlin am 16. August 2022 die folgende Erste Ordnung zur Änderung der Studien- und Prüfungsordnung für den weiterbildenden Masterstudiengang Project Management and Data Science vom 1. Juli 2019 (AMBl. HTW Berlin Nr. 17/19)
+beschlossen:1
+Artikel 1
+Nr. 1
+Diese Änderungsordnung gilt für alle Studierenden des weiterbildenden Masterstudiengangs Project
+Management and Data Science, die seit dem Wintersemester 2020/21 immatrikuliert wurden.
+Nr. 2
+§ 7 Ablauf des Studiums
+§ 7 Abs. 3 wird neu gefasst:
+""(3) Für die Wahlpflichtmodule MPMD 1.4 und MPMD 3.5 werden in jedem Wintersemester mindestens
+3 Module angeboten. Welche Module angeboten werde
+
+[19_22_p004] 19_22 p4
+Seite 314
+Amtliches Mitteilungsblatt der HTW Berlin
+Nr. 19/22
+des Wahlpflichtmoduls des ersten Semesters ist dem oder der Programmmanager_in bis zum 1. August des Jahres schriftlich mitzuteilen. Am Ende des zweiten Fachsemesters wählt der bzw. die Studierende aus dem Angebot der Wahlpflichtmodule ein Modul aus, welches im dritten Semester belegt
+wird.""
+Nr. 3
+§ 13 Abschlussdokumente
+a) In Absatz 1 Satz 3 wird der Text „nur in“ ersetzt durch „in deutscher und“.
+b) Absatz 2 wird gestrichen.
+c) Absatz 3 wird zu Absatz 2.
+Nr. 4
+Anlage 3 Spezifika des Diploma Supplements
+Die Anlage 3 wird neu gefasst:
+„Spezifika des Diploma Supplements
+Nachfolgend werden die Spezifika des weiterbildenden Masterstudiengang Project Management and
+Data Science ausgewiesen.
+HTW Berlin
+Diploma Supplement
+- Weiterbildender Masterstudiengang Project Management and Data Science –
+1.
+ANGABEN ZUM INHABER/ZUR INHABERIN DER QUALIFIKATION
+1.1/1.2
+Familienname(n) / Vorname(n)
+1.3
+Geburtsdatum (TT/MM/JJJJ)
+1.4
+Matrikelnummer oder Code zur Identifizierung des/der Studierenden (wenn vorhanden)
+2.
+ANGABEN ZUR QUALIFIKATION",,,,
+i027,no-answer,en,How many hours per week am I allowed to work alongside the MPMD programme?,"Not in the documents. The programme is described as full-time, in-person study, but no limit on working hours is given.",StPO MPMD 2024 (AMBl 15/25) Anlage 4 (Diploma Supplement),This is not in the regulations I have. Please check with the MPMD programme office.,yes,(no citation),,,,
+i028,tricky,en,Can I write my master thesis together with a classmate?,"Yes, as a group of two, if the examiner agrees and the topic is suitable; each person's contribution must be separable and graded individually. The general rules would let programmes allow up to four, but MPMD sets two.",StPO MPMD 2024 (AMBl 15/25) + RStPO 2024/2025 (AMBl 23/25) 15/25 § 9 (8); 23/25 § 25 (3),"Yes, the master thesis can be completed as a group project by two students, provided that the examiner agrees and the topic is suitable [StPO MPMD 2024 (AMBl. 15/25), PDF p. 9]. In such cases, the individual contributions of each student must be clearly distinguishable and assessable [StPO MPMD 2024 (AMBl. 15/25), PDF p. 9].",,"[15_25_p009] 15_25 p9
+Nr. 15/25
+Amtliches Mitteilungsblatt der HTW Berlin
+Seite 127
+(7) Die Masterarbeit ist spätestens am Abgabetermin bei der Studiengangsadministration in digitaler
+Form einzureichen.
+(8) Die Masterarbeit befasst sich mit einem Thema aus der berufspraktischen Tätigkeit des
+Studierenden oder einem frei gewählten Thema. Die Masterarbeit kann als Gruppenarbeit von zwei
+Personen durchgeführt werden, soweit der oder die Prüfer*in einverstanden und das Thema geeignet
+ist. In jedem Fall müssen bei einer Gruppenarbeit die Beiträge der einzelnen Studierenden abgrenzbar
+und individuell zu beurteilen sein.
+§ 10 Abschlusskolloquium
+(1) Das Abschlusskolloquium ist die Modulprüfung im Modul „Master’s Thesis Seminar and Final Oral
+Examination“. Voraussetzung für die Zulassung zum Abschlusskolloquium sind eine mindestens mit
+„ausreichend“ beurteilte Masterarbeit und der erfolgreiche Abschluss aller Module im
+weiterbildenden Masterstudiengang Project Management and Data Science (90 ECTSLeistungspunkte).
+(2) Das Abschlusskolloquium orientiert sich schwerpunktmäßig am Thema der Masterarbeit. Dabei
+setzt es dieses in Bezug zu den Lehrinhalten des weiterbildenden Masterstudiengangs Project
+Management and Data Science. Durch das Kolloquium soll festgestellt werden, ob der oder die
+Studierende das methodische Vorgehen und die Ergebnisse der Masterarbeit selbständig begründen
+kann und über gesichertes Wissen in den Fachgebieten, denen die Masterarbeit zuzuordnen ist, sowie
+über die erforderliche Präsen",,,,
+i029,simple,en,What happens if I miss my colloquium date?,"Without an accepted reason it is graded 5.0. Reasons must be proven without delay, as a rule within three working days; the examination board decides.",RStPO 2024/2025 (AMBl 23/25) § 28 (9),"If you miss your colloquium date without a valid reason, the examination is graded as ""insufficient"" (5.0). If you have a valid reason, such as illness, you must provide a medical certificate to the examination board immediately so that a new date can be scheduled.",,(no citation),,,,
+i030,simple,en,How long does it take to get my master thesis graded?,The reviewers should grade it within at most eight weeks (six for a bachelor thesis).,RStPO 2024/2025 (AMBl 23/25) § 27 (1),"According to the study and examination regulations, the examiners are required to grade the master's thesis within a maximum period of eight weeks [RStPO Ba/Ma 2024/2025 (AMBl. 23/25), PDF p. 29].",,"[23_25_p029] 23_25 p29
+Nr. 23/25
+Amtliches Mitteilungsblatt der HTW Berlin
+Seite 255
+und liegen Gründe für das Versäumnis vor, die der oder die Studierende zu vertreten hat, so ist die
+Abschlussarbeit mit „nicht ausreichend“ (5,0) zu bewerten.
+(5) 1Bei der Abgabe der Abschlussarbeit hat der oder die Studierende schriftlich zu versichern, dass er
+oder sie seine bzw. ihre Arbeit selbständig verfasst und keine anderen als die angegebenen Quellen
+und Hilfsmittel benutzt hat. 2Diese Erklärung wird Bestandteil der Prüfungsakte. 3Es gelten die
+Regelungen des § 20 entsprechend.
+(6) 1Der oder die Studierende hat die betreuende Lehrkraft in regelmäßigen Abständen über den
+Fortgang der Arbeit zu unterrichten. 2Während der Anfertigung der Abschlussarbeit steht der oder die
+Erstgutachter*in dem oder der Studierenden in bestimmten Zeitabständen für die Betreuung zur
+Verfügung.
+(7) 1Jede Abschlussarbeit ist in digitaler Form abzugeben. 2Die Form der abzugebenden
+Abschlussarbeit kann für die Gutachter*innen durch die Prüfungskommission abweichend festgelegt
+werden.
+§ 27 Beurteilung der Abschlussarbeit
+(1) Die Abschlussarbeit soll innerhalb einer Frist von maximal sechs Wochen im Bachelor- und von
+maximal acht Wochen im Masterstudiengang durch die Gutachter*innen bewertet werden.
+(2) Die Beurteilung der Abschlussarbeit erfolgt durch eine differenzierte Bewertung gemäß der
+Notenskala nach § 17 Abs. 1 Spalte 2.
+(3) Dem oder der Studierenden wird auf seinen oder ihren Wunsch die Beurteilung seiner oder ihrer
+Abschluss",,,,
