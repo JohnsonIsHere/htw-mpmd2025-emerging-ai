@@ -236,7 +236,7 @@ Run on flash-lite, all 21 questions × 6 variants (`runs/c_dev21_gold_flashlite3
   - team: choice of the shared model.
 - Next: agree the partial vs correct rule with Tales; ~~check dev-c-14, 15, 20 and 21 in the PDFs~~ (done 30 Nov); propose `gemini-3.1-flash-lite` as the shared model (see 27 Nov); tell Role B about the laptop/*Hilfsmittel* gap.
 - Before presenting the kick-off deck: check the slides render (especially the chain slide), share the deck, glossary and demo sketch.
-- Role A: fill the three missing links in `data/documents.json` (15_25, 14_25, module handbook).
+- ~~Role A: fill the three missing links in `data/documents.json` (15_25, 14_25, module handbook).~~ Done (PR #16; checked 3 Dec).
 - For Thilo (asked 30 Nov; open items still to confirm):
   - Is gold vs retrieval a valid way to separate my errors from search errors?
   - ~~Our 50 + 15 split vs his "40 development / 10 held out" advice.~~ Answered 30 Nov: our split is fine.
@@ -325,4 +325,21 @@ Merged for teammates: PR #18 (Role D, Tales: practice EN translation pages as go
 - Free-tier trouble: 503 "high demand" on 2 Dec afternoon (CB needed 11 attempts over ~3 h), then 429 daily quota at 00:33 on 3 Dec during V0 retrieval (31/50). Median latency includes these retries and waits (CB 11.45 s, V2 retrieval 10.45 s), so it is not the model's own speed. The queue was resumed on 3 Dec; answers are cached by (model, prompt hash), so the resumed runs reuse the stored answers (only `run_at` in `config.yaml` is refreshed).
 - **Limitation, not fixed (on purpose):** in V1 gold, q27 (German, overall grade) cites `[10_01]` and `[10_02]`, shortened chunk IDs. `parse.py` maps neither to a passage, so `cited_chunk_ids` is empty, but it also does not list them in `invalid_citations`, so the citation check misses this case. The content (0.60 / 0.30 / 0.10) looks right. I leave `parse.py` unchanged so all 12 final runs use exactly the same code; hand grading sees the empty `cited_chunk_ids`. To mention as a limitation in the report.
 - `eval/questions.jsonl` unchanged: the EN-translation pages are not added to `gold_pages` (reported as a finding: English Recall@5 is a lower bound).
-- Still to run: V0 retrieval (19 left), V0 gold, V1D gold and retrieval, V2 retrieval on fixed chunks. The frozen-50 long-context run is no longer needed from Role C: Angela Salapa (Role E) ran it (`runs/e_final50_longcontext_flashlite31`, PR #19, merged 3 Dec).
+- Still to run: V0 retrieval (19 left), V0 gold, V1D gold and retrieval, V2 retrieval on fixed chunks.
+- Status 18:43: the 7 Priority-1 runs are merged (PR #20) for Role D's blind grading. The queue resumed at 16:01 but V0 retrieval is stuck at 31/50: every attempt since 16:24 failed with 503 "high demand" (overload, not the daily quota). It keeps retrying every ~18 min; if it stops, it restarts at 09:15 on 4 Dec, after the quota reset, same model and settings, from the cached answers. The frozen-50 long-context run is no longer needed from Role C: Angela Salapa (Role E) ran it (`runs/e_final50_longcontext_flashlite31`, PR #19, merged 3 Dec).
+
+**SOURCES.md:** the three corpus links that were "URL pending" (15/25, 14/25, module handbook) now come from Role A's `data/documents.json` (Sujay). Each was downloaded and compared by md5 with the PDF in `document/`: all three identical.
+
+**My contributions to the team, 1–3 Dec** (beyond Role C):
+- Reviewed and merged Role E's PR #10 (long-context mode in `run_answers.py`) with test runs; labelled her 21 long-context practice answers with the Role C sheet format (PR #11).
+- Integrated all four teammates' branches into main (PRs #13–#16), keeping each person's authorship; Role A's files taken byte-identical from his branch.
+- Multi-page chunk safeguard in gold mode and in Role D's gold-page check (asked for, with tests), so gold mode sees every gold page.
+- Reran Role B's retrieval on the full 8-document chunks with his scripts unchanged; Recall@5 table that picked dense + section chunks for the final run.
+- Merged Role D's PR #18 (practice EN gold pages, human-vs-human agreement, labelling tool) and Role E's PR #19 (final-50 long-context run, 6 sources) on 3 Dec.
+- Checked the three missing corpus URLs against our PDFs for `SOURCES.md`.
+
+### Open / next (3 Dec)
+- Finish the final runs: V0 retrieval (19 left), V0 gold, V1D gold and retrieval, V2 on fixed chunks; then the full 12-run summary table before committing them.
+- Role D: blind grading of the Priority-1 runs (PR #20); then accuracy, hallucination, penalty score, McNemar and calibration (`scripts/calibrate.py` on the V1T runs).
+- Report: q27 shortened-citation gap and the EN Recall@5 lower bound as limitations; latency medians include free-tier retries.
+- Me: read `src/answer/`, `calibrate.py` and the multi-page safeguard line by line, then clear the "to review line by line" tags.
