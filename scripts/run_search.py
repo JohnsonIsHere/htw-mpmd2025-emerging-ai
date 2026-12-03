@@ -29,7 +29,7 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument("--chunks", required=True)
     p.add_argument("--questions", required=True)
-    p.add_argument("--method", choices=["bm25", "dense", "hybrid_rrf", "hybrid_rrf_rerank"], required=True)
+    p.add_argument("--method", choices=["bm25", "dense", "dense_rerank", "hybrid_rrf", "hybrid_rrf_rerank"], required=True)
     p.add_argument("--exp", required=True)
     p.add_argument("--emb-tag", default="")
     p.add_argument("--model", default="bge-m3")
@@ -45,7 +45,7 @@ def main():
     chunk_texts = {c["chunk_id"]: f"{c['doc']} {c.get('section', '')}\n{c['text']}" for c in chunks}
     questions = [json.loads(l) for l in Path(args.questions).read_text(encoding="utf-8").splitlines() if l.strip()]
 
-    bm25 = BM25Okapi([tokenize(chunk_texts[cid]) for cid in chunk_ids]) if args.method != "dense" else None
+    bm25 = BM25Okapi([tokenize(chunk_texts[cid]) for cid in chunk_ids]) if args.method not in ("dense", "dense_rerank") else None
     vecs = None
     if args.method != "bm25":
         vecs = np.load(f"data/processed/embeddings_{args.emb_tag}.npy")
@@ -53,7 +53,7 @@ def main():
         assert emb_ids == chunk_ids, "Embeddings out of sync with chunks! Re-run build_embeddings.py."
 
     reranker = None
-    if args.method == "hybrid_rrf_rerank":
+    if args.method in ("hybrid_rrf_rerank", "dense_rerank"):
         from sentence_transformers import CrossEncoder
         reranker = CrossEncoder(args.reranker, max_length=512)
 
@@ -71,6 +71,13 @@ def main():
             scores = vecs @ embed_query(query, args.model)
             order = np.argsort(scores)[::-1][: args.top_k]
             ranked = [(chunk_ids[i], float(scores[i])) for i in order]
+        elif args.method == "dense_rerank":
+            # Added by Chang Hsuan Yang (Role C), 3 Dec, on Lakshya Garg's runner: rerank the dense
+            # top rerank_k directly with the same cross-encoder, so BM25 never enters the candidates
+            # (BM25 is weak on English questions over German text). Same reranker settings as below.
+            top_cids = [chunk_ids[i] for i in np.argsort(vecs @ embed_query(query, args.model))[::-1][: args.rerank_k]]
+            ce_scores = reranker.predict([(query, chunk_texts[cid]) for cid in top_cids], batch_size=8)
+            ranked = sorted(zip(top_cids, map(float, ce_scores)), key=lambda x: x[1], reverse=True)[: args.top_k]
         else:
             bm_order = np.argsort(bm25.get_scores(tokenize(query)))[::-1]
             de_order = np.argsort(vecs @ embed_query(query, args.model))[::-1]

@@ -81,6 +81,12 @@ Slide numbers refer to the course decks: L04 = Emerging Tasks of AI, L05 = Front
 - **Not done.** Modifying Role E's `LC V1` run or logs; kept strictly as a separate Role C ablation.
 - **Lecture.** L04 slide 42 (p. 147), longer context scales prefill and KV-cache cost. L05 slide 29 (p. 192), outdated-passage and citation failures persist even when every document is in the prompt.
 
+### 3.4 Retriever selection checked on non-frozen questions (`dense_rerank`)
+- **What.** The Priority-1 runs used dense + section chunks, picked from the frozen-50 Recall@5 table. Afterwards I re-ran the comparison on the 15 practice + 21 dev questions only (29 answerable), adding one hypothesis-driven method: rerank the dense top 15 with the same cross-encoder, without BM25 (`--method dense_rerank` in Role B's `scripts/run_search.py`).
+- **Why.** Choosing a retriever on the test set is a mild form of test-set leakage. On dev/practice the winner is dense_rerank on section chunks (79.3 %; plain dense on section chunks only 62.1 %, 4th). Run once on the frozen 50 it reaches 77.5 % Recall@5 (dense 67.5 %), so V2 was also run on it as an extra final-50 run.
+- **Not done.** Tuning `rerank_k` or weights further; replacing the Priority-1 runs. Both retrievals are reported, the first with this caveat.
+- **Lecture.** L05 slide 20 (p. 183), held-out set never seen while tuning. L05 slide 24 (p. 187), step 3.
+
 ## 4 · Model selection, cost accounting and reliability
 
 ### 4.1 Shared model: `gemini-3.1-flash-lite` over `qwen2.5:3b` and `gemini-3.8-flash`
