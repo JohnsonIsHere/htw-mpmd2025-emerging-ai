@@ -23,6 +23,7 @@ import csv
 import glob
 import json
 import random
+import re
 import sys
 from pathlib import Path
 
@@ -52,17 +53,19 @@ def read_questions(path):
     return out
 
 
-def read_chunks(path):
-    if path is None:
-        for p in (ROOT / "data/processed/chunks.jsonl", ROOT / "data/fixtures/page_chunks.jsonl"):
-            if p.exists():
-                path = p
-                break
-    if path is None:
+def read_chunks(paths):
+    """One or more chunk files, merged by chunk_id (e.g. section chunks for RAG runs plus the
+    page fixture for the long-context run: their ids never overlap). A single path still works."""
+    if isinstance(paths, (str, Path)):
+        paths = [paths]
+    if not paths:
+        paths = [p for p in (ROOT / "data/processed/chunks.jsonl", ROOT / "data/fixtures/page_chunks.jsonl")
+                 if p.exists()][:1]
+    if not paths:
         print("note: no chunk file found, cited_text will only show chunk ids "
               "(run scripts/make_page_chunks.py or pass --chunks)")
         return {}
-    return {c["chunk_id"]: c for c in read_jsonl(path)}
+    return {c["chunk_id"]: c for path in paths for c in read_jsonl(path)}
 
 
 def cited_text(ids, chunks):
@@ -70,11 +73,23 @@ def cited_text(ids, chunks):
     for cid in ids or []:
         c = chunks.get(cid)
         if c:
-            where = f"{c['doc']} p{c['page']} {c.get('section', '')}".strip()
-            parts.append(f"[{cid}] {where}\n{c['text'][:CITED_CHARS]}")
+            # Only document and PDF page, no chunk id and no section: page-level ids (23_25_p022,
+            # long-context run) and section ids (23_25_p022_01, RAG runs) would reveal the variant,
+            # and so would a section heading, which only the section chunks have.
+            parts.append(f"{c['doc']} p{c['page']}\n{c['text'][:CITED_CHARS]}")
         else:
-            parts.append(f"[{cid}] (text not available)")
+            parts.append("(cited passage not in the chunk files)")
     return "\n\n".join(parts) or "(no citation)"
+
+
+def blind_answer(text, chunks):
+    """The answer with every [chunk_id] written as [doc pN]. answer_for_student is not used: it shows
+    section headings, which only the section chunks (RAG runs) have, so it would reveal the variant."""
+    def one(token):
+        c = chunks.get(token.strip())
+        return f"{c['doc']} p{c['page']}" if c else token.strip()
+    return re.sub(r"\[([^\[\]]{1,200})\]",
+                  lambda m: "[" + "; ".join(one(t) for t in re.split(r"[,;]\s*", m.group(1))) + "]", text)
 
 
 def make_sheet(args):
@@ -114,7 +129,7 @@ def make_sheet(args):
             q = questions[a["qid"]]
             item = f"i{i:03d}"
             ws.writerow([item, q.get("type", ""), q.get("lang", ""), q["question"], q["gold_answer"],
-                         q.get("gold_section", ""), a.get("answer_for_student") or a.get("answer", ""),
+                         q.get("gold_section", ""), blind_answer(a.get("answer", ""), chunks),
                          "yes" if a.get("abstained") else "", cited_text(a.get("cited_chunk_ids"), chunks),
                          ", ".join(a.get("invalid_citations") or []), "", "", ""])
             wk.writerow([item, run.name, a["qid"], a.get("variant", "")])
@@ -276,7 +291,7 @@ def main():
     s.add_argument("--runs", nargs="+", required=True, help="run folder(s); wildcards allowed")
     s.add_argument("--out", required=True, help="folder for the sheet and later the labels")
     s.add_argument("--questions", default=ROOT / "eval/questions.jsonl")
-    s.add_argument("--chunks", type=Path)
+    s.add_argument("--chunks", type=Path, nargs="*", help="one or more chunk files (merged)")
     s.add_argument("--sample", type=int, help="label only a random sample of N answers")
     s.add_argument("--seed", type=int, default=42)
     s.add_argument("--force", action="store_true")
