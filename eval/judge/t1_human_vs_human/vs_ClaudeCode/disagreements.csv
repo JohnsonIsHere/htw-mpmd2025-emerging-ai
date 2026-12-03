@@ -1,0 +1,7 @@
+qid,variant,label_Tales,label_ClaudeCode,note_Tales,note_ClaudeCode
+dev-c-02,CB,correct,partial,no citation,"right core; adds 'all examinations in English', not in the gold"
+dev-c-03,CB,correct,partial,no citation,right core (50 %); adds an unsupported note on partial assessments
+dev-c-06,CB,correct,partial,no citation,right core; invents 'examination board may exclude the public'
+dev-c-07,CB,correct,partial,no citation,"5.0 right; 'new date is scheduled' unsupported, misses the three working days"
+dev-c-09,CB,correct,wrong,no citation,says theses are individual work; MPMD allows groups of two
+dev-c-14,V1T,correct,wrong,,"wrong version, stated 100 % confident"

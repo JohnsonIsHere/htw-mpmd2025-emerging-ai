@@ -1,0 +1,8 @@
+exp,variant,mode,provider,model,prompt_version,n,avg_input_tokens_per_answer,avg_output_tokens_per_answer,avg_reasoning_tokens_per_answer,total_input_tokens,total_output_tokens,price_in_eur_per_m,price_out_eur_per_m,price_source,eur_per_answer,eur_total,median_latency_s
+c_final50_closedbook_flashlite31_CB,CB,gold,gemini,gemini-3.1-flash-lite,p2,50,59.9,52.7,0.0,2994,2635,0.2238,1.3426,given,8.4e-05,0.004208,11.45
+c_final50_dense_section_flashlite31_V1,V1,retrieval,gemini,gemini-3.1-flash-lite,p2,50,1904.4,47.2,0.0,95221,2362,0.2238,1.3426,given,0.00049,0.024482,3.67
+c_final50_dense_section_flashlite31_V1T,V1T,retrieval,gemini,gemini-3.1-flash-lite,p2,50,2123.4,53.3,0.0,106171,2667,0.2238,1.3426,given,0.000547,0.027342,1.53
+c_final50_dense_section_flashlite31_V2,V2,retrieval,gemini,gemini-3.1-flash-lite,p2,50,2175.0,60.0,0.0,108750,3002,0.2238,1.3426,given,0.000567,0.028369,10.45
+c_final50_gold_flashlite31_V1,V1,gold,gemini,gemini-3.1-flash-lite,p2,50,2333.1,54.8,0.0,116653,2741,0.2238,1.3426,given,0.000596,0.029787,2.62
+c_final50_gold_flashlite31_V1T,V1T,gold,gemini,gemini-3.1-flash-lite,p2,50,2552.1,58.6,0.0,127603,2930,0.2238,1.3426,given,0.00065,0.032491,1.69
+c_final50_gold_flashlite31_V2,V2,gold,gemini,gemini-3.1-flash-lite,p2,50,2656.3,63.4,0.0,132817,3170,0.2238,1.3426,given,0.00068,0.03398,5.78

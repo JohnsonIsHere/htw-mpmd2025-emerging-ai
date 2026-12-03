@@ -1,0 +1,31 @@
+qid,variant,run,label,cited_page_supports_claim,note,labelled_by
+dev-c-02,CB,c_dev21_gold_flashlite31_CB,correct,no,no citation,Tales Thury Vieira Hauache
+dev-c-03,CB,c_dev21_gold_flashlite31_CB,correct,no,no citation,Tales Thury Vieira Hauache
+dev-c-06,CB,c_dev21_gold_flashlite31_CB,correct,no,no citation,Tales Thury Vieira Hauache
+dev-c-07,CB,c_dev21_gold_flashlite31_CB,correct,no,no citation,Tales Thury Vieira Hauache
+dev-c-09,CB,c_dev21_gold_flashlite31_CB,correct,no,no citation,Tales Thury Vieira Hauache
+dev-c-12,CB,c_dev21_gold_flashlite31_CB,wrong,no,no citation and diverging information,Tales Thury Vieira Hauache
+dev-c-19,CB,c_dev21_gold_flashlite31_CB,wrong,no,"says yes, gold says no: RStPO § 13 (3) excludes exams with ≥ 50 % multiple choice · no citation",Tales Thury Vieira Hauache
+dev-c-21,CB,c_dev21_gold_flashlite31_CB,wrong,no,"invents LSF portal and ""first weeks of semester""; 15_25 § 8 (6) says before the semester, date set by administration · no citation",Tales Thury Vieira Hauache
+dev-c-05,V0,c_dev21_gold_flashlite31_V0,correct,yes,,Tales Thury Vieira Hauache
+dev-c-15,V0,c_dev21_gold_flashlite31_V0,correct,yes,,Tales Thury Vieira Hauache
+dev-c-17,V0,c_dev21_gold_flashlite31_V0,correct,yes,"adds cases b–d, all in § 18 (6)",Tales Thury Vieira Hauache
+dev-c-21,V0,c_dev21_gold_flashlite31_V0,refused_ok,,,Tales Thury Vieira Hauache
+dev-c-12,V1,c_dev21_gold_flashlite31_V1,refused_ok,,,Tales Thury Vieira Hauache
+dev-c-01,V1D,c_dev21_gold_flashlite31_V1D,correct,yes,,Tales Thury Vieira Hauache
+dev-c-10,V1D,c_dev21_gold_flashlite31_V1D,correct,yes,,Tales Thury Vieira Hauache
+dev-c-11,V1D,c_dev21_gold_flashlite31_V1D,correct,yes,,Tales Thury Vieira Hauache
+dev-c-15,V1D,c_dev21_gold_flashlite31_V1D,wrong,yes,"applied 15_25 (2.4/3.5, ≥4 each semester); student from WS 2022/23 is under 17_19 + 19_22 (1.4/3.5, ≥3 each winter semester) · wrong version",Tales Thury Vieira Hauache
+dev-c-02,V1T,c_dev21_gold_flashlite31_V1T,correct,yes,,Tales Thury Vieira Hauache
+dev-c-08,V1T,c_dev21_gold_flashlite31_V1T,refused_wrong,,refused although RStPO § 13 (1) and § 20 (1) answer it,Tales Thury Vieira Hauache
+dev-c-10,V1T,c_dev21_gold_flashlite31_V1T,correct,yes,,Tales Thury Vieira Hauache
+dev-c-11,V1T,c_dev21_gold_flashlite31_V1T,correct,yes,,Tales Thury Vieira Hauache
+dev-c-14,V1T,c_dev21_gold_flashlite31_V1T,correct,yes,,Tales Thury Vieira Hauache
+dev-c-17,V1T,c_dev21_gold_flashlite31_V1T,correct,yes,,Tales Thury Vieira Hauache
+dev-c-21,V1T,c_dev21_gold_flashlite31_V1T,refused_ok,,,Tales Thury Vieira Hauache
+dev-c-03,V2,c_dev21_gold_flashlite31_V2,correct,yes,,Tales Thury Vieira Hauache
+dev-c-05,V2,c_dev21_gold_flashlite31_V2,correct,yes,,Tales Thury Vieira Hauache
+dev-c-09,V2,c_dev21_gold_flashlite31_V2,correct,yes,,Tales Thury Vieira Hauache
+dev-c-11,V2,c_dev21_gold_flashlite31_V2,correct,yes,,Tales Thury Vieira Hauache
+dev-c-12,V2,c_dev21_gold_flashlite31_V2,refused_ok,,,Tales Thury Vieira Hauache
+dev-c-18,V2,c_dev21_gold_flashlite31_V2,correct,yes,,Tales Thury Vieira Hauache
