@@ -343,3 +343,32 @@ Merged for teammates: PR #18 (Role D, Tales: practice EN translation pages as go
 - Role D: blind grading of the Priority-1 runs (PR #20); then accuracy, hallucination, penalty score, McNemar and calibration (`scripts/calibrate.py` on the V1T runs).
 - Report: q27 shortened-citation gap and the EN Recall@5 lower bound as limitations; latency medians include free-tier retries.
 - Me: read `src/answer/`, `calibrate.py` and the multi-page safeguard line by line, then clear the "to review line by line" tags.
+
+**Retriever check on non-frozen questions only (3 Dec evening, no LLM calls).** The final runs used dense + section chunks, chosen after seeing the frozen-50 Recall@5: a selection on the test set. To check that choice without the test set, I ran Role B's four methods (Lakshya Garg's `scripts/run_search.py`, unchanged) plus one hypothesis-driven variant on the 15 practice + 21 dev questions (`eval/dev/retrieval_check_dev_practice.jsonl`, 29 answerable: 22 EN, 7 DE; no overlap with the frozen 50). Hypothesis: BM25 pollutes the candidate pool for English questions, so rerank the **dense** top 15 directly. Added as `--method dense_rerank` to `run_search.py` (same cross-encoder `BAAI/bge-reranker-v2-m3`, `rerank_k` 15, `max_length` 512 as Lakshya's `hybrid_rrf_rerank`). Runs: `runs/c_devret29_<method>_<chunks>/`.
+
+| Chunks | Method | All (29) | EN (22) | DE (7) | Dev (17) | Practice (12) |
+|---|---|---|---|---|---|---|
+| section | bm25 | 34.5 | 13.6 | 100 | 17.6 | 58.3 |
+| section | dense | 62.1 | 63.6 | 57.1 | 47.1 | 83.3 |
+| section | hybrid_rrf | 51.7 | 36.4 | 100 | 17.6 | 100 |
+| section | hybrid_rrf_rerank | 55.2 | 40.9 | 100 | 23.5 | 100 |
+| section | **dense_rerank** | **79.3** | **72.7** | **100** | **70.6** | 91.7 |
+| fixed | bm25 | 37.9 | 22.7 | 85.7 | 17.6 | 66.7 |
+| fixed | dense | 75.9 | 72.7 | 85.7 | 64.7 | 91.7 |
+| fixed | hybrid_rrf | 44.8 | 31.8 | 85.7 | 17.6 | 83.3 |
+| fixed | hybrid_rrf_rerank | 51.7 | 36.4 | 100 | 23.5 | 91.7 |
+| fixed | dense_rerank | 72.4 | 68.2 | 85.7 | 64.7 | 83.3 |
+
+- Recall@5 as in `scripts/eval_retrieval.py` (any gold page in the pages of the top-5 chunks; no-answer skipped). n = 29: one question ≈ 3.4 points; the top three are 1–2 questions apart.
+- Selected on dev/practice only: **dense_rerank on section chunks**. Plain dense on section chunks (used for the Priority-1 runs) ranks 4th here, so the earlier choice would not have been the dev winner.
+- Practice gold counts the official English translation pages (Role D, PR #18), dev gold lists German pages only, so EN scores are easier on practice; methods with BM25 reach 83–100 % on practice but 17.6–23.5 % on dev.
+- The repo version of `dense_rerank` reproduces the scratch run exactly (36/36 identical top-5 on section chunks).
+
+Then ran `dense_rerank` **once** on the frozen 50 (`runs/b_dense_rerank_bgem3_section_8doc/`): Recall@5 **31/40 (77.5 %)**, EN 19/28 (67.9 %), DE 12/12 (100 %), vs dense 27/40 (67.5 %) and hybrid_rrf_rerank 23/40 (57.5 %). Not tuned further.
+
+**Final-50 runs, Priority 2 and 3, on a Tier 1 paid Gemini key (3 Dec, 22:36–22:45).** The free tier stayed at HTTP 503 "high demand" from 16:24 to 19:51 (V0 retrieval stuck at 31/50). I switched `GEMINI_API_KEY` in my local `.env` to a Tier 1 paid key for the **same model** (`gemini-3.1-flash-lite`), same prompts (p2), same settings (temperature 0, top-k 5); only `--sleep` went from 4 to 0.5 s and the runs now store the paid price (EUR 0.2238 / 1.3426 per 1M). The model and prompt are identical, so answers are comparable with the free-tier runs; the free and paid tiers serve the same model. New runs: V0 and V1D in gold and retrieval mode (V0 retrieval: 31 answers from the free-tier cache + 19 new), V2 on fixed chunks (`runs/b_dense_bgem3_fixed_8doc`), and V2 on the new dense_rerank retrieval. Exact amount charged (sum of `cost_eur` over new, uncached calls): **EUR 0.178**.
+- All 50/50, no errors. V0 answers every no-answer question (0/10 refused): expected without a refusal rule.
+- V2 on dense_rerank refuses 3/40 answerable (V2 on dense: 10/40), in line with the higher Recall@5.
+- Citation-parser cases, `parse.py` left unchanged (same reason as q27): q27 again cites `[10_01]` in V0 gold; q42 in V2 fixed cites `[6]` (the prompt's rule number, not a passage); both show as empty `cited_chunk_ids`. In V1D gold, q01 cites `22_25_p022_01` (a typo of 23_25), correctly caught in `invalid_citations`.
+- Latency of these 6 runs (median ≈ 1–1.8 s) has no free-tier retry waits, unlike the earlier runs.
+- `business/run_costs_role_c_final50.csv` regenerated with all 13 Role C final-50 runs (EUR 0.2238 / 1.3426) for Role E.

@@ -1,0 +1,36 @@
+{"qid": "dev-c-01", "question": "What is the standard period of study for MPMD, and how many credits is it?", "lang": "en", "type": "simple", "gold_pages": [["15_25", 6]], "set": "dev"}
+{"qid": "dev-c-02", "question": "In which language are the MPMD courses taught?", "lang": "en", "type": "simple", "gold_pages": [["15_25", 6]], "set": "dev"}
+{"qid": "dev-c-03", "question": "How many points do I need to pass a module exam?", "lang": "en", "type": "simple", "gold_pages": [["23_25", 21]], "set": "dev"}
+{"qid": "dev-c-04", "question": "How long after the exam period do I get my module grade?", "lang": "en", "type": "simple", "gold_pages": [["23_25", 22]], "set": "dev"}
+{"qid": "dev-c-05", "question": "How long does it take to get my master thesis graded?", "lang": "en", "type": "simple", "gold_pages": [["23_25", 29]], "set": "dev"}
+{"qid": "dev-c-06", "question": "Can other people watch my final oral exam (colloquium)?", "lang": "en", "type": "simple", "gold_pages": [["23_25", 30]], "set": "dev"}
+{"qid": "dev-c-07", "question": "What happens if I miss my colloquium date?", "lang": "en", "type": "simple", "gold_pages": [["23_25", 31]], "set": "dev"}
+{"qid": "dev-c-08", "question": "Can I bring my laptop to a written exam?", "lang": "en", "type": "tricky", "gold_pages": [["23_25", 17], ["23_25", 23]], "set": "dev"}
+{"qid": "dev-c-09", "question": "Can I write my master thesis together with a classmate?", "lang": "en", "type": "tricky", "gold_pages": [["15_25", 9], ["23_25", 28]], "set": "dev"}
+{"qid": "dev-c-10", "question": "Do I have to register for my exams myself?", "lang": "en", "type": "tricky", "gold_pages": [["15_25", 8], ["23_25", 20]], "set": "dev"}
+{"qid": "dev-c-11", "question": "Ab wie vielen Teilnehmenden wird ein Wahlpflichtmodul durchgeführt?", "lang": "de", "type": "simple", "gold_pages": [["15_25", 7]], "set": "dev"}
+{"qid": "dev-c-12", "question": "How many hours per week am I allowed to work alongside the MPMD programme?", "lang": "en", "type": "no-answer", "gold_pages": [["15_25", 28]], "set": "dev"}
+{"qid": "dev-c-13", "question": "What are the exact dates of the exam period in the winter semester 2026/27?", "lang": "en", "type": "no-answer", "gold_pages": [["23_25", 19], ["23_25", 20]], "set": "dev"}
+{"qid": "dev-c-14", "question": "I enrolled in October 2024. Do I have to hand in a printed copy of my master thesis?", "lang": "en", "type": "tricky", "gold_pages": [["17_19", 9], ["15_25", 9], ["19_22", 3]], "set": "dev"}
+{"qid": "dev-c-15", "question": "I started MPMD in the winter semester 2022/23. Which modules are my electives, and how many are offered?", "lang": "en", "type": "tricky", "gold_pages": [["19_22", 3], ["19_22", 4], ["15_25", 7]], "set": "dev"}
+{"qid": "dev-c-16", "question": "Ich bin im Kolloquium durchgefallen. Muss ich eine neue Masterarbeit schreiben?", "lang": "de", "type": "tricky", "gold_pages": [["23_25", 30], ["23_25", 31]], "set": "dev"}
+{"qid": "dev-c-17", "question": "I failed an elective module for the last time. Can I still finish my degree?", "lang": "en", "type": "tricky", "gold_pages": [["23_25", 23]], "set": "dev"}
+{"qid": "dev-c-18", "question": "Five of us want to take our oral exam together as a group. Is that allowed, and how long can it take?", "lang": "en", "type": "tricky", "gold_pages": [["23_25", 18]], "set": "dev"}
+{"qid": "dev-c-19", "question": "Darf eine Klausur komplett im Multiple-Choice-Verfahren geschrieben werden?", "lang": "de", "type": "simple", "gold_pages": [["23_25", 17]], "set": "dev"}
+{"qid": "dev-c-20", "question": "What is the maximum number of students in an elective module?", "lang": "en", "type": "no-answer", "gold_pages": [["15_25", 7]], "set": "dev"}
+{"qid": "dev-c-21", "question": "I enrolled in the summer semester 2026. By which date do I have to choose my elective modules?", "lang": "en", "type": "no-answer", "gold_pages": [["15_25", 8], ["19_22", 4]], "set": "dev"}
+{"qid": "p01", "question": "How long can a written exam (Klausur) last?", "lang": "en", "type": "simple", "gold_pages": [["23_25", 17], ["RStPO_23_25_EN", 15]], "set": "practice"}
+{"qid": "p02", "question": "What percentage of the points do I need to pass a written exam?", "lang": "en", "type": "simple", "gold_pages": [["23_25", 21], ["RStPO_23_25_EN", 18]], "set": "practice"}
+{"qid": "p03", "question": "Wie lange haben die Gutachter*innen Zeit, meine Masterarbeit zu bewerten?", "lang": "de", "type": "simple", "gold_pages": [["23_25", 29], ["RStPO_23_25_EN", 26]], "set": "practice"}
+{"qid": "p04", "question": "I failed my final oral exam (colloquium). When do I have to repeat it?", "lang": "en", "type": "simple", "gold_pages": [["23_25", 30], ["RStPO_23_25_EN", 27]], "set": "practice"}
+{"qid": "p05", "question": "Ab wie vielen Teilnehmenden findet ein Wahlpflichtmodul statt?", "lang": "de", "type": "simple", "gold_pages": [["17_19", 7], ["17_19", 35]], "set": "practice"}
+{"qid": "p06", "question": "Who decides on my admission to MPMD?", "lang": "en", "type": "simple", "gold_pages": [["14_25", 5], ["14_25", 10]], "set": "practice"}
+{"qid": "p07", "question": "How is the module Change Management and Leadership assessed?", "lang": "en", "type": "simple", "gold_pages": [["module_handbook_mpmd_2024", 8]], "set": "practice"}
+{"qid": "p08", "question": "Welche Prüfungsform hat das Modul Emerging Technologies and Artificial Intelligence?", "lang": "de", "type": "simple", "gold_pages": [["module_handbook_mpmd_2024", 16]], "set": "practice"}
+{"qid": "p09", "question": "Can exams I passed at another university be recognised?", "lang": "en", "type": "simple", "gold_pages": [["23_25", 33], ["RStPO_23_25_EN", 30]], "set": "practice"}
+{"qid": "p10", "question": "I started in October 2025. How many elective modules are offered, and when?", "lang": "en", "type": "tricky", "gold_pages": [["19_22", 3], ["19_22", 9], ["15_25", 7], ["15_25", 36]], "set": "practice"}
+{"qid": "p11", "question": "Wer bestellt die Auswahlkommission für den MPMD?", "lang": "de", "type": "tricky", "gold_pages": [["14_25", 5], ["14_25", 10]], "set": "practice"}
+{"qid": "p12", "question": "I am applying for the winter semester 2026/27. Do the 2018 or the 2024 admission rules apply to me?", "lang": "en", "type": "tricky", "gold_pages": [["14_25", 4], ["14_25", 7], ["14_25", 9], ["14_25", 12]], "set": "practice"}
+{"qid": "p13", "question": "What is the exact deadline to register for exams this semester?", "lang": "en", "type": "no-answer", "gold_pages": [["23_25", 20], ["RStPO_23_25_EN", 17]], "set": "practice"}
+{"qid": "p14", "question": "Darf ich in einer Klausur ein Wörterbuch benutzen?", "lang": "de", "type": "no-answer", "gold_pages": [["23_25", 23], ["RStPO_23_25_EN", 21]], "set": "practice"}
+{"qid": "p15", "question": "How many students graduated from MPMD last year?", "lang": "en", "type": "no-answer", "gold_pages": [["17_19", 6], ["17_19", 34]], "set": "practice"}
