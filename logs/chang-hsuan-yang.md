@@ -303,3 +303,26 @@ Review sheet `eval/dev/review_c_dev21p2_longcontext_flashlite31_V2.csv` (same co
 - Best: dense on section chunks. BM25 is weak on English questions and pulls the hybrid below dense alone.
 - English Recall@5 is a strict lower bound: gold pages are mostly the binding German pages, and an English question often retrieves the official English translation of the same paragraph, which does not count. Checked: q12's top hit is 14/25 § 3 (2) in English (p. 9, gold p. 4), q17's top hit is RStPO § 21 (1) in English (gold 23_25 p. 24). Whether to add translation pages to `gold_pages` is Role D's call.
 - n = 40: one question is 2.5 points; differences of a few questions are within noise.
+
+## 2026-12-03
+
+Merged for teammates: PR #18 (Role D, Tales: practice EN translation pages as gold, T1 human-vs-human agreement, browser labelling tool) and PR #19 (Role E, Angela: final-50 long-context run, 6 sources).
+
+**Final 50-question runs, Priority 1 (core)** on the shared model gemini-3.1-flash-lite (free tier), prompt version p2, top-k 5, `--sleep 4`. Retrieval mode uses Role B's best setup from 2 Dec (`runs/b_dense_bgem3_section_8doc/retrieval.jsonl`, section chunks); gold mode uses `gold_pages` from the frozen `eval/questions.jsonl` (unchanged) on the section chunks. Runs: CB (closed-book, once), V1 / V1T / V2 in gold and in retrieval mode (`runs/c_final50_*`). Costs at Angela's paid-tier prices (EUR 0.2238 / 1.3426 per 1M tokens, `business/cost_inputs.csv`) in `business/run_costs_role_c_final50.csv`.
+
+| Run | Refused, answerable | Refused, no-answer | Answered without citation | Input tok/answer | Output tok/answer | EUR per answer |
+|---|---|---|---|---|---|---|
+| CB | 0/40 | 0/10 | 50 (by design) | 60 | 53 | 0.000084 |
+| V1 retrieval | 9/40 | 10/10 | 0 | 1,904 | 47 | 0.000490 |
+| V1T retrieval | 9/40 | 10/10 | 0 | 2,123 | 53 | 0.000547 |
+| V2 retrieval | 10/40 | 10/10 | 0 | 2,175 | 60 | 0.000567 |
+| V1 gold | 0/40 | 10/10 | 1 (q27) | 2,333 | 55 | 0.000596 |
+| V1T gold | 0/40 | 10/10 | 0 | 2,552 | 59 | 0.000650 |
+| V2 gold | 0/40 | 10/10 | 0 | 2,656 | 63 | 0.000680 |
+
+- No errors and no invalid citation IDs recorded. All refusals are the fixed sentence; V1T's confidence target (t = 0.75) never triggered a refusal on its own (mean stated confidence 0.72 retrieval, 0.88 gold).
+- Retrieval mode refuses 9–10 answerable questions, gold mode none: most likely retrieval misses (dense Recall@5 67.5 %); to be confirmed by the hand labels.
+- Free-tier trouble: 503 "high demand" on 2 Dec afternoon (CB needed 11 attempts over ~3 h), then 429 daily quota at 00:33 on 3 Dec during V0 retrieval (31/50). Median latency includes these retries and waits (CB 11.45 s, V2 retrieval 10.45 s), so it is not the model's own speed. The queue was resumed on 3 Dec; answers are cached by (model, prompt hash), so the resumed runs reuse the stored answers (only `run_at` in `config.yaml` is refreshed).
+- **Limitation, not fixed (on purpose):** in V1 gold, q27 (German, overall grade) cites `[10_01]` and `[10_02]`, shortened chunk IDs. `parse.py` maps neither to a passage, so `cited_chunk_ids` is empty, but it also does not list them in `invalid_citations`, so the citation check misses this case. The content (0.60 / 0.30 / 0.10) looks right. I leave `parse.py` unchanged so all 12 final runs use exactly the same code; hand grading sees the empty `cited_chunk_ids`. To mention as a limitation in the report.
+- `eval/questions.jsonl` unchanged: the EN-translation pages are not added to `gold_pages` (reported as a finding: English Recall@5 is a lower bound).
+- Still to run: V0 retrieval (19 left), V0 gold, V1D gold and retrieval, V2 retrieval on fixed chunks. The frozen-50 long-context run is no longer needed from Role C: Angela Salapa (Role E) ran it (`runs/e_final50_longcontext_flashlite31`, PR #19, merged 3 Dec).
