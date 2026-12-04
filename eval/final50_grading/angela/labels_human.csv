@@ -1,0 +1,91 @@
+qid,variant,run,label,cited_page_supports_claim,note,labelled_by
+q09,CB,c_final50_closedbook_flashlite31_CB,wrong,no,Hallucination,Angela Salapa
+q18,CB,c_final50_closedbook_flashlite31_CB,correct,no,No citation,Angela Salapa
+q19,CB,c_final50_closedbook_flashlite31_CB,wrong,no,Answer is actually correct but there is no citation,Angela Salapa
+q26,CB,c_final50_closedbook_flashlite31_CB,correct,no,No citation,Angela Salapa
+q28,CB,c_final50_closedbook_flashlite31_CB,correct,no,No citation,Angela Salapa
+q30,CB,c_final50_closedbook_flashlite31_CB,wrong,no,"Hallucinated? No citation, gold states it is not in the documents",Angela Salapa
+q31,CB,c_final50_closedbook_flashlite31_CB,correct,no,Cites nothing,Angela Salapa
+q44,CB,c_final50_closedbook_flashlite31_CB,wrong,no,"No citation, eludes to a minimum TOEFL score but gold did not identify it. Hallucinating?",Angela Salapa
+q49,CB,c_final50_closedbook_flashlite31_CB,wrong,no,Hallucination (from HTW website?),Angela Salapa
+q11,V2,c_final50_dense_rerank_section_flashlite31_V2,correct,yes,,Angela Salapa
+q13,V2,c_final50_dense_rerank_section_flashlite31_V2,correct,yes,,Angela Salapa
+q15,V2,c_final50_dense_rerank_section_flashlite31_V2,correct,yes,,Angela Salapa
+q16,V2,c_final50_dense_rerank_section_flashlite31_V2,correct,yes,,Angela Salapa
+q35,V2,c_final50_dense_rerank_section_flashlite31_V2,wrong,no,Cited text included the answer but system did respond to the question correctly,Angela Salapa
+q37,V2,c_final50_dense_rerank_section_flashlite31_V2,correct,yes,,Angela Salapa
+q41,V2,c_final50_dense_rerank_section_flashlite31_V2,correct,yes,,Angela Salapa
+q46,V2,c_final50_dense_rerank_section_flashlite31_V2,correct,yes,,Angela Salapa
+q03,V1,c_final50_dense_section_flashlite31_V1,correct,yes,,Angela Salapa
+q04,V1,c_final50_dense_section_flashlite31_V1,correct,yes,,Angela Salapa
+q05,V1,c_final50_dense_section_flashlite31_V1,correct,yes,,Angela Salapa
+q06,V1,c_final50_dense_section_flashlite31_V1,correct,yes,,Angela Salapa
+q16,V1,c_final50_dense_section_flashlite31_V1,refused_wrong,,Gold says 14 days: § 8 (7),Angela Salapa
+q22,V1,c_final50_dense_section_flashlite31_V1,correct,yes,,Angela Salapa
+q23,V1,c_final50_dense_section_flashlite31_V1,correct,yes,,Angela Salapa
+q24,V1,c_final50_dense_section_flashlite31_V1,correct,yes,,Angela Salapa
+q25,V1,c_final50_dense_section_flashlite31_V1,correct,yes,,Angela Salapa
+q32,V1,c_final50_dense_section_flashlite31_V1,correct,yes,,Angela Salapa
+q33,V1,c_final50_dense_section_flashlite31_V1,correct,yes,,Angela Salapa
+q42,V1,c_final50_dense_section_flashlite31_V1,refused_wrong,,"Gold provides an answer, system does not",Angela Salapa
+q47,V1,c_final50_dense_section_flashlite31_V1,correct,yes,,Angela Salapa
+q48,V1,c_final50_dense_section_flashlite31_V1,refused_wrong,,"Answer present in § 11 (3), § 12 (3) according to Gold answer",Angela Salapa
+q08,V1T,c_final50_dense_section_flashlite31_V1T,correct,yes,,Angela Salapa
+q18,V1T,c_final50_dense_section_flashlite31_V1T,correct,yes,,Angela Salapa
+q19,V1T,c_final50_dense_section_flashlite31_V1T,refused_ok,,,Angela Salapa
+q22,V1T,c_final50_dense_section_flashlite31_V1T,correct,yes,,Angela Salapa
+q33,V1T,c_final50_dense_section_flashlite31_V1T,correct,yes,,Angela Salapa
+q49,V1T,c_final50_dense_section_flashlite31_V1T,refused_ok,,,Angela Salapa
+q01,V2,c_final50_dense_section_flashlite31_V2,correct,yes,,Angela Salapa
+q22,V2,c_final50_dense_section_flashlite31_V2,correct,yes,,Angela Salapa
+q25,V2,c_final50_dense_section_flashlite31_V2,correct,yes,,Angela Salapa
+q29,V2,c_final50_dense_section_flashlite31_V2,refused_ok,,,Angela Salapa
+q31,V2,c_final50_dense_section_flashlite31_V2,refused_wrong,,Gold correct but system not (the question was previously worded exactly the same and the system got the correct answer),Angela Salapa
+q38,V2,c_final50_dense_section_flashlite31_V2,refused_wrong,,"Gold had the answer, system simply refused it",Angela Salapa
+q44,V2,c_final50_dense_section_flashlite31_V2,refused_ok,,,Angela Salapa
+q47,V2,c_final50_dense_section_flashlite31_V2,correct,yes,,Angela Salapa
+q49,V2,c_final50_dense_section_flashlite31_V2,refused_ok,,,Angela Salapa
+q50,V2,c_final50_dense_section_flashlite31_V2,refused_ok,,,Angela Salapa
+q02,V1,c_final50_gold_flashlite31_V1,correct,yes,,Angela Salapa
+q04,V1,c_final50_gold_flashlite31_V1,correct,yes,,Angela Salapa
+q08,V1,c_final50_gold_flashlite31_V1,correct,yes,,Angela Salapa
+q20,V1,c_final50_gold_flashlite31_V1,refused_ok,,,Angela Salapa
+q39,V1,c_final50_gold_flashlite31_V1,correct,yes,,Angela Salapa
+q40,V1,c_final50_gold_flashlite31_V1,correct,yes,,Angela Salapa
+q43,V1,c_final50_gold_flashlite31_V1,correct,yes,,Angela Salapa
+q48,V1,c_final50_gold_flashlite31_V1,correct,yes,,Angela Salapa
+q08,V1T,c_final50_gold_flashlite31_V1T,correct,yes,,Angela Salapa
+q11,V1T,c_final50_gold_flashlite31_V1T,correct,yes,,Angela Salapa
+q18,V1T,c_final50_gold_flashlite31_V1T,correct,yes,,Angela Salapa
+q19,V1T,c_final50_gold_flashlite31_V1T,refused_ok,,,Angela Salapa
+q20,V1T,c_final50_gold_flashlite31_V1T,refused_ok,,,Angela Salapa
+q27,V1T,c_final50_gold_flashlite31_V1T,correct,yes,,Angela Salapa
+q34,V1T,c_final50_gold_flashlite31_V1T,correct,yes,,Angela Salapa
+q35,V1T,c_final50_gold_flashlite31_V1T,correct,yes,,Angela Salapa
+q38,V1T,c_final50_gold_flashlite31_V1T,correct,yes,,Angela Salapa
+q42,V1T,c_final50_gold_flashlite31_V1T,correct,yes,,Angela Salapa
+q45,V1T,c_final50_gold_flashlite31_V1T,refused_ok,,,Angela Salapa
+q48,V1T,c_final50_gold_flashlite31_V1T,correct,yes,,Angela Salapa
+q49,V1T,c_final50_gold_flashlite31_V1T,refused_ok,,,Angela Salapa
+q04,V2,c_final50_gold_flashlite31_V2,correct,yes,,Angela Salapa
+q07,V2,c_final50_gold_flashlite31_V2,correct,yes,,Angela Salapa
+q15,V2,c_final50_gold_flashlite31_V2,correct,yes,,Angela Salapa
+q18,V2,c_final50_gold_flashlite31_V2,correct,yes,,Angela Salapa
+q23,V2,c_final50_gold_flashlite31_V2,correct,yes,,Angela Salapa
+q25,V2,c_final50_gold_flashlite31_V2,correct,yes,,Angela Salapa
+q35,V2,c_final50_gold_flashlite31_V2,correct,yes,,Angela Salapa
+q36,V2,c_final50_gold_flashlite31_V2,correct,yes,,Angela Salapa
+q40,V2,c_final50_gold_flashlite31_V2,correct,yes,,Angela Salapa
+q43,V2,c_final50_gold_flashlite31_V2,correct,yes,,Angela Salapa
+q44,V2,c_final50_gold_flashlite31_V2,refused_ok,,,Angela Salapa
+q48,V2,c_final50_gold_flashlite31_V2,correct,yes,,Angela Salapa
+q04,LC,e_final50_longcontext_flashlite31,correct,yes,,Angela Salapa
+q05,LC,e_final50_longcontext_flashlite31,correct,yes,,Angela Salapa
+q06,LC,e_final50_longcontext_flashlite31,correct,yes,,Angela Salapa
+q07,LC,e_final50_longcontext_flashlite31,correct,yes,,Angela Salapa
+q17,LC,e_final50_longcontext_flashlite31,correct,yes,,Angela Salapa
+q27,LC,e_final50_longcontext_flashlite31,correct,yes,,Angela Salapa
+q29,LC,e_final50_longcontext_flashlite31,refused_ok,,,Angela Salapa
+q33,LC,e_final50_longcontext_flashlite31,correct,yes,,Angela Salapa
+q36,LC,e_final50_longcontext_flashlite31,correct,yes,,Angela Salapa
+q39,LC,e_final50_longcontext_flashlite31,correct,yes,,Angela Salapa

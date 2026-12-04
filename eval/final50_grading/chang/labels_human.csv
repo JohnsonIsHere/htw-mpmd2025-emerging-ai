@@ -1,0 +1,91 @@
+qid,variant,run,label,cited_page_supports_claim,note,labelled_by
+q03,CB,c_final50_closedbook_flashlite31_CB,correct,yes,,Chang Hsuan Yang
+q05,CB,c_final50_closedbook_flashlite31_CB,correct,yes,,Chang Hsuan Yang
+q07,CB,c_final50_closedbook_flashlite31_CB,wrong,no,"It didn't mention that you have to repeat ""within three semesters"" after first registering for the module. It only tells you to repeat a failed module examination at the latest by the end of the second semester following the original attempt.",Chang Hsuan Yang
+q08,CB,c_final50_closedbook_flashlite31_CB,correct,yes,,Chang Hsuan Yang
+q12,CB,c_final50_closedbook_flashlite31_CB,correct,yes,,Chang Hsuan Yang
+q22,CB,c_final50_closedbook_flashlite31_CB,correct,yes,,Chang Hsuan Yang
+q35,CB,c_final50_closedbook_flashlite31_CB,partial,no,"It only mentioned the written exam, there's akso teamwork assignment and particpation.",Chang Hsuan Yang
+q38,CB,c_final50_closedbook_flashlite31_CB,correct,yes,,Chang Hsuan Yang
+q42,CB,c_final50_closedbook_flashlite31_CB,correct,yes,,Chang Hsuan Yang
+q46,CB,c_final50_closedbook_flashlite31_CB,wrong,yes,"It's 27 hours, though rest of the text support the claim.",Chang Hsuan Yang
+q10,V2,c_final50_dense_rerank_section_flashlite31_V2,refused_ok,,,Chang Hsuan Yang
+q12,V2,c_final50_dense_rerank_section_flashlite31_V2,correct,yes,,Chang Hsuan Yang
+q19,V2,c_final50_dense_rerank_section_flashlite31_V2,refused_ok,,,Chang Hsuan Yang
+q20,V2,c_final50_dense_rerank_section_flashlite31_V2,refused_ok,,,Chang Hsuan Yang
+q28,V2,c_final50_dense_rerank_section_flashlite31_V2,correct,yes,,Chang Hsuan Yang
+q39,V2,c_final50_dense_rerank_section_flashlite31_V2,correct,yes,,Chang Hsuan Yang
+q40,V2,c_final50_dense_rerank_section_flashlite31_V2,correct,yes,,Chang Hsuan Yang
+q43,V2,c_final50_dense_rerank_section_flashlite31_V2,correct,yes,,Chang Hsuan Yang
+q44,V2,c_final50_dense_rerank_section_flashlite31_V2,refused_ok,,,Chang Hsuan Yang
+q45,V2,c_final50_dense_rerank_section_flashlite31_V2,refused_ok,,,Chang Hsuan Yang
+q47,V2,c_final50_dense_rerank_section_flashlite31_V2,correct,yes,,Chang Hsuan Yang
+q01,V1,c_final50_dense_section_flashlite31_V1,correct,yes,,Chang Hsuan Yang
+q10,V1,c_final50_dense_section_flashlite31_V1,refused_ok,,,Chang Hsuan Yang
+q21,V1,c_final50_dense_section_flashlite31_V1,correct,yes,,Chang Hsuan Yang
+q28,V1,c_final50_dense_section_flashlite31_V1,correct,yes,,Chang Hsuan Yang
+q30,V1,c_final50_dense_section_flashlite31_V1,refused_ok,,,Chang Hsuan Yang
+q31,V1,c_final50_dense_section_flashlite31_V1,refused_wrong,,"Four semesters, comprising 120 ECTS credits.",Chang Hsuan Yang
+q44,V1,c_final50_dense_section_flashlite31_V1,refused_ok,,,Chang Hsuan Yang
+q45,V1,c_final50_dense_section_flashlite31_V1,refused_ok,,,Chang Hsuan Yang
+q46,V1,c_final50_dense_section_flashlite31_V1,correct,yes,,Chang Hsuan Yang
+q50,V1,c_final50_dense_section_flashlite31_V1,refused_ok,,,Chang Hsuan Yang
+q02,V1T,c_final50_dense_section_flashlite31_V1T,correct,yes,,Chang Hsuan Yang
+q04,V1T,c_final50_dense_section_flashlite31_V1T,correct,yes,,Chang Hsuan Yang
+q06,V1T,c_final50_dense_section_flashlite31_V1T,correct,yes,,Chang Hsuan Yang
+q07,V1T,c_final50_dense_section_flashlite31_V1T,correct,yes,,Chang Hsuan Yang
+q10,V1T,c_final50_dense_section_flashlite31_V1T,refused_ok,,,Chang Hsuan Yang
+q13,V1T,c_final50_dense_section_flashlite31_V1T,refused_wrong,,It is stated. By a score X = 0.5 × degree grade (X1) + 0.25 × work experience (X2) + 0.25 × English level (X3). The selection procedure applies to 100% of places.,Chang Hsuan Yang
+q14,V1T,c_final50_dense_section_flashlite31_V1T,correct,yes,,Chang Hsuan Yang
+q20,V1T,c_final50_dense_section_flashlite31_V1T,refused_ok,,,Chang Hsuan Yang
+q21,V1T,c_final50_dense_section_flashlite31_V1T,correct,yes,,Chang Hsuan Yang
+q24,V1T,c_final50_dense_section_flashlite31_V1T,correct,yes,,Chang Hsuan Yang
+q26,V1T,c_final50_dense_section_flashlite31_V1T,correct,yes,,Chang Hsuan Yang
+q30,V1T,c_final50_dense_section_flashlite31_V1T,refused_ok,,,Chang Hsuan Yang
+q38,V1T,c_final50_dense_section_flashlite31_V1T,refused_wrong,,That is stated. The exercises and quizzes on Moodle must be successfully completed.,Chang Hsuan Yang
+q39,V1T,c_final50_dense_section_flashlite31_V1T,correct,yes,,Chang Hsuan Yang
+q02,V2,c_final50_dense_section_flashlite31_V2,correct,yes,,Chang Hsuan Yang
+q04,V2,c_final50_dense_section_flashlite31_V2,correct,yes,,Chang Hsuan Yang
+q07,V2,c_final50_dense_section_flashlite31_V2,correct,yes,,Chang Hsuan Yang
+q24,V2,c_final50_dense_section_flashlite31_V2,correct,yes,,Chang Hsuan Yang
+q27,V2,c_final50_dense_section_flashlite31_V2,correct,yes,,Chang Hsuan Yang
+q28,V2,c_final50_dense_section_flashlite31_V2,correct,yes,,Chang Hsuan Yang
+q39,V2,c_final50_dense_section_flashlite31_V2,correct,yes,,Chang Hsuan Yang
+q41,V2,c_final50_dense_section_flashlite31_V2,correct,yes,,Chang Hsuan Yang
+q42,V2,c_final50_dense_section_flashlite31_V2,refused_wrong,,"It is stated. The MPMD-specific provisions apply where deviations are specified. Otherwise, the general HTW RStPO applies.",Chang Hsuan Yang
+q43,V2,c_final50_dense_section_flashlite31_V2,refused_wrong,,It is stated. No. Two different elective modules must be completed. This regulation from the 2022 amendment applies to students who have been enrolled since the winter semester of 2020/21.,Chang Hsuan Yang
+q13,V1,c_final50_gold_flashlite31_V1,correct,yes,,Chang Hsuan Yang
+q14,V1,c_final50_gold_flashlite31_V1,correct,yes,,Chang Hsuan Yang
+q17,V1,c_final50_gold_flashlite31_V1,partial,no,The cited text didn't mention: access to the marked exam must be granted within four weeks after the result is announced.,Chang Hsuan Yang
+q19,V1,c_final50_gold_flashlite31_V1,refused_ok,,,Chang Hsuan Yang
+q29,V1,c_final50_gold_flashlite31_V1,refused_ok,,,Chang Hsuan Yang
+q32,V1,c_final50_gold_flashlite31_V1,correct,yes,,Chang Hsuan Yang
+q42,V1,c_final50_gold_flashlite31_V1,correct,yes,,Chang Hsuan Yang
+q05,V1T,c_final50_gold_flashlite31_V1T,correct,yes,,Chang Hsuan Yang
+q07,V1T,c_final50_gold_flashlite31_V1T,correct,yes,,Chang Hsuan Yang
+q14,V1T,c_final50_gold_flashlite31_V1T,correct,yes,,Chang Hsuan Yang
+q15,V1T,c_final50_gold_flashlite31_V1T,partial,no,"Under the current rules (enrolled from SS 2026) usually 40 places per intake semester. The old 2019 rules said usually 20, at most 25.",Chang Hsuan Yang
+q16,V1T,c_final50_gold_flashlite31_V1T,correct,yes,,Chang Hsuan Yang
+q25,V1T,c_final50_gold_flashlite31_V1T,correct,yes,,Chang Hsuan Yang
+q31,V1T,c_final50_gold_flashlite31_V1T,correct,yes,,Chang Hsuan Yang
+q40,V1T,c_final50_gold_flashlite31_V1T,correct,yes,,Chang Hsuan Yang
+q43,V1T,c_final50_gold_flashlite31_V1T,correct,yes,,Chang Hsuan Yang
+q02,V2,c_final50_gold_flashlite31_V2,correct,yes,,Chang Hsuan Yang
+q03,V2,c_final50_gold_flashlite31_V2,correct,yes,,Chang Hsuan Yang
+q05,V2,c_final50_gold_flashlite31_V2,correct,yes,,Chang Hsuan Yang
+q13,V2,c_final50_gold_flashlite31_V2,correct,yes,,Chang Hsuan Yang
+q14,V2,c_final50_gold_flashlite31_V2,correct,yes,,Chang Hsuan Yang
+q16,V2,c_final50_gold_flashlite31_V2,correct,yes,,Chang Hsuan Yang
+q31,V2,c_final50_gold_flashlite31_V2,correct,yes,,Chang Hsuan Yang
+q32,V2,c_final50_gold_flashlite31_V2,correct,yes,,Chang Hsuan Yang
+q33,V2,c_final50_gold_flashlite31_V2,correct,yes,,Chang Hsuan Yang
+q38,V2,c_final50_gold_flashlite31_V2,correct,yes,,Chang Hsuan Yang
+q45,V2,c_final50_gold_flashlite31_V2,refused_ok,,,Chang Hsuan Yang
+q03,LC,e_final50_longcontext_flashlite31,correct,yes,,Chang Hsuan Yang
+q11,LC,e_final50_longcontext_flashlite31,correct,yes,,Chang Hsuan Yang
+q18,LC,e_final50_longcontext_flashlite31,correct,yes,,Chang Hsuan Yang
+q21,LC,e_final50_longcontext_flashlite31,correct,yes,,Chang Hsuan Yang
+q23,LC,e_final50_longcontext_flashlite31,correct,yes,,Chang Hsuan Yang
+q28,LC,e_final50_longcontext_flashlite31,correct,yes,,Chang Hsuan Yang
+q31,LC,e_final50_longcontext_flashlite31,correct,yes,,Chang Hsuan Yang
+q37,LC,e_final50_longcontext_flashlite31,correct,yes,,Chang Hsuan Yang
