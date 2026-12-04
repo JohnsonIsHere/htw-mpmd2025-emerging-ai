@@ -1,5 +1,5 @@
 exp,variant,mode,model,n,correct,partial,wrong,refused_ok,refused_wrong,accuracy,accuracy_ci95,hallucination_rate,hallucination_ci95,penalty_score,brier,eur_per_answer,eur_per_1000,median_latency_s,recall_at_5,recall_at_5_with_translations
-c_final50_closedbook_flashlite31_CB,CB,closed_book,gemini-3.1-flash-lite,50,18,7,24,1,0,0.36,0.24-0.50,0.84,0.71-0.92,-1.08,,0.000084,0.08,11.45,,
+c_final50_closedbook_flashlite31_CB,CB,closed_book,gemini-3.1-flash-lite,50,18,7,24,1,0,0.36,0.24-0.50,0.98,0.90-1.00,-1.08,,0.000084,0.08,11.45,,
 c_final50_gold_flashlite31_V1,V1,gold,gemini-3.1-flash-lite,50,38,1,1,10,0,0.76,0.63-0.86,0.04,0.01-0.13,0.7,,0.000596,0.60,2.62,,
 c_final50_gold_flashlite31_V1T,V1T,gold,gemini-3.1-flash-lite,50,39,0,1,10,0,0.78,0.65-0.87,0.02,0.00-0.10,0.72,0.025,0.000650,0.65,1.69,,
 c_final50_gold_flashlite31_V2,V2,gold,gemini-3.1-flash-lite,50,38,1,1,10,0,0.76,0.63-0.86,0.06,0.02-0.16,0.7,,0.000680,0.68,5.78,,
