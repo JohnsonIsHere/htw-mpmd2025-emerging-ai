@@ -82,3 +82,11 @@ One entry per working day. What I built, what I tried, what failed, and what I c
 
 **Next**
 - Support Role C & Role D with final retrieval-mode error analysis and populate Role B's section in the final report and presentation slides.
+
+---
+
+## 2026-12-04 — Phase 4: Blind Human Grading (Final 50)
+
+**What I did**
+- Synced `main` after PR #21 merge and verified all Role B artifacts (`runs/b_8pdf_*`, `AI_USE_LOG.md`, `SOURCES.md`).
+- Completed blind human grading of assigned 90-row batch (`eval/final50_grading/lakshya/label_sheet_filled.csv`) using `eval/LABELLING_GUIDE.md` (answer accuracy, refusal checks, and cited-page claim verification) to support Role D's gold-standard evaluation and AI-judge benchmark.
