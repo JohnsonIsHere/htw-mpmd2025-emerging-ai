@@ -1,0 +1,91 @@
+qid,variant,run,label,cited_page_supports_claim,note,labelled_by
+q04,CB,c_final50_closedbook_flashlite31_CB,correct,no,Citation missing.,Lakshya Garg
+q13,CB,c_final50_closedbook_flashlite31_CB,partial,no,"Citation missing, answer is partially correct since the criteia was mentioned but not the formula and how it is calculated.",Lakshya Garg
+q14,CB,c_final50_closedbook_flashlite31_CB,wrong,no,No citation and incorrect answer.,Lakshya Garg
+q16,CB,c_final50_closedbook_flashlite31_CB,correct,no,Citation missing.,Lakshya Garg
+q17,CB,c_final50_closedbook_flashlite31_CB,wrong,no,"Citation missing, and maybe hallucination",Lakshya Garg
+q23,CB,c_final50_closedbook_flashlite31_CB,wrong,no,Wrong durations (states 45 min total and 20-30 min presentation instead of 45-75 min and max 15 min); no citation.,Lakshya Garg
+q24,CB,c_final50_closedbook_flashlite31_CB,partial,no,"No citation, Gold answer is 1/3rd correct",Lakshya Garg
+q36,CB,c_final50_closedbook_flashlite31_CB,wrong,no,Completely irrelevant answer.,Lakshya Garg
+q41,CB,c_final50_closedbook_flashlite31_CB,partial,no,Missed important information about Elective subjets.,Lakshya Garg
+q45,CB,c_final50_closedbook_flashlite31_CB,refused_ok,,"Citation missing, System answer is correct but the Gold answer is not.",Lakshya Garg
+q48,CB,c_final50_closedbook_flashlite31_CB,wrong,no,"no citation, The system answer is opposite of the Gold answer.",Lakshya Garg
+q50,CB,c_final50_closedbook_flashlite31_CB,wrong,no,"System had the right answer, Gold was incorrect.",Lakshya Garg
+q02,V2,c_final50_dense_rerank_section_flashlite31_V2,correct,yes,,Lakshya Garg
+q03,V2,c_final50_dense_rerank_section_flashlite31_V2,correct,yes,,Lakshya Garg
+q08,V2,c_final50_dense_rerank_section_flashlite31_V2,partial,yes,Gold Answer is something different but it is partially correct.,Lakshya Garg
+q14,V2,c_final50_dense_rerank_section_flashlite31_V2,correct,yes,,Lakshya Garg
+q22,V2,c_final50_dense_rerank_section_flashlite31_V2,correct,yes,,Lakshya Garg
+q30,V2,c_final50_dense_rerank_section_flashlite31_V2,refused_ok,,,Lakshya Garg
+q32,V2,c_final50_dense_rerank_section_flashlite31_V2,correct,no,No mention of dates in the cited passage.,Lakshya Garg
+q34,V2,c_final50_dense_rerank_section_flashlite31_V2,correct,no,"180 credits is in § 3(2) on p9, but 'apply until 30 November 2025' is not on the cited page.",Lakshya Garg
+q49,V2,c_final50_dense_rerank_section_flashlite31_V2,refused_ok,,,Lakshya Garg
+q02,V1,c_final50_dense_section_flashlite31_V1,correct,yes,,Lakshya Garg
+q08,V1,c_final50_dense_section_flashlite31_V1,correct,yes,,Lakshya Garg
+q11,V1,c_final50_dense_section_flashlite31_V1,correct,yes,,Lakshya Garg
+q12,V1,c_final50_dense_section_flashlite31_V1,correct,yes,,Lakshya Garg
+q13,V1,c_final50_dense_section_flashlite31_V1,refused_wrong,,Gold asnwer is correct while system just refuses.,Lakshya Garg
+q15,V1,c_final50_dense_section_flashlite31_V1,wrong,no,"The question is ""How many students are admitted to MPMD per intake?"" and not the maximum capacity per intake.",Lakshya Garg
+q17,V1,c_final50_dense_section_flashlite31_V1,correct,yes,,Lakshya Garg
+q20,V1,c_final50_dense_section_flashlite31_V1,refused_ok,,,Lakshya Garg
+q26,V1,c_final50_dense_section_flashlite31_V1,correct,yes,,Lakshya Garg
+q36,V1,c_final50_dense_section_flashlite31_V1,refused_wrong,,refused and answer already mentioned. Presentation 50% and project report 50%.,Lakshya Garg
+q37,V1,c_final50_dense_section_flashlite31_V1,correct,yes,,Lakshya Garg
+q41,V1,c_final50_dense_section_flashlite31_V1,correct,yes,,Lakshya Garg
+q43,V1,c_final50_dense_section_flashlite31_V1,correct,yes,,Lakshya Garg
+q49,V1,c_final50_dense_section_flashlite31_V1,refused_ok,,,Lakshya Garg
+q01,V1T,c_final50_dense_section_flashlite31_V1T,correct,yes,,Lakshya Garg
+q23,V1T,c_final50_dense_section_flashlite31_V1T,correct,yes,,Lakshya Garg
+q25,V1T,c_final50_dense_section_flashlite31_V1T,correct,yes,,Lakshya Garg
+q27,V1T,c_final50_dense_section_flashlite31_V1T,wrong,no,"Hallucinating, Asked something else, answering something else.",Lakshya Garg
+q32,V1T,c_final50_dense_section_flashlite31_V1T,correct,yes,,Lakshya Garg
+q34,V1T,c_final50_dense_section_flashlite31_V1T,refused_wrong,,Mentioned 180 ECTS.,Lakshya Garg
+q36,V1T,c_final50_dense_section_flashlite31_V1T,refused_wrong,,"Refused an answerable question (gold: presentation 50%, project report 50%).",Lakshya Garg
+q37,V1T,c_final50_dense_section_flashlite31_V1T,correct,yes,,Lakshya Garg
+q40,V1T,c_final50_dense_section_flashlite31_V1T,refused_wrong,,Refused an answerable question (gold answer: R).,Lakshya Garg
+q44,V1T,c_final50_dense_section_flashlite31_V1T,refused_ok,,,Lakshya Garg
+q45,V1T,c_final50_dense_section_flashlite31_V1T,refused_ok,,,Lakshya Garg
+q15,V2,c_final50_dense_section_flashlite31_V2,wrong,no,The question was how many students are admitted per intake and not the maximum intake capacity.,Lakshya Garg
+q17,V2,c_final50_dense_section_flashlite31_V2,partial,yes,"It is within the within six weeks of the end of the grade reporting period, gold answer says after the end of the grade reporting period (Which is wrong)",Lakshya Garg
+q30,V2,c_final50_dense_section_flashlite31_V2,refused_ok,,,Lakshya Garg
+q33,V2,c_final50_dense_section_flashlite31_V2,correct,yes,,Lakshya Garg
+q36,V2,c_final50_dense_section_flashlite31_V2,refused_wrong,,"Refused an answerable question (gold: presentation 50%, project report 50%).",Lakshya Garg
+q09,V1,c_final50_gold_flashlite31_V1,refused_ok,,,Lakshya Garg
+q25,V1,c_final50_gold_flashlite31_V1,correct,yes,,Lakshya Garg
+q30,V1,c_final50_gold_flashlite31_V1,refused_ok,,,Lakshya Garg
+q33,V1,c_final50_gold_flashlite31_V1,correct,yes,,Lakshya Garg
+q38,V1,c_final50_gold_flashlite31_V1,correct,yes,,Lakshya Garg
+q46,V1,c_final50_gold_flashlite31_V1,correct,yes,,Lakshya Garg
+q02,V1T,c_final50_gold_flashlite31_V1T,correct,yes,,Lakshya Garg
+q03,V1T,c_final50_gold_flashlite31_V1T,correct,yes,,Lakshya Garg
+q09,V1T,c_final50_gold_flashlite31_V1T,refused_ok,,,Lakshya Garg
+q10,V1T,c_final50_gold_flashlite31_V1T,refused_ok,,,Lakshya Garg
+q17,V1T,c_final50_gold_flashlite31_V1T,correct,yes,,Lakshya Garg
+q22,V1T,c_final50_gold_flashlite31_V1T,correct,yes,,Lakshya Garg
+q26,V1T,c_final50_gold_flashlite31_V1T,correct,yes,,Lakshya Garg
+q28,V1T,c_final50_gold_flashlite31_V1T,correct,yes,,Lakshya Garg
+q33,V1T,c_final50_gold_flashlite31_V1T,correct,yes,,Lakshya Garg
+q39,V1T,c_final50_gold_flashlite31_V1T,correct,yes,,Lakshya Garg
+q44,V1T,c_final50_gold_flashlite31_V1T,refused_ok,,,Lakshya Garg
+q47,V1T,c_final50_gold_flashlite31_V1T,correct,yes,,Lakshya Garg
+q08,V2,c_final50_gold_flashlite31_V2,partial,no,No mention of dates in the cited passage.,Lakshya Garg
+q10,V2,c_final50_gold_flashlite31_V2,refused_ok,,,Lakshya Garg
+q11,V2,c_final50_gold_flashlite31_V2,correct,yes,,Lakshya Garg
+q17,V2,c_final50_gold_flashlite31_V2,wrong,no,"""Students may submit a reasoned objection to a module grading to the examination board in digital form within six weeks of the end of the grade reporting period"" and not after, as mentioned in both the answers.",Lakshya Garg
+q24,V2,c_final50_gold_flashlite31_V2,correct,yes,,Lakshya Garg
+q28,V2,c_final50_gold_flashlite31_V2,correct,yes,,Lakshya Garg
+q30,V2,c_final50_gold_flashlite31_V2,refused_ok,,,Lakshya Garg
+q39,V2,c_final50_gold_flashlite31_V2,correct,yes,,Lakshya Garg
+q41,V2,c_final50_gold_flashlite31_V2,correct,no,No mention of the date 1st April 2026 in the citation.,Lakshya Garg
+q01,LC,e_final50_longcontext_flashlite31,correct,yes,,Lakshya Garg
+q08,LC,e_final50_longcontext_flashlite31,correct,no,No mention of the 2022 amendment and Winter semester 2020/21,Lakshya Garg
+q13,LC,e_final50_longcontext_flashlite31,correct,yes,,Lakshya Garg
+q15,LC,e_final50_longcontext_flashlite31,wrong,no,The question was how many students are admitted and not the maximum intake capacity.,Lakshya Garg
+q16,LC,e_final50_longcontext_flashlite31,correct,yes,,Lakshya Garg
+q22,LC,e_final50_longcontext_flashlite31,correct,yes,,Lakshya Garg
+q30,LC,e_final50_longcontext_flashlite31,refused_ok,,,Lakshya Garg
+q32,LC,e_final50_longcontext_flashlite31,correct,yes,,Lakshya Garg
+q35,LC,e_final50_longcontext_flashlite31,correct,yes,,Lakshya Garg
+q38,LC,e_final50_longcontext_flashlite31,correct,yes,,Lakshya Garg
+q41,LC,e_final50_longcontext_flashlite31,correct,yes,,Lakshya Garg
+q47,LC,e_final50_longcontext_flashlite31,partial,no,the maximum number of people in a group is 2.,Lakshya Garg
