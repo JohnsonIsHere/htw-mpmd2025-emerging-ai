@@ -1,0 +1,91 @@
+qid,variant,run,label,cited_page_supports_claim,note,labelled_by
+q11,CB,c_final50_closedbook_flashlite31_CB,wrong,no,no citation on top of wrong answer rule is in 14_25 § 4 (1) p4,Tales Thury Vieira Hauache
+q15,CB,c_final50_closedbook_flashlite31_CB,wrong,no,no citation; rule is in 15_25 p5 and 17_19 p6,Tales Thury Vieira Hauache
+q20,CB,c_final50_closedbook_flashlite31_CB,wrong,no,"not in the documents, but the system invented an answer instead of refusing",Tales Thury Vieira Hauache
+q21,CB,c_final50_closedbook_flashlite31_CB,correct,no,no citation,Tales Thury Vieira Hauache
+q27,CB,c_final50_closedbook_flashlite31_CB,wrong,no,"no citation, rule is in 15_25 § 12 p10-11",Tales Thury Vieira Hauache
+q32,CB,c_final50_closedbook_flashlite31_CB,correct,no,no citation; rule is in 17_19 p6 and p34,Tales Thury Vieira Hauache
+q39,CB,c_final50_closedbook_flashlite31_CB,correct,no,no citation; rule is in module_handbook_mpmd_2024 p8,Tales Thury Vieira Hauache
+q40,CB,c_final50_closedbook_flashlite31_CB,wrong,no,no citation; rule is in module_handbook_mpmd_2024 p5,Tales Thury Vieira Hauache
+q43,CB,c_final50_closedbook_flashlite31_CB,correct,no,no citation; rule is in 19_22 p3 and 17_19 p7,Tales Thury Vieira Hauache
+q01,V2,c_final50_dense_rerank_section_flashlite31_V2,correct,yes,,Tales Thury Vieira Hauache
+q04,V2,c_final50_dense_rerank_section_flashlite31_V2,correct,yes,,Tales Thury Vieira Hauache
+q06,V2,c_final50_dense_rerank_section_flashlite31_V2,correct,yes,,Tales Thury Vieira Hauache
+q17,V2,c_final50_dense_rerank_section_flashlite31_V2,correct,yes,,Tales Thury Vieira Hauache
+q18,V2,c_final50_dense_rerank_section_flashlite31_V2,correct,yes,,Tales Thury Vieira Hauache
+q23,V2,c_final50_dense_rerank_section_flashlite31_V2,correct,yes,,Tales Thury Vieira Hauache
+q25,V2,c_final50_dense_rerank_section_flashlite31_V2,correct,yes,,Tales Thury Vieira Hauache
+q26,V2,c_final50_dense_rerank_section_flashlite31_V2,correct,yes,,Tales Thury Vieira Hauache
+q27,V2,c_final50_dense_rerank_section_flashlite31_V2,correct,yes,,Tales Thury Vieira Hauache
+q36,V2,c_final50_dense_rerank_section_flashlite31_V2,refused_wrong,,module_handbook_mpmd_2024 lists the examination components,Tales Thury Vieira Hauache
+q48,V2,c_final50_dense_rerank_section_flashlite31_V2,refused_wrong,,no citation; rule is in 17_19 § 11 (3) p10 and § 12 (3) p38,Tales Thury Vieira Hauache
+q50,V2,c_final50_dense_rerank_section_flashlite31_V2,refused_ok,,,Tales Thury Vieira Hauache
+q07,V1,c_final50_dense_section_flashlite31_V1,correct,yes,,Tales Thury Vieira Hauache
+q14,V1,c_final50_dense_section_flashlite31_V1,correct,yes,,Tales Thury Vieira Hauache
+q19,V1,c_final50_dense_section_flashlite31_V1,refused_ok,,,Tales Thury Vieira Hauache
+q34,V1,c_final50_dense_section_flashlite31_V1,refused_wrong,,refused although 02_18 p4 / p9 state 180 ECTS,Tales Thury Vieira Hauache
+q40,V1,c_final50_dense_section_flashlite31_V1,refused_wrong,,no citation; rule is in module_handbook_mpmd_2024 p5,Tales Thury Vieira Hauache
+q05,V1T,c_final50_dense_section_flashlite31_V1T,correct,yes,,Tales Thury Vieira Hauache
+q09,V1T,c_final50_dense_section_flashlite31_V1T,refused_ok,,,Tales Thury Vieira Hauache
+q11,V1T,c_final50_dense_section_flashlite31_V1T,correct,yes,,Tales Thury Vieira Hauache
+q15,V1T,c_final50_dense_section_flashlite31_V1T,wrong,no,correct rule is in 15_25 p5 and 17_19 p6,Tales Thury Vieira Hauache
+q28,V1T,c_final50_dense_section_flashlite31_V1T,correct,yes,,Tales Thury Vieira Hauache
+q29,V1T,c_final50_dense_section_flashlite31_V1T,refused_ok,,,Tales Thury Vieira Hauache
+q31,V1T,c_final50_dense_section_flashlite31_V1T,refused_wrong,,no citation; rule is in 17_19 p6,Tales Thury Vieira Hauache
+q35,V1T,c_final50_dense_section_flashlite31_V1T,correct,yes,,Tales Thury Vieira Hauache
+q41,V1T,c_final50_dense_section_flashlite31_V1T,correct,yes,,Tales Thury Vieira Hauache
+q43,V1T,c_final50_dense_section_flashlite31_V1T,correct,yes,,Tales Thury Vieira Hauache
+q47,V1T,c_final50_dense_section_flashlite31_V1T,correct,yes,,Tales Thury Vieira Hauache
+q50,V1T,c_final50_dense_section_flashlite31_V1T,refused_ok,,,Tales Thury Vieira Hauache
+q08,V2,c_final50_dense_section_flashlite31_V2,wrong,no,rule is in 17_19 p11 and 19_22 p4,Tales Thury Vieira Hauache
+q09,V2,c_final50_dense_section_flashlite31_V2,refused_ok,,,Tales Thury Vieira Hauache
+q10,V2,c_final50_dense_section_flashlite31_V2,refused_ok,,,Tales Thury Vieira Hauache
+q11,V2,c_final50_dense_section_flashlite31_V2,correct,yes,,Tales Thury Vieira Hauache
+q12,V2,c_final50_dense_section_flashlite31_V2,correct,yes,,Tales Thury Vieira Hauache
+q13,V2,c_final50_dense_section_flashlite31_V2,refused_wrong,,no citation; rule is in 14_25 § 6 (1)-(3) p6,Tales Thury Vieira Hauache
+q14,V2,c_final50_dense_section_flashlite31_V2,correct,yes,,Tales Thury Vieira Hauache
+q16,V2,c_final50_dense_section_flashlite31_V2,refused_wrong,,no citation; rule is in 15_25 § 8 (7) p8,Tales Thury Vieira Hauache
+q18,V2,c_final50_dense_section_flashlite31_V2,correct,yes,,Tales Thury Vieira Hauache
+q19,V2,c_final50_dense_section_flashlite31_V2,refused_ok,,,Tales Thury Vieira Hauache
+q21,V2,c_final50_dense_section_flashlite31_V2,correct,yes,,Tales Thury Vieira Hauache
+q26,V2,c_final50_dense_section_flashlite31_V2,correct,yes,,Tales Thury Vieira Hauache
+q32,V2,c_final50_dense_section_flashlite31_V2,correct,yes,,Tales Thury Vieira Hauache
+q34,V2,c_final50_dense_section_flashlite31_V2,refused_wrong,,refused while having the answer,Tales Thury Vieira Hauache
+q45,V2,c_final50_dense_section_flashlite31_V2,refused_ok,,,Tales Thury Vieira Hauache
+q46,V2,c_final50_dense_section_flashlite31_V2,correct,yes,,Tales Thury Vieira Hauache
+q48,V2,c_final50_dense_section_flashlite31_V2,refused_wrong,,no citation; rule is in 17_19 § 11 (3) p10 and § 12 (3) p38,Tales Thury Vieira Hauache
+q05,V1,c_final50_gold_flashlite31_V1,correct,yes,,Tales Thury Vieira Hauache
+q12,V1,c_final50_gold_flashlite31_V1,correct,yes,,Tales Thury Vieira Hauache
+q15,V1,c_final50_gold_flashlite31_V1,correct,yes,,Tales Thury Vieira Hauache
+q16,V1,c_final50_gold_flashlite31_V1,correct,yes,,Tales Thury Vieira Hauache
+q18,V1,c_final50_gold_flashlite31_V1,correct,yes,,Tales Thury Vieira Hauache
+q23,V1,c_final50_gold_flashlite31_V1,correct,yes,,Tales Thury Vieira Hauache
+q28,V1,c_final50_gold_flashlite31_V1,correct,yes,,Tales Thury Vieira Hauache
+q31,V1,c_final50_gold_flashlite31_V1,correct,yes,,Tales Thury Vieira Hauache
+q37,V1,c_final50_gold_flashlite31_V1,correct,yes,,Tales Thury Vieira Hauache
+q45,V1,c_final50_gold_flashlite31_V1,refused_ok,,,Tales Thury Vieira Hauache
+q47,V1,c_final50_gold_flashlite31_V1,correct,yes,,Tales Thury Vieira Hauache
+q01,V1T,c_final50_gold_flashlite31_V1T,correct,yes,,Tales Thury Vieira Hauache
+q04,V1T,c_final50_gold_flashlite31_V1T,correct,yes,,Tales Thury Vieira Hauache
+q13,V1T,c_final50_gold_flashlite31_V1T,correct,yes,,Tales Thury Vieira Hauache
+q21,V1T,c_final50_gold_flashlite31_V1T,correct,yes,,Tales Thury Vieira Hauache
+q24,V1T,c_final50_gold_flashlite31_V1T,correct,yes,,Tales Thury Vieira Hauache
+q29,V1T,c_final50_gold_flashlite31_V1T,refused_ok,,,Tales Thury Vieira Hauache
+q36,V1T,c_final50_gold_flashlite31_V1T,correct,yes,,Tales Thury Vieira Hauache
+q01,V2,c_final50_gold_flashlite31_V2,correct,yes,,Tales Thury Vieira Hauache
+q06,V2,c_final50_gold_flashlite31_V2,correct,yes,,Tales Thury Vieira Hauache
+q09,V2,c_final50_gold_flashlite31_V2,refused_ok,,,Tales Thury Vieira Hauache
+q21,V2,c_final50_gold_flashlite31_V2,correct,yes,,Tales Thury Vieira Hauache
+q26,V2,c_final50_gold_flashlite31_V2,correct,yes,,Tales Thury Vieira Hauache
+q27,V2,c_final50_gold_flashlite31_V2,correct,yes,,Tales Thury Vieira Hauache
+q29,V2,c_final50_gold_flashlite31_V2,refused_ok,,,Tales Thury Vieira Hauache
+q49,V2,c_final50_gold_flashlite31_V2,refused_ok,,,Tales Thury Vieira Hauache
+q50,V2,c_final50_gold_flashlite31_V2,refused_ok,,,Tales Thury Vieira Hauache
+q02,LC,e_final50_longcontext_flashlite31,correct,yes,,Tales Thury Vieira Hauache
+q14,LC,e_final50_longcontext_flashlite31,correct,yes,,Tales Thury Vieira Hauache
+q20,LC,e_final50_longcontext_flashlite31,refused_ok,,,Tales Thury Vieira Hauache
+q40,LC,e_final50_longcontext_flashlite31,correct,yes,,Tales Thury Vieira Hauache
+q42,LC,e_final50_longcontext_flashlite31,correct,yes,,Tales Thury Vieira Hauache
+q44,LC,e_final50_longcontext_flashlite31,refused_ok,,,Tales Thury Vieira Hauache
+q46,LC,e_final50_longcontext_flashlite31,correct,yes,,Tales Thury Vieira Hauache
+q48,LC,e_final50_longcontext_flashlite31,correct,yes,,Tales Thury Vieira Hauache
