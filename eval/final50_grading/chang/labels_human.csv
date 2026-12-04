@@ -1,14 +1,14 @@
 qid,variant,run,label,cited_page_supports_claim,note,labelled_by
-q03,CB,c_final50_closedbook_flashlite31_CB,correct,yes,,Chang Hsuan Yang
-q05,CB,c_final50_closedbook_flashlite31_CB,correct,yes,,Chang Hsuan Yang
+q03,CB,c_final50_closedbook_flashlite31_CB,correct,no,"closed-book, no citation",Chang Hsuan Yang
+q05,CB,c_final50_closedbook_flashlite31_CB,correct,no,"closed-book, no citation",Chang Hsuan Yang
 q07,CB,c_final50_closedbook_flashlite31_CB,wrong,no,"It didn't mention that you have to repeat ""within three semesters"" after first registering for the module. It only tells you to repeat a failed module examination at the latest by the end of the second semester following the original attempt.",Chang Hsuan Yang
-q08,CB,c_final50_closedbook_flashlite31_CB,correct,yes,,Chang Hsuan Yang
-q12,CB,c_final50_closedbook_flashlite31_CB,correct,yes,,Chang Hsuan Yang
-q22,CB,c_final50_closedbook_flashlite31_CB,correct,yes,,Chang Hsuan Yang
+q08,CB,c_final50_closedbook_flashlite31_CB,correct,no,"closed-book, no citation",Chang Hsuan Yang
+q12,CB,c_final50_closedbook_flashlite31_CB,correct,no,"closed-book, no citation",Chang Hsuan Yang
+q22,CB,c_final50_closedbook_flashlite31_CB,correct,no,"closed-book, no citation",Chang Hsuan Yang
 q35,CB,c_final50_closedbook_flashlite31_CB,partial,no,"It only mentioned the written exam, there's akso teamwork assignment and particpation.",Chang Hsuan Yang
-q38,CB,c_final50_closedbook_flashlite31_CB,correct,yes,,Chang Hsuan Yang
-q42,CB,c_final50_closedbook_flashlite31_CB,correct,yes,,Chang Hsuan Yang
-q46,CB,c_final50_closedbook_flashlite31_CB,wrong,yes,"It's 27 hours, though rest of the text support the claim.",Chang Hsuan Yang
+q38,CB,c_final50_closedbook_flashlite31_CB,correct,no,"closed-book, no citation",Chang Hsuan Yang
+q42,CB,c_final50_closedbook_flashlite31_CB,correct,no,"closed-book, no citation",Chang Hsuan Yang
+q46,CB,c_final50_closedbook_flashlite31_CB,wrong,no,"It's 27 hours, though rest of the text support the claim.",Chang Hsuan Yang
 q10,V2,c_final50_dense_rerank_section_flashlite31_V2,refused_ok,,,Chang Hsuan Yang
 q12,V2,c_final50_dense_rerank_section_flashlite31_V2,correct,yes,,Chang Hsuan Yang
 q19,V2,c_final50_dense_rerank_section_flashlite31_V2,refused_ok,,,Chang Hsuan Yang

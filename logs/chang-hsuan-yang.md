@@ -391,7 +391,7 @@ Then ran `dense_rerank` **once** on the frozen 50 (`runs/b_dense_rerank_bgem3_se
 
 | Run | correct | partial | wrong | refused_ok | refused_wrong | Accuracy (95 %) | Hallucination (95 %) | Penalty / q |
 |---|---|---|---|---|---|---|---|---|
-| CB (no passages) | 18 | 7 | 24 | 1 | 0 | 36 % [24–50] | 84 % [71–92] | −1.08 |
+| CB (no passages) | 18 | 7 | 24 | 1 | 0 | 36 % [24–50] | 98 % [90–100] | −1.08 |
 | V1 gold | 38 | 1 | 1 | 10 | 0 | 76 % [63–86] | 4 % [1–13] | +0.70 |
 | V1T gold | 39 | 0 | 1 | 10 | 0 | 78 % [65–87] | 2 % [0–10] | +0.72 |
 | V2 gold | 38 | 1 | 1 | 10 | 0 | 76 % [63–86] | 6 % [2–16] | +0.70 |
@@ -405,12 +405,14 @@ Paired McNemar (exact, two-sided; four comparisons chosen by me, eight tests in 
 
 | A vs B | Correct (A vs B, only A / only B) | p | Hallucination (A vs B, only A / only B) | p |
 |---|---|---|---|---|
-| V2 dense_rerank vs CB | 33 vs 18 (18 / 3) | 0.0015 | 4 vs 42 (0 / 38) | < 0.0001 |
+| V2 dense_rerank vs CB | 33 vs 18 (18 / 3) | 0.0015 | 4 vs 49 (0 / 45) | < 0.0001 |
 | V2 dense_rerank vs V2 dense | 33 vs 27 (9 / 3) | 0.146 | 4 vs 2 (4 / 2) | 0.688 |
 | V2 dense_rerank vs LC | 33 vs 37 (3 / 7) | 0.344 | 4 vs 4 (3 / 3) | 1.000 |
 | V2 gold vs V2 dense_rerank | 38 vs 33 (6 / 1) | 0.125 | 3 vs 4 (3 / 4) | 1.000 |
 
-- Grounding is the only clear effect: against closed-book, V2 dense_rerank doubles the correct answers and removes 38 of 42 hallucinations; CB answers every no-answer question (9 of 10 `wrong`).
+- Grounding is the only clear effect: against closed-book, V2 dense_rerank doubles the correct answers and removes 45 of 49 hallucinations; CB answers every no-answer question (9 of 10 `wrong`).
+- CB has two different numbers; report both. **Factually wrong: 24/50 (48 %)**, label `wrong`. **Ungrounded (hallucination by our definition): 49/50 (98 %)**, because CB cites nothing and the guide's step 3 says "cites nothing → `no`"; only the one `refused_ok` is not counted. So CB's 98 % is mostly "no source", not "false": of the 49, 18 are `correct` and 7 `partial` in content.
+- *Fix after the merge (PR #30):* I had marked support `yes` on 8 of my 10 CB rows (i001, i002, i025, i032, i033, i042, i055, i056: the claims were true, but nothing was cited). The other four graders had `no` on all 39 of their non-refused CB rows. Changed only the support column on those 8 rows to `no` (note "closed-book, no citation" where the note was empty; labels unchanged), re-ran `labels.py collect` and `scripts/final50_report.py`. CB hallucination 42 → 49; nothing else changed. The identical-answer consistency check could not catch this, because CB answers never match another run's answer. I found it in my own audit of the support column per grader and run: on CB I was the only lenient grader of five.
 - Reranking, long context and gold passages are all within noise of V2 dense_rerank at n = 50. Direction: dense_rerank recovers answers that plain dense refused (refused_wrong 10 → 3), LC and gold are 4–5 correct answers ahead.
 - All runs with passages refuse all 10 no-answer questions (`refused_ok` 10/10).
 
