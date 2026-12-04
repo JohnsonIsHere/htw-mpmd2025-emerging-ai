@@ -1,0 +1,51 @@
+qid,variant,label,cited_page_supports_claim,note,labelled_by
+q01,V2,correct,yes,,Tales Thury Vieira Hauache
+q02,V2,correct,yes,,Lakshya Garg
+q03,V2,correct,yes,,Lakshya Garg
+q04,V2,correct,yes,,Tales Thury Vieira Hauache
+q05,V2,correct,yes,,Sujay Suhas Gaikwad
+q06,V2,correct,yes,,Tales Thury Vieira Hauache
+q07,V2,wrong,yes,Fails to answer the asked deadline: the applicable MPMD rule requires repeating the failed module exam within three semesters after first registering for the module. Instead gives general RStPO examination scheduling and attempt limits.,Sujay Suhas Gaikwad
+q08,V2,partial,yes,Gold Answer is something different but it is partially correct.,Lakshya Garg
+q09,V2,refused_ok,,,Sujay Suhas Gaikwad
+q10,V2,refused_ok,,,Chang Hsuan Yang
+q11,V2,correct,yes,,Angela Salapa
+q12,V2,correct,yes,,Chang Hsuan Yang
+q13,V2,correct,yes,,Angela Salapa
+q14,V2,correct,yes,,Lakshya Garg
+q15,V2,correct,yes,,Angela Salapa
+q16,V2,correct,yes,,Angela Salapa
+q17,V2,correct,yes,,Tales Thury Vieira Hauache
+q18,V2,correct,yes,,Tales Thury Vieira Hauache
+q19,V2,refused_ok,,,Chang Hsuan Yang
+q20,V2,refused_ok,,,Chang Hsuan Yang
+q21,V2,partial,yes,"omits the key provision explaining that the Examination Board may permit an alternative comparable examination format and, in exceptional cases, a different examination date.",Sujay Suhas Gaikwad
+q22,V2,correct,yes,,Lakshya Garg
+q23,V2,correct,yes,,Tales Thury Vieira Hauache
+q24,V2,correct,yes,,Sujay Suhas Gaikwad
+q25,V2,correct,yes,,Tales Thury Vieira Hauache
+q26,V2,correct,yes,,Tales Thury Vieira Hauache
+q27,V2,correct,yes,,Tales Thury Vieira Hauache
+q28,V2,correct,yes,,Chang Hsuan Yang
+q29,V2,refused_ok,,,Sujay Suhas Gaikwad
+q30,V2,refused_ok,,,Lakshya Garg
+q31,V2,refused_wrong,,Refuses a simple answer despite the programme duration and total credits being specified in the programme documents,Sujay Suhas Gaikwad
+q32,V2,correct,no,No mention of dates in the cited passage.,Lakshya Garg
+q33,V2,correct,yes,,Sujay Suhas Gaikwad
+q34,V2,correct,no,"180 credits is in § 3(2) on p9, but 'apply until 30 November 2025' is not on the cited page.",Lakshya Garg
+q35,V2,wrong,no,Cited text included the answer but system did respond to the question correctly,Angela Salapa
+q36,V2,refused_wrong,,module_handbook_mpmd_2024 lists the examination components,Tales Thury Vieira Hauache
+q37,V2,correct,yes,,Angela Salapa
+q38,V2,correct,yes,,Sujay Suhas Gaikwad
+q39,V2,correct,yes,,Chang Hsuan Yang
+q40,V2,correct,yes,,Chang Hsuan Yang
+q41,V2,correct,yes,,Angela Salapa
+q42,V2,correct,yes,,Sujay Suhas Gaikwad
+q43,V2,correct,yes,,Chang Hsuan Yang
+q44,V2,refused_ok,,,Chang Hsuan Yang
+q45,V2,refused_ok,,,Chang Hsuan Yang
+q46,V2,correct,yes,,Angela Salapa
+q47,V2,correct,yes,,Chang Hsuan Yang
+q48,V2,refused_wrong,,no citation; rule is in 17_19 § 11 (3) p10 and § 12 (3) p38,Tales Thury Vieira Hauache
+q49,V2,refused_ok,,,Lakshya Garg
+q50,V2,refused_ok,,,Tales Thury Vieira Hauache

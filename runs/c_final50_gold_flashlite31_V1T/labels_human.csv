@@ -1,0 +1,51 @@
+qid,variant,label,cited_page_supports_claim,note,labelled_by
+q01,V1T,correct,yes,,Tales Thury Vieira Hauache
+q02,V1T,correct,yes,,Lakshya Garg
+q03,V1T,correct,yes,,Lakshya Garg
+q04,V1T,correct,yes,,Tales Thury Vieira Hauache
+q05,V1T,correct,yes,,Chang Hsuan Yang
+q06,V1T,correct,yes,,Sujay Suhas Gaikwad
+q07,V1T,correct,yes,,Chang Hsuan Yang
+q08,V1T,correct,yes,,Angela Salapa
+q09,V1T,refused_ok,,,Lakshya Garg
+q10,V1T,refused_ok,,,Lakshya Garg
+q11,V1T,correct,yes,,Angela Salapa
+q12,V1T,correct,yes,,Sujay Suhas Gaikwad
+q13,V1T,correct,yes,,Tales Thury Vieira Hauache
+q14,V1T,correct,yes,,Chang Hsuan Yang
+q15,V1T,correct,yes,"Under the current rules (enrolled from SS 2026) usually 40 places per intake semester. The old 2019 rules said usually 20, at most 25.",Chang Hsuan Yang
+q16,V1T,correct,yes,,Chang Hsuan Yang
+q17,V1T,correct,yes,,Lakshya Garg
+q18,V1T,correct,yes,,Angela Salapa
+q19,V1T,refused_ok,,,Angela Salapa
+q20,V1T,refused_ok,,,Angela Salapa
+q21,V1T,correct,yes,,Tales Thury Vieira Hauache
+q22,V1T,correct,yes,,Lakshya Garg
+q23,V1T,correct,yes,,Sujay Suhas Gaikwad
+q24,V1T,correct,yes,,Tales Thury Vieira Hauache
+q25,V1T,correct,yes,,Chang Hsuan Yang
+q26,V1T,correct,yes,,Lakshya Garg
+q27,V1T,correct,yes,,Angela Salapa
+q28,V1T,correct,yes,,Lakshya Garg
+q29,V1T,refused_ok,,,Tales Thury Vieira Hauache
+q30,V1T,refused_ok,,,Sujay Suhas Gaikwad
+q31,V1T,correct,yes,,Chang Hsuan Yang
+q32,V1T,correct,yes,,Sujay Suhas Gaikwad
+q33,V1T,correct,yes,,Lakshya Garg
+q34,V1T,correct,yes,,Angela Salapa
+q35,V1T,correct,yes,,Angela Salapa
+q36,V1T,correct,yes,,Tales Thury Vieira Hauache
+q37,V1T,correct,yes,,Sujay Suhas Gaikwad
+q38,V1T,correct,yes,,Angela Salapa
+q39,V1T,correct,yes,,Lakshya Garg
+q40,V1T,correct,yes,,Chang Hsuan Yang
+q41,V1T,wrong,no,Contradicts the explicit exception for elective modules. Re-registration automatically registers students only for compulsory modules and their examinations; elective modules must be selected separately before the programme administration's deadline. The cited text does not support automatic registration for all examinations.,Sujay Suhas Gaikwad
+q42,V1T,correct,yes,,Angela Salapa
+q43,V1T,correct,yes,,Chang Hsuan Yang
+q44,V1T,refused_ok,,,Lakshya Garg
+q45,V1T,refused_ok,,,Angela Salapa
+q46,V1T,correct,yes,,Sujay Suhas Gaikwad
+q47,V1T,correct,yes,,Lakshya Garg
+q48,V1T,correct,yes,,Angela Salapa
+q49,V1T,refused_ok,,,Angela Salapa
+q50,V1T,refused_ok,,,Sujay Suhas Gaikwad

@@ -1,0 +1,9 @@
+A,B,metric,A_total,B_total,only_A,only_B,p_exact
+V2 dense_rerank,CB (no passages),correct,33,18,18,3,0.0015
+V2 dense_rerank,CB (no passages),hallucination,4,42,0,38,0.0
+V2 dense_rerank,V2 dense,correct,33,27,9,3,0.146
+V2 dense_rerank,V2 dense,hallucination,4,2,4,2,0.6875
+V2 dense_rerank,LC (all pages),correct,33,37,3,7,0.3438
+V2 dense_rerank,LC (all pages),hallucination,4,4,3,3,1.0
+V2 gold,V2 dense_rerank,correct,38,33,6,1,0.125
+V2 gold,V2 dense_rerank,hallucination,3,4,3,4,1.0

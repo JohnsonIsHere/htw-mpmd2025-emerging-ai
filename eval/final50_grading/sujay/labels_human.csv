@@ -1,0 +1,91 @@
+qid,variant,run,label,cited_page_supports_claim,note,labelled_by
+q01,CB,c_final50_closedbook_flashlite31_CB,partial,no,Omits the exception allowing a final further attempt after three failures if the student attends study counselling; the exmatriculation claim is unsupported. No citation provided.,Sujay Suhas Gaikwad
+q02,CB,c_final50_closedbook_flashlite31_CB,partial,no,Omits the specific rule that a missed written examination is not counted as an attempt; introduces an unsupported three-day medical certificate requirement. No citation provided,Sujay Suhas Gaikwad
+q06,CB,c_final50_closedbook_flashlite31_CB,wrong,no,Wrong credit requirement: states 60 ECTS instead of 90 ECTS. Omits the four-week registration deadline and the exception allowing admission with up to 10 credits outstanding. No citation provided,Sujay Suhas Gaikwad
+q10,CB,c_final50_closedbook_flashlite31_CB,wrong,no,"other: Invents a specific chair name (Prof. Dr. Tilo Wendler) that is not provided in the documents. The question is unanswerable from the available sources, and the answer gives an unsupported concrete fact and website pointer.",Sujay Suhas Gaikwad
+q25,CB,c_final50_closedbook_flashlite31_CB,wrong,no,Incorrect threshold: claims a grade of 1.0 is required instead of an unrounded overall grade below 1.3. Adds an unsupported reference to specific SPO regulations. No citation provided.,Sujay Suhas Gaikwad
+q29,CB,c_final50_closedbook_flashlite31_CB,wrong,no,Invents an unsupported typical length of 60–100 pages and an unsupported requirement to agree on the length with supervisors. The documents do not specify a page or word count. No citation provided.,Sujay Suhas Gaikwad
+q33,CB,c_final50_closedbook_flashlite31_CB,wrong,no,Contradicts the gold answer: late applications may be considered if places remain after the regular admission procedure. Incorrectly claims late applications cannot be considered and adds an unsupported uni-assist requirement. No citation provided.,Sujay Suhas Gaikwad
+q34,CB,c_final50_closedbook_flashlite31_CB,correct,no,"No citation provided. The answer matches the gold answer, but no cited source is available to verify the claim.",Sujay Suhas Gaikwad
+q37,CB,c_final50_closedbook_flashlite31_CB,wrong,no,wrong deadline: states six weeks instead of three weeks after the end of the first or second examination period. Adds an unsupported eight-week grading period for final theses. No citation provided.,Sujay Suhas Gaikwad
+q47,CB,c_final50_closedbook_flashlite31_CB,partial,no,Omits two key conditions: examiner agreement and topic suitability. Adds unsupported claims about general RSPO rules and individual thesis requirements. No citation provided.,Sujay Suhas Gaikwad
+q05,V2,c_final50_dense_rerank_section_flashlite31_V2,correct,yes,,Sujay Suhas Gaikwad
+q07,V2,c_final50_dense_rerank_section_flashlite31_V2,wrong,yes,Fails to answer the asked deadline: the applicable MPMD rule requires repeating the failed module exam within three semesters after first registering for the module. Instead gives general RStPO examination scheduling and attempt limits.,Sujay Suhas Gaikwad
+q09,V2,c_final50_dense_rerank_section_flashlite31_V2,refused_ok,,,Sujay Suhas Gaikwad
+q21,V2,c_final50_dense_rerank_section_flashlite31_V2,partial,yes,"omits the key provision explaining that the Examination Board may permit an alternative comparable examination format and, in exceptional cases, a different examination date.",Sujay Suhas Gaikwad
+q24,V2,c_final50_dense_rerank_section_flashlite31_V2,correct,yes,,Sujay Suhas Gaikwad
+q29,V2,c_final50_dense_rerank_section_flashlite31_V2,refused_ok,,,Sujay Suhas Gaikwad
+q31,V2,c_final50_dense_rerank_section_flashlite31_V2,refused_wrong,,Refuses a simple answer despite the programme duration and total credits being specified in the programme documents,Sujay Suhas Gaikwad
+q33,V2,c_final50_dense_rerank_section_flashlite31_V2,correct,yes,,Sujay Suhas Gaikwad
+q38,V2,c_final50_dense_rerank_section_flashlite31_V2,correct,yes,,Sujay Suhas Gaikwad
+q42,V2,c_final50_dense_rerank_section_flashlite31_V2,correct,yes,,Sujay Suhas Gaikwad
+q09,V1,c_final50_dense_section_flashlite31_V1,refused_ok,,,Sujay Suhas Gaikwad
+q18,V1,c_final50_dense_section_flashlite31_V1,correct,yes,,Sujay Suhas Gaikwad
+q27,V1,c_final50_dense_section_flashlite31_V1,partial,yes,"Gives the correct weighting (60% modules, 30% Master's thesis, 10% colloquium), but omits which specific modules count towards X1 and their ECTS weightings.",Sujay Suhas Gaikwad
+q29,V1,c_final50_dense_section_flashlite31_V1,refused_ok,,,Sujay Suhas Gaikwad
+q35,V1,c_final50_dense_section_flashlite31_V1,correct,yes,,Sujay Suhas Gaikwad
+q38,V1,c_final50_dense_section_flashlite31_V1,refused_wrong,,Refuses an answerable question. The required Moodle exercises and quizzes must be successfully completed before the examination.,Sujay Suhas Gaikwad
+q39,V1,c_final50_dense_section_flashlite31_V1,correct,yes,,Sujay Suhas Gaikwad
+q03,V1T,c_final50_dense_section_flashlite31_V1T,correct,yes,,Sujay Suhas Gaikwad
+q12,V1T,c_final50_dense_section_flashlite31_V1T,correct,yes,,Sujay Suhas Gaikwad
+q16,V1T,c_final50_dense_section_flashlite31_V1T,refused_wrong,,retrieval miss: The answer refuses despite the information being available in § 8 (7). The withdrawal deadline is within the first 14 days of each semester (Belegrücktritt).,Sujay Suhas Gaikwad
+q17,V1T,c_final50_dense_section_flashlite31_V1T,correct,yes,,Sujay Suhas Gaikwad
+q42,V1T,c_final50_dense_section_flashlite31_V1T,refused_wrong,,Refuses a simple question despite the applicable rule being answerable from the regulations.,Sujay Suhas Gaikwad
+q46,V1T,c_final50_dense_section_flashlite31_V1T,correct,yes,,Sujay Suhas Gaikwad
+q48,V1T,c_final50_dense_section_flashlite31_V1T,refused_wrong,,Refuses an answerable question despite the applicable October 2025 cohort rule specifying that the module grade is excluded from the overall degree grade.,Sujay Suhas Gaikwad
+q03,V2,c_final50_dense_section_flashlite31_V2,correct,yes,,Sujay Suhas Gaikwad
+q05,V2,c_final50_dense_section_flashlite31_V2,correct,yes,,Sujay Suhas Gaikwad
+q06,V2,c_final50_dense_section_flashlite31_V2,correct,yes,,Sujay Suhas Gaikwad
+q20,V2,c_final50_dense_section_flashlite31_V2,refused_ok,,,Sujay Suhas Gaikwad
+q23,V2,c_final50_dense_section_flashlite31_V2,correct,yes,,Sujay Suhas Gaikwad
+q35,V2,c_final50_dense_section_flashlite31_V2,correct,yes,,Sujay Suhas Gaikwad
+q37,V2,c_final50_dense_section_flashlite31_V2,correct,yes,,Sujay Suhas Gaikwad
+q40,V2,c_final50_dense_section_flashlite31_V2,refused_wrong,,Refuses an answerable question. The gold answer identifies R as the programming language introduced in Foundations of Data Analytics.,Sujay Suhas Gaikwad
+q01,V1,c_final50_gold_flashlite31_V1,correct,yes,,Sujay Suhas Gaikwad
+q03,V1,c_final50_gold_flashlite31_V1,correct,yes,,Sujay Suhas Gaikwad
+q06,V1,c_final50_gold_flashlite31_V1,correct,yes,,Sujay Suhas Gaikwad
+q07,V1,c_final50_gold_flashlite31_V1,correct,yes,,Sujay Suhas Gaikwad
+q10,V1,c_final50_gold_flashlite31_V1,refused_ok,,,Sujay Suhas Gaikwad
+q11,V1,c_final50_gold_flashlite31_V1,correct,yes,,Sujay Suhas Gaikwad
+q21,V1,c_final50_gold_flashlite31_V1,correct,yes,,Sujay Suhas Gaikwad
+q22,V1,c_final50_gold_flashlite31_V1,correct,yes,,Sujay Suhas Gaikwad
+q24,V1,c_final50_gold_flashlite31_V1,correct,yes,,Sujay Suhas Gaikwad
+q26,V1,c_final50_gold_flashlite31_V1,correct,yes,,Sujay Suhas Gaikwad
+q27,V1,c_final50_gold_flashlite31_V1,correct,yes,,Sujay Suhas Gaikwad
+q34,V1,c_final50_gold_flashlite31_V1,correct,yes,,Sujay Suhas Gaikwad
+q35,V1,c_final50_gold_flashlite31_V1,correct,yes,,Sujay Suhas Gaikwad
+q36,V1,c_final50_gold_flashlite31_V1,correct,yes,,Sujay Suhas Gaikwad
+q41,V1,c_final50_gold_flashlite31_V1,wrong,no,"Contradictory answer: initially claims automatic registration for all module examinations, but the applicable rule only automatically registers compulsory modules. Elective modules must be selected separately before the programme administration's deadline.",Sujay Suhas Gaikwad
+q44,V1,c_final50_gold_flashlite31_V1,refused_ok,,,Sujay Suhas Gaikwad
+q49,V1,c_final50_gold_flashlite31_V1,refused_ok,,,Sujay Suhas Gaikwad
+q50,V1,c_final50_gold_flashlite31_V1,refused_ok,,,Sujay Suhas Gaikwad
+q06,V1T,c_final50_gold_flashlite31_V1T,correct,yes,,Sujay Suhas Gaikwad
+q12,V1T,c_final50_gold_flashlite31_V1T,correct,yes,,Sujay Suhas Gaikwad
+q23,V1T,c_final50_gold_flashlite31_V1T,correct,yes,,Sujay Suhas Gaikwad
+q30,V1T,c_final50_gold_flashlite31_V1T,refused_ok,,,Sujay Suhas Gaikwad
+q32,V1T,c_final50_gold_flashlite31_V1T,correct,yes,,Sujay Suhas Gaikwad
+q37,V1T,c_final50_gold_flashlite31_V1T,correct,yes,,Sujay Suhas Gaikwad
+q41,V1T,c_final50_gold_flashlite31_V1T,wrong,no,Contradicts the explicit exception for elective modules. Re-registration automatically registers students only for compulsory modules and their examinations; elective modules must be selected separately before the programme administration's deadline. The cited text does not support automatic registration for all examinations.,Sujay Suhas Gaikwad
+q46,V1T,c_final50_gold_flashlite31_V1T,correct,yes,,Sujay Suhas Gaikwad
+q50,V1T,c_final50_gold_flashlite31_V1T,refused_ok,,,Sujay Suhas Gaikwad
+q12,V2,c_final50_gold_flashlite31_V2,correct,yes,,Sujay Suhas Gaikwad
+q19,V2,c_final50_gold_flashlite31_V2,refused_ok,,,Sujay Suhas Gaikwad
+q20,V2,c_final50_gold_flashlite31_V2,refused_ok,,,Sujay Suhas Gaikwad
+q22,V2,c_final50_gold_flashlite31_V2,correct,yes,,Sujay Suhas Gaikwad
+q34,V2,c_final50_gold_flashlite31_V2,correct,yes,,Sujay Suhas Gaikwad
+q37,V2,c_final50_gold_flashlite31_V2,correct,yes,,Sujay Suhas Gaikwad
+q42,V2,c_final50_gold_flashlite31_V2,correct,yes,,Sujay Suhas Gaikwad
+q46,V2,c_final50_gold_flashlite31_V2,correct,yes,,Sujay Suhas Gaikwad
+q47,V2,c_final50_gold_flashlite31_V2,correct,yes,,Sujay Suhas Gaikwad
+q09,LC,e_final50_longcontext_flashlite31,refused_ok,,,Sujay Suhas Gaikwad
+q10,LC,e_final50_longcontext_flashlite31,refused_ok,,,Sujay Suhas Gaikwad
+q12,LC,e_final50_longcontext_flashlite31,correct,yes,,Sujay Suhas Gaikwad
+q19,LC,e_final50_longcontext_flashlite31,refused_ok,,,Sujay Suhas Gaikwad
+q24,LC,e_final50_longcontext_flashlite31,correct,yes,,Sujay Suhas Gaikwad
+q25,LC,e_final50_longcontext_flashlite31,correct,yes,,Sujay Suhas Gaikwad
+q26,LC,e_final50_longcontext_flashlite31,correct,yes,,Sujay Suhas Gaikwad
+q34,LC,e_final50_longcontext_flashlite31,partial,no,"Correctly states the 180-credit requirement, but incorrectly identifies the cited 2018 admission regulations as the 2017 admission rules. The cited text does not support the stated year.",Sujay Suhas Gaikwad
+q43,LC,e_final50_longcontext_flashlite31,correct,yes,,Sujay Suhas Gaikwad
+q45,LC,e_final50_longcontext_flashlite31,refused_ok,,,Sujay Suhas Gaikwad
+q49,LC,e_final50_longcontext_flashlite31,refused_ok,,,Sujay Suhas Gaikwad
+q50,LC,e_final50_longcontext_flashlite31,refused_ok,,,Sujay Suhas Gaikwad

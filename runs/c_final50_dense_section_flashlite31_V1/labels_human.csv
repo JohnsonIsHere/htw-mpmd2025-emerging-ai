@@ -1,0 +1,51 @@
+qid,variant,label,cited_page_supports_claim,note,labelled_by
+q01,V1,correct,yes,,Chang Hsuan Yang
+q02,V1,correct,yes,,Lakshya Garg
+q03,V1,correct,yes,,Angela Salapa
+q04,V1,correct,yes,,Angela Salapa
+q05,V1,correct,yes,,Angela Salapa
+q06,V1,correct,yes,,Angela Salapa
+q07,V1,correct,yes,,Tales Thury Vieira Hauache
+q08,V1,correct,yes,,Lakshya Garg
+q09,V1,refused_ok,,,Sujay Suhas Gaikwad
+q10,V1,refused_ok,,,Chang Hsuan Yang
+q11,V1,correct,yes,,Lakshya Garg
+q12,V1,correct,yes,,Lakshya Garg
+q13,V1,refused_wrong,,Gold asnwer is correct while system just refuses.,Lakshya Garg
+q14,V1,correct,yes,,Tales Thury Vieira Hauache
+q15,V1,wrong,no,"The question is ""How many students are admitted to MPMD per intake?"" and not the maximum capacity per intake.",Lakshya Garg
+q16,V1,refused_wrong,,Gold says 14 days: § 8 (7),Angela Salapa
+q17,V1,correct,yes,,Lakshya Garg
+q18,V1,correct,yes,,Sujay Suhas Gaikwad
+q19,V1,refused_ok,,,Tales Thury Vieira Hauache
+q20,V1,refused_ok,,,Lakshya Garg
+q21,V1,correct,yes,,Chang Hsuan Yang
+q22,V1,correct,yes,,Angela Salapa
+q23,V1,correct,yes,,Angela Salapa
+q24,V1,correct,yes,,Angela Salapa
+q25,V1,correct,yes,,Angela Salapa
+q26,V1,correct,yes,,Lakshya Garg
+q27,V1,partial,yes,"Gives the correct weighting (60% modules, 30% Master's thesis, 10% colloquium), but omits which specific modules count towards X1 and their ECTS weightings.",Sujay Suhas Gaikwad
+q28,V1,correct,yes,,Chang Hsuan Yang
+q29,V1,refused_ok,,,Sujay Suhas Gaikwad
+q30,V1,refused_ok,,,Chang Hsuan Yang
+q31,V1,refused_wrong,,"Four semesters, comprising 120 ECTS credits.",Chang Hsuan Yang
+q32,V1,correct,yes,,Angela Salapa
+q33,V1,correct,yes,,Angela Salapa
+q34,V1,refused_wrong,,refused although 02_18 p4 / p9 state 180 ECTS,Tales Thury Vieira Hauache
+q35,V1,correct,yes,,Sujay Suhas Gaikwad
+q36,V1,refused_wrong,,refused and answer already mentioned. Presentation 50% and project report 50%.,Lakshya Garg
+q37,V1,correct,yes,,Lakshya Garg
+q38,V1,refused_wrong,,Refuses an answerable question. The required Moodle exercises and quizzes must be successfully completed before the examination.,Sujay Suhas Gaikwad
+q39,V1,correct,yes,,Sujay Suhas Gaikwad
+q40,V1,refused_wrong,,no citation; rule is in module_handbook_mpmd_2024 p5,Tales Thury Vieira Hauache
+q41,V1,correct,yes,,Lakshya Garg
+q42,V1,refused_wrong,,"Gold provides an answer, system does not",Angela Salapa
+q43,V1,correct,yes,,Lakshya Garg
+q44,V1,refused_ok,,,Chang Hsuan Yang
+q45,V1,refused_ok,,,Chang Hsuan Yang
+q46,V1,correct,yes,,Chang Hsuan Yang
+q47,V1,correct,yes,,Angela Salapa
+q48,V1,refused_wrong,,"Answer present in § 11 (3), § 12 (3) according to Gold answer",Angela Salapa
+q49,V1,refused_ok,,,Lakshya Garg
+q50,V1,refused_ok,,,Chang Hsuan Yang

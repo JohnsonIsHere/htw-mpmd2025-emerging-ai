@@ -1,0 +1,51 @@
+qid,variant,label,cited_page_supports_claim,note,labelled_by
+q01,LC,correct,yes,,Lakshya Garg
+q02,LC,correct,yes,,Tales Thury Vieira Hauache
+q03,LC,correct,yes,,Chang Hsuan Yang
+q04,LC,correct,yes,,Angela Salapa
+q05,LC,correct,yes,,Angela Salapa
+q06,LC,correct,yes,,Angela Salapa
+q07,LC,correct,yes,,Angela Salapa
+q08,LC,correct,no,No mention of the 2022 amendment and Winter semester 2020/21,Lakshya Garg
+q09,LC,refused_ok,,,Sujay Suhas Gaikwad
+q10,LC,refused_ok,,,Sujay Suhas Gaikwad
+q11,LC,correct,yes,,Chang Hsuan Yang
+q12,LC,correct,yes,,Sujay Suhas Gaikwad
+q13,LC,correct,yes,,Lakshya Garg
+q14,LC,correct,yes,,Tales Thury Vieira Hauache
+q15,LC,wrong,no,The question was how many students are admitted and not the maximum intake capacity.,Lakshya Garg
+q16,LC,correct,yes,,Lakshya Garg
+q17,LC,correct,yes,,Angela Salapa
+q18,LC,correct,yes,,Chang Hsuan Yang
+q19,LC,refused_ok,,,Sujay Suhas Gaikwad
+q20,LC,refused_ok,,,Tales Thury Vieira Hauache
+q21,LC,correct,yes,,Chang Hsuan Yang
+q22,LC,correct,yes,,Lakshya Garg
+q23,LC,correct,yes,,Chang Hsuan Yang
+q24,LC,correct,yes,,Sujay Suhas Gaikwad
+q25,LC,correct,yes,,Sujay Suhas Gaikwad
+q26,LC,correct,yes,,Sujay Suhas Gaikwad
+q27,LC,correct,yes,,Angela Salapa
+q28,LC,correct,yes,,Chang Hsuan Yang
+q29,LC,refused_ok,,,Angela Salapa
+q30,LC,refused_ok,,,Lakshya Garg
+q31,LC,correct,yes,,Chang Hsuan Yang
+q32,LC,correct,yes,,Lakshya Garg
+q33,LC,correct,yes,,Angela Salapa
+q34,LC,partial,no,"Correctly states the 180-credit requirement, but incorrectly identifies the cited 2018 admission regulations as the 2017 admission rules. The cited text does not support the stated year.",Sujay Suhas Gaikwad
+q35,LC,correct,yes,,Lakshya Garg
+q36,LC,correct,yes,,Angela Salapa
+q37,LC,correct,yes,,Chang Hsuan Yang
+q38,LC,correct,yes,,Lakshya Garg
+q39,LC,correct,yes,,Angela Salapa
+q40,LC,correct,yes,,Tales Thury Vieira Hauache
+q41,LC,correct,yes,,Lakshya Garg
+q42,LC,correct,yes,,Tales Thury Vieira Hauache
+q43,LC,correct,yes,,Sujay Suhas Gaikwad
+q44,LC,refused_ok,,,Tales Thury Vieira Hauache
+q45,LC,refused_ok,,,Sujay Suhas Gaikwad
+q46,LC,correct,yes,,Tales Thury Vieira Hauache
+q47,LC,partial,no,the maximum number of people in a group is 2.,Lakshya Garg
+q48,LC,correct,yes,,Tales Thury Vieira Hauache
+q49,LC,refused_ok,,,Sujay Suhas Gaikwad
+q50,LC,refused_ok,,,Sujay Suhas Gaikwad

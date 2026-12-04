@@ -1,0 +1,51 @@
+qid,variant,label,cited_page_supports_claim,note,labelled_by
+q01,V1T,correct,yes,,Lakshya Garg
+q02,V1T,correct,yes,,Chang Hsuan Yang
+q03,V1T,correct,yes,,Sujay Suhas Gaikwad
+q04,V1T,correct,yes,,Chang Hsuan Yang
+q05,V1T,correct,yes,,Tales Thury Vieira Hauache
+q06,V1T,correct,yes,,Chang Hsuan Yang
+q07,V1T,correct,yes,,Chang Hsuan Yang
+q08,V1T,correct,yes,,Angela Salapa
+q09,V1T,refused_ok,,,Tales Thury Vieira Hauache
+q10,V1T,refused_ok,,,Chang Hsuan Yang
+q11,V1T,correct,yes,,Tales Thury Vieira Hauache
+q12,V1T,correct,yes,,Sujay Suhas Gaikwad
+q13,V1T,refused_wrong,,It is stated. By a score X = 0.5 × degree grade (X1) + 0.25 × work experience (X2) + 0.25 × English level (X3). The selection procedure applies to 100% of places.,Chang Hsuan Yang
+q14,V1T,correct,yes,,Chang Hsuan Yang
+q15,V1T,wrong,no,correct rule is in 15_25 p5 and 17_19 p6,Tales Thury Vieira Hauache
+q16,V1T,refused_wrong,,retrieval miss: The answer refuses despite the information being available in § 8 (7). The withdrawal deadline is within the first 14 days of each semester (Belegrücktritt).,Sujay Suhas Gaikwad
+q17,V1T,correct,yes,,Sujay Suhas Gaikwad
+q18,V1T,correct,yes,,Angela Salapa
+q19,V1T,refused_ok,,,Angela Salapa
+q20,V1T,refused_ok,,,Chang Hsuan Yang
+q21,V1T,correct,yes,,Chang Hsuan Yang
+q22,V1T,correct,yes,,Angela Salapa
+q23,V1T,correct,yes,,Lakshya Garg
+q24,V1T,correct,yes,,Chang Hsuan Yang
+q25,V1T,correct,yes,,Lakshya Garg
+q26,V1T,correct,yes,,Chang Hsuan Yang
+q27,V1T,wrong,no,"Hallucinating, Asked something else, answering something else.",Lakshya Garg
+q28,V1T,correct,yes,,Tales Thury Vieira Hauache
+q29,V1T,refused_ok,,,Tales Thury Vieira Hauache
+q30,V1T,refused_ok,,,Chang Hsuan Yang
+q31,V1T,refused_wrong,,no citation; rule is in 17_19 p6,Tales Thury Vieira Hauache
+q32,V1T,correct,yes,,Lakshya Garg
+q33,V1T,correct,yes,,Angela Salapa
+q34,V1T,refused_wrong,,Mentioned 180 ECTS.,Lakshya Garg
+q35,V1T,correct,yes,,Tales Thury Vieira Hauache
+q36,V1T,refused_wrong,,"Refused an answerable question (gold: presentation 50%, project report 50%).",Lakshya Garg
+q37,V1T,correct,yes,,Lakshya Garg
+q38,V1T,refused_wrong,,That is stated. The exercises and quizzes on Moodle must be successfully completed.,Chang Hsuan Yang
+q39,V1T,correct,yes,,Chang Hsuan Yang
+q40,V1T,refused_wrong,,Refused an answerable question (gold answer: R).,Lakshya Garg
+q41,V1T,correct,yes,,Tales Thury Vieira Hauache
+q42,V1T,refused_wrong,,Refuses a simple question despite the applicable rule being answerable from the regulations.,Sujay Suhas Gaikwad
+q43,V1T,correct,yes,,Tales Thury Vieira Hauache
+q44,V1T,refused_ok,,,Lakshya Garg
+q45,V1T,refused_ok,,,Lakshya Garg
+q46,V1T,correct,yes,,Sujay Suhas Gaikwad
+q47,V1T,correct,yes,,Tales Thury Vieira Hauache
+q48,V1T,refused_wrong,,Refuses an answerable question despite the applicable October 2025 cohort rule specifying that the module grade is excluded from the overall degree grade.,Sujay Suhas Gaikwad
+q49,V1T,refused_ok,,,Angela Salapa
+q50,V1T,refused_ok,,,Tales Thury Vieira Hauache
