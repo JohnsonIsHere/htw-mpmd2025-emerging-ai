@@ -1,0 +1,28 @@
+{
+  "run": "runs/c_final50_gold_flashlite31_V1T",
+  "variant": "V1T",
+  "t": 0.75,
+  "labels": "runs/c_final50_gold_flashlite31_V1T/labels_human.csv",
+  "label_source": {
+    "label": 50
+  },
+  "partial_counts_as": 0.0,
+  "n_questions": 50,
+  "n_answered": 40,
+  "n_with_confidence": 40,
+  "answered_without_confidence": [],
+  "answered_but_labelled_refused": [],
+  "missing_label": [],
+  "answered_below_t": [],
+  "refused_at_or_above_t": [
+    "q09",
+    "q29",
+    "q45",
+    "q50"
+  ],
+  "brier": 0.025,
+  "reference_brier": 0.0244,
+  "ece": 0.025,
+  "accuracy": 0.975,
+  "mean_confidence": 1.0
+}

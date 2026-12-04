@@ -1,0 +1,51 @@
+qid,variant,label,cited_page_supports_claim,note,labelled_by
+q01,V2,correct,yes,,Tales Thury Vieira Hauache
+q02,V2,correct,yes,,Chang Hsuan Yang
+q03,V2,correct,yes,,Chang Hsuan Yang
+q04,V2,correct,yes,,Angela Salapa
+q05,V2,correct,yes,,Chang Hsuan Yang
+q06,V2,correct,yes,,Tales Thury Vieira Hauache
+q07,V2,correct,yes,,Angela Salapa
+q08,V2,partial,no,No mention of dates in the cited passage.,Lakshya Garg
+q09,V2,refused_ok,,,Tales Thury Vieira Hauache
+q10,V2,refused_ok,,,Lakshya Garg
+q11,V2,correct,yes,,Lakshya Garg
+q12,V2,correct,yes,,Sujay Suhas Gaikwad
+q13,V2,correct,yes,,Chang Hsuan Yang
+q14,V2,correct,yes,,Chang Hsuan Yang
+q15,V2,correct,yes,,Angela Salapa
+q16,V2,correct,yes,,Chang Hsuan Yang
+q17,V2,wrong,no,"""Students may submit a reasoned objection to a module grading to the examination board in digital form within six weeks of the end of the grade reporting period"" and not after, as mentioned in both the answers.",Lakshya Garg
+q18,V2,correct,yes,,Angela Salapa
+q19,V2,refused_ok,,,Sujay Suhas Gaikwad
+q20,V2,refused_ok,,,Sujay Suhas Gaikwad
+q21,V2,correct,yes,,Tales Thury Vieira Hauache
+q22,V2,correct,yes,,Sujay Suhas Gaikwad
+q23,V2,correct,yes,,Angela Salapa
+q24,V2,correct,yes,,Lakshya Garg
+q25,V2,correct,yes,,Angela Salapa
+q26,V2,correct,yes,,Tales Thury Vieira Hauache
+q27,V2,correct,yes,,Tales Thury Vieira Hauache
+q28,V2,correct,yes,,Lakshya Garg
+q29,V2,refused_ok,,,Tales Thury Vieira Hauache
+q30,V2,refused_ok,,,Lakshya Garg
+q31,V2,correct,yes,,Chang Hsuan Yang
+q32,V2,correct,yes,,Chang Hsuan Yang
+q33,V2,correct,yes,,Chang Hsuan Yang
+q34,V2,correct,yes,,Sujay Suhas Gaikwad
+q35,V2,correct,yes,,Angela Salapa
+q36,V2,correct,yes,,Angela Salapa
+q37,V2,correct,yes,,Sujay Suhas Gaikwad
+q38,V2,correct,yes,,Chang Hsuan Yang
+q39,V2,correct,yes,,Lakshya Garg
+q40,V2,correct,yes,,Angela Salapa
+q41,V2,correct,no,No mention of the date 1st April 2026 in the citation.,Lakshya Garg
+q42,V2,correct,yes,,Sujay Suhas Gaikwad
+q43,V2,correct,yes,,Angela Salapa
+q44,V2,refused_ok,,,Angela Salapa
+q45,V2,refused_ok,,,Chang Hsuan Yang
+q46,V2,correct,yes,,Sujay Suhas Gaikwad
+q47,V2,correct,yes,,Sujay Suhas Gaikwad
+q48,V2,correct,yes,,Angela Salapa
+q49,V2,refused_ok,,,Tales Thury Vieira Hauache
+q50,V2,refused_ok,,,Tales Thury Vieira Hauache

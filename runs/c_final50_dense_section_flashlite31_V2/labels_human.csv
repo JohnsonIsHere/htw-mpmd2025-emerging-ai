@@ -1,0 +1,51 @@
+qid,variant,label,cited_page_supports_claim,note,labelled_by
+q01,V2,correct,yes,,Angela Salapa
+q02,V2,correct,yes,,Chang Hsuan Yang
+q03,V2,correct,yes,,Sujay Suhas Gaikwad
+q04,V2,correct,yes,,Chang Hsuan Yang
+q05,V2,correct,yes,,Sujay Suhas Gaikwad
+q06,V2,correct,yes,,Sujay Suhas Gaikwad
+q07,V2,correct,yes,,Chang Hsuan Yang
+q08,V2,wrong,no,rule is in 17_19 p11 and 19_22 p4,Tales Thury Vieira Hauache
+q09,V2,refused_ok,,,Tales Thury Vieira Hauache
+q10,V2,refused_ok,,,Tales Thury Vieira Hauache
+q11,V2,correct,yes,,Tales Thury Vieira Hauache
+q12,V2,correct,yes,,Tales Thury Vieira Hauache
+q13,V2,refused_wrong,,no citation; rule is in 14_25 § 6 (1)-(3) p6,Tales Thury Vieira Hauache
+q14,V2,correct,yes,,Tales Thury Vieira Hauache
+q15,V2,wrong,no,The question was how many students are admitted per intake and not the maximum intake capacity.,Lakshya Garg
+q16,V2,refused_wrong,,no citation; rule is in 15_25 § 8 (7) p8,Tales Thury Vieira Hauache
+q17,V2,partial,yes,"It is within the within six weeks of the end of the grade reporting period, gold answer says after the end of the grade reporting period (Which is wrong)",Lakshya Garg
+q18,V2,correct,yes,,Tales Thury Vieira Hauache
+q19,V2,refused_ok,,,Tales Thury Vieira Hauache
+q20,V2,refused_ok,,,Sujay Suhas Gaikwad
+q21,V2,correct,yes,,Tales Thury Vieira Hauache
+q22,V2,correct,yes,,Angela Salapa
+q23,V2,correct,yes,,Sujay Suhas Gaikwad
+q24,V2,correct,yes,,Chang Hsuan Yang
+q25,V2,correct,yes,,Angela Salapa
+q26,V2,correct,yes,,Tales Thury Vieira Hauache
+q27,V2,correct,yes,,Chang Hsuan Yang
+q28,V2,correct,yes,,Chang Hsuan Yang
+q29,V2,refused_ok,,,Angela Salapa
+q30,V2,refused_ok,,,Lakshya Garg
+q31,V2,refused_wrong,,Gold correct but system not (the question was previously worded exactly the same and the system got the correct answer),Angela Salapa
+q32,V2,correct,yes,,Tales Thury Vieira Hauache
+q33,V2,correct,yes,,Lakshya Garg
+q34,V2,refused_wrong,,refused while having the answer,Tales Thury Vieira Hauache
+q35,V2,correct,yes,,Sujay Suhas Gaikwad
+q36,V2,refused_wrong,,"Refused an answerable question (gold: presentation 50%, project report 50%).",Lakshya Garg
+q37,V2,correct,yes,,Sujay Suhas Gaikwad
+q38,V2,refused_wrong,,"Gold had the answer, system simply refused it",Angela Salapa
+q39,V2,correct,yes,,Chang Hsuan Yang
+q40,V2,refused_wrong,,Refuses an answerable question. The gold answer identifies R as the programming language introduced in Foundations of Data Analytics.,Sujay Suhas Gaikwad
+q41,V2,correct,yes,,Chang Hsuan Yang
+q42,V2,refused_wrong,,"It is stated. The MPMD-specific provisions apply where deviations are specified. Otherwise, the general HTW RStPO applies.",Chang Hsuan Yang
+q43,V2,refused_wrong,,It is stated. No. Two different elective modules must be completed. This regulation from the 2022 amendment applies to students who have been enrolled since the winter semester of 2020/21.,Chang Hsuan Yang
+q44,V2,refused_ok,,,Angela Salapa
+q45,V2,refused_ok,,,Tales Thury Vieira Hauache
+q46,V2,correct,yes,,Tales Thury Vieira Hauache
+q47,V2,correct,yes,,Angela Salapa
+q48,V2,refused_wrong,,no citation; rule is in 17_19 § 11 (3) p10 and § 12 (3) p38,Tales Thury Vieira Hauache
+q49,V2,refused_ok,,,Angela Salapa
+q50,V2,refused_ok,,,Angela Salapa

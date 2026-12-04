@@ -380,3 +380,53 @@ Then ran `dense_rerank` **once** on the frozen 50 (`runs/b_dense_rerank_bgem3_se
 - *Blind sheet check:* `scripts/labels.py sheet` (Role D, unchanged) on the 9 core runs (CB; V1, V1T, V2 gold and dense; V2 dense_rerank; Angela's LC V1) gives 450 rows. `--chunks` takes one file, but LC cites page-fixture ids (`23_25_p022`) and Role C runs cite section ids (`23_25_p022_01`); the two files share no ids, so a concatenated chunk file shows cited text for all 450 (0 missing). Two points for Tales: a two-line multi-file `--chunks`, and the visible id format lets a grader recognise LC answers (blinding leak). Sheet kept local and untracked until he decides.
 
 **Blind grading sheets for the final 50, split three ways (3 Dec, late).** Two changes to Role D's `scripts/labels.py` (Tales Thury Vieira Hauache's script), asked for by me so Tales, Angela and I can grade in parallel: `--chunks` takes several files (merged by id; one file or none works as before), and the sheet no longer shows anything that reveals the variant: cited text is headed only `doc pN` (no chunk id, no section), and the answer column is the raw answer with every `[chunk_id]` written as `[doc pN]` instead of `answer_for_student`, whose section headings exist only for section chunks. Without this, Angela's LC answers (page ids `23_25_p022`, no sections) were recognisable next to the RAG runs (`23_25_p022_01`, with §). Tests: `tests/test_labels.py` (6). One 450-row shuffled sheet over the 9 core runs (CB; V1, V1T, V2 gold and dense; V2 dense_rerank; LC V1), split into three non-overlapping 150-row folders `eval/final50_grading/{chang,tales,angela}/`, each with its own `label_key.csv` for `labels.py collect`. Re-split the same sheet (same seed, same order) into five 90-row folders so all five teammates can grade: `eval/final50_grading/{chang,tales,angela,sujay,lakshya}/` (items i001–i090, i091–i180, i181–i270, i271–i360, i361–i450). Keys and labels not opened. Remaining tell: LC's cited text is a whole page (~2,100 characters median) while RAG chunks are shorter (~470); CB never cites.
+
+## 2026-12-04
+
+**Final-50 blind grading done: 450/450 human labels.** Five teammates, 90 rows each, on the 9 core runs (CB; V1, V1T, V2 in gold and dense mode; V2 dense_rerank; Angela's LC). I graded my 90 (i001–i090) myself, without AI. Collected with Role D's `scripts/labels.py collect` (unchanged, no label changes): mine, Angela's, Lakshya's (PR #28) and Sujay's (today); Tales collected his own (PR #27).
+
+**Cross-grader consistency.** The batches do not overlap by design, but identical answers (same question, answer and cited text) from different runs landed in different batches: 37 answers, 166 cross-grader pairs (4 graders, before Sujay). Agreement 99.4 % (5-class κ = 0.987), one disagreement: my i083 (q15, V1T gold) `partial`/`no` vs Tales's i132 `correct`/`yes` for the same answer. I had been too strict and relabelled mine `correct`/`yes` (PR #29); after that 100 %. Limit: 19 of the 37 shared answers are refusals (133 of the 166 pairs), and the rest are mostly simple questions, so this is a consistency check, not a reliability estimate. No extra double-grading was done.
+
+**Results** (`scripts/final50_report.py`, standard library; writes `runs/<exp>/labels_human.csv` for the 9 runs, `eval/final50_grading/labels_human_all450.csv`, `summary_final50.csv`, `mcnemar_final50.csv`). Definitions from `eval/LABELLING_GUIDE.md`: accuracy = `correct` / 50; hallucination = `wrong` or support `no`; penalty +1 / 0 / −3. 95 % Wilson ranges.
+
+| Run | correct | partial | wrong | refused_ok | refused_wrong | Accuracy (95 %) | Hallucination (95 %) | Penalty / q |
+|---|---|---|---|---|---|---|---|---|
+| CB (no passages) | 18 | 7 | 24 | 1 | 0 | 36 % [24–50] | 84 % [71–92] | −1.08 |
+| V1 gold | 38 | 1 | 1 | 10 | 0 | 76 % [63–86] | 4 % [1–13] | +0.70 |
+| V1T gold | 39 | 0 | 1 | 10 | 0 | 78 % [65–87] | 2 % [0–10] | +0.72 |
+| V2 gold | 38 | 1 | 1 | 10 | 0 | 76 % [63–86] | 6 % [2–16] | +0.70 |
+| V1 dense | 29 | 1 | 1 | 10 | 9 | 58 % [44–71] | 2 % [0–10] | +0.52 |
+| V1T dense | 29 | 0 | 2 | 10 | 9 | 58 % [44–71] | 4 % [1–13] | +0.46 |
+| V2 dense | 27 | 1 | 2 | 10 | 10 | 54 % [40–67] | 4 % [1–13] | +0.42 |
+| V2 dense_rerank | 33 | 2 | 2 | 10 | 3 | 66 % [52–78] | 8 % [3–19] | +0.54 |
+| LC (all pages) | 37 | 2 | 1 | 10 | 0 | 74 % [60–84] | 8 % [3–19] | +0.68 |
+
+Paired McNemar (exact, two-sided; four comparisons chosen by me, eight tests in all, no correction for multiple tests):
+
+| A vs B | Correct (A vs B, only A / only B) | p | Hallucination (A vs B, only A / only B) | p |
+|---|---|---|---|---|
+| V2 dense_rerank vs CB | 33 vs 18 (18 / 3) | 0.0015 | 4 vs 42 (0 / 38) | < 0.0001 |
+| V2 dense_rerank vs V2 dense | 33 vs 27 (9 / 3) | 0.146 | 4 vs 2 (4 / 2) | 0.688 |
+| V2 dense_rerank vs LC | 33 vs 37 (3 / 7) | 0.344 | 4 vs 4 (3 / 3) | 1.000 |
+| V2 gold vs V2 dense_rerank | 38 vs 33 (6 / 1) | 0.125 | 3 vs 4 (3 / 4) | 1.000 |
+
+- Grounding is the only clear effect: against closed-book, V2 dense_rerank doubles the correct answers and removes 38 of 42 hallucinations; CB answers every no-answer question (9 of 10 `wrong`).
+- Reranking, long context and gold passages are all within noise of V2 dense_rerank at n = 50. Direction: dense_rerank recovers answers that plain dense refused (refused_wrong 10 → 3), LC and gold are 4–5 correct answers ahead.
+- All runs with passages refuse all 10 no-answer questions (`refused_ok` 10/10).
+
+**Calibration (`scripts/calibrate.py`, V1T, t = 0.75, partial = 0).**
+
+| Run | Answered | Brier | Reference Brier | ECE | Bins | Refused while stating ≥ t |
+|---|---|---|---|---|---|---|
+| V1T gold | 40/50 | 0.025 | 0.0244 | 0.025 | 0.90–1.00: n = 40, confidence 100 %, correct 98 % | q09, q29, q45, q50 |
+| V1T dense | 31/50 | 0.0645 | 0.0604 | 0.0645 | 0.90–1.00: n = 31, confidence 100 %, correct 94 % | q20, q29, q34, q45, q49 |
+
+- Degenerate, as expected from the 3 Dec diagnostics: every answer states 100 %, so there is one bin and Brier = ECE = 1 − accuracy on answered items. Brier is slightly worse than the reference (always stating the accuracy), so the stated confidence carries no information. No answer below t; 4 and 5 refusals stated ≥ t (the model breaks its own rule). Low Brier here comes from high accuracy on answered questions, not from calibration.
+- For the report: the confidence-target prompt worked as a refusal rule, not as a calibrated confidence on this model.
+
+**V2 support = `no` caused by the scope line (labels unchanged).** Lakshya labelled three V2 answers `correct` with support `no` because a date was not on the cited page: q32 and q34 (V2 dense_rerank), q41 (V2 gold); q08 in V2 gold (`partial`, same note) is a fourth case. Each date comes from V2's "Applies to:" scope line in the passage header (`DOC_INFO` in `src/answer/prompts.py`: "enrolled from 1 April 2026", "since winter semester 2020/21", "repealed with effect from 30 November 2025"), which the model sees but the blind sheet does not show (cited text is the page text only). So the labels follow the guide correctly; the claim is supported by our own document metadata, not by the regulation text. Sensitivity, not replacing the human labels: counting these as supported, hallucinations drop to 2/50 for V2 dense_rerank (q07, q35) and 1/50 for V2 gold (q17). Report both: the metadata line is a design choice whose claims a student cannot check on the cited page.
+
+### Open / next (4 Dec)
+- Role D: `eval/results.csv` (Tales) can take its numbers from `summary_final50.csv`; Role E: € per answer from `business/run_costs_role_c_final50.csv`.
+- Report: degenerate calibration, scope-line support cases, McNemar without multiple-test correction, the consistency check's limit.
+- Me: still read `src/answer/`, `calibrate.py`, `dense_rerank` and the labels.py changes line by line.

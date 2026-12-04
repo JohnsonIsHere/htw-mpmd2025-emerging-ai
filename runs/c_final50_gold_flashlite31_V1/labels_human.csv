@@ -1,0 +1,51 @@
+qid,variant,label,cited_page_supports_claim,note,labelled_by
+q01,V1,correct,yes,,Sujay Suhas Gaikwad
+q02,V1,correct,yes,,Angela Salapa
+q03,V1,correct,yes,,Sujay Suhas Gaikwad
+q04,V1,correct,yes,,Angela Salapa
+q05,V1,correct,yes,,Tales Thury Vieira Hauache
+q06,V1,correct,yes,,Sujay Suhas Gaikwad
+q07,V1,correct,yes,,Sujay Suhas Gaikwad
+q08,V1,correct,yes,,Angela Salapa
+q09,V1,refused_ok,,,Lakshya Garg
+q10,V1,refused_ok,,,Sujay Suhas Gaikwad
+q11,V1,correct,yes,,Sujay Suhas Gaikwad
+q12,V1,correct,yes,,Tales Thury Vieira Hauache
+q13,V1,correct,yes,,Chang Hsuan Yang
+q14,V1,correct,yes,,Chang Hsuan Yang
+q15,V1,correct,yes,,Tales Thury Vieira Hauache
+q16,V1,correct,yes,,Tales Thury Vieira Hauache
+q17,V1,partial,no,The cited text didn't mention: access to the marked exam must be granted within four weeks after the result is announced.,Chang Hsuan Yang
+q18,V1,correct,yes,,Tales Thury Vieira Hauache
+q19,V1,refused_ok,,,Chang Hsuan Yang
+q20,V1,refused_ok,,,Angela Salapa
+q21,V1,correct,yes,,Sujay Suhas Gaikwad
+q22,V1,correct,yes,,Sujay Suhas Gaikwad
+q23,V1,correct,yes,,Tales Thury Vieira Hauache
+q24,V1,correct,yes,,Sujay Suhas Gaikwad
+q25,V1,correct,yes,,Lakshya Garg
+q26,V1,correct,yes,,Sujay Suhas Gaikwad
+q27,V1,correct,yes,,Sujay Suhas Gaikwad
+q28,V1,correct,yes,,Tales Thury Vieira Hauache
+q29,V1,refused_ok,,,Chang Hsuan Yang
+q30,V1,refused_ok,,,Lakshya Garg
+q31,V1,correct,yes,,Tales Thury Vieira Hauache
+q32,V1,correct,yes,,Chang Hsuan Yang
+q33,V1,correct,yes,,Lakshya Garg
+q34,V1,correct,yes,,Sujay Suhas Gaikwad
+q35,V1,correct,yes,,Sujay Suhas Gaikwad
+q36,V1,correct,yes,,Sujay Suhas Gaikwad
+q37,V1,correct,yes,,Tales Thury Vieira Hauache
+q38,V1,correct,yes,,Lakshya Garg
+q39,V1,correct,yes,,Angela Salapa
+q40,V1,correct,yes,,Angela Salapa
+q41,V1,wrong,no,"Contradictory answer: initially claims automatic registration for all module examinations, but the applicable rule only automatically registers compulsory modules. Elective modules must be selected separately before the programme administration's deadline.",Sujay Suhas Gaikwad
+q42,V1,correct,yes,,Chang Hsuan Yang
+q43,V1,correct,yes,,Angela Salapa
+q44,V1,refused_ok,,,Sujay Suhas Gaikwad
+q45,V1,refused_ok,,,Tales Thury Vieira Hauache
+q46,V1,correct,yes,,Lakshya Garg
+q47,V1,correct,yes,,Tales Thury Vieira Hauache
+q48,V1,correct,yes,,Angela Salapa
+q49,V1,refused_ok,,,Sujay Suhas Gaikwad
+q50,V1,refused_ok,,,Sujay Suhas Gaikwad
