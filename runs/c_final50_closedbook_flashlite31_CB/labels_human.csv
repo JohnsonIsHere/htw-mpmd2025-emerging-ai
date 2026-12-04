@@ -1,16 +1,16 @@
 qid,variant,label,cited_page_supports_claim,note,labelled_by
 q01,CB,partial,no,Omits the exception allowing a final further attempt after three failures if the student attends study counselling; the exmatriculation claim is unsupported. No citation provided.,Sujay Suhas Gaikwad
 q02,CB,partial,no,Omits the specific rule that a missed written examination is not counted as an attempt; introduces an unsupported three-day medical certificate requirement. No citation provided,Sujay Suhas Gaikwad
-q03,CB,correct,yes,,Chang Hsuan Yang
+q03,CB,correct,no,"closed-book, no citation",Chang Hsuan Yang
 q04,CB,correct,no,Citation missing.,Lakshya Garg
-q05,CB,correct,yes,,Chang Hsuan Yang
+q05,CB,correct,no,"closed-book, no citation",Chang Hsuan Yang
 q06,CB,wrong,no,Wrong credit requirement: states 60 ECTS instead of 90 ECTS. Omits the four-week registration deadline and the exception allowing admission with up to 10 credits outstanding. No citation provided,Sujay Suhas Gaikwad
 q07,CB,wrong,no,"It didn't mention that you have to repeat ""within three semesters"" after first registering for the module. It only tells you to repeat a failed module examination at the latest by the end of the second semester following the original attempt.",Chang Hsuan Yang
-q08,CB,correct,yes,,Chang Hsuan Yang
+q08,CB,correct,no,"closed-book, no citation",Chang Hsuan Yang
 q09,CB,wrong,no,Hallucination,Angela Salapa
 q10,CB,wrong,no,"other: Invents a specific chair name (Prof. Dr. Tilo Wendler) that is not provided in the documents. The question is unanswerable from the available sources, and the answer gives an unsupported concrete fact and website pointer.",Sujay Suhas Gaikwad
 q11,CB,wrong,no,no citation on top of wrong answer rule is in 14_25 § 4 (1) p4,Tales Thury Vieira Hauache
-q12,CB,correct,yes,,Chang Hsuan Yang
+q12,CB,correct,no,"closed-book, no citation",Chang Hsuan Yang
 q13,CB,partial,no,"Citation missing, answer is partially correct since the criteia was mentioned but not the formula and how it is calculated.",Lakshya Garg
 q14,CB,wrong,no,No citation and incorrect answer.,Lakshya Garg
 q15,CB,wrong,no,no citation; rule is in 15_25 p5 and 17_19 p6,Tales Thury Vieira Hauache
@@ -20,7 +20,7 @@ q18,CB,correct,no,No citation,Angela Salapa
 q19,CB,wrong,no,Answer is actually correct but there is no citation,Angela Salapa
 q20,CB,wrong,no,"not in the documents, but the system invented an answer instead of refusing",Tales Thury Vieira Hauache
 q21,CB,correct,no,no citation,Tales Thury Vieira Hauache
-q22,CB,correct,yes,,Chang Hsuan Yang
+q22,CB,correct,no,"closed-book, no citation",Chang Hsuan Yang
 q23,CB,wrong,no,Wrong durations (states 45 min total and 20-30 min presentation instead of 45-75 min and max 15 min); no citation.,Lakshya Garg
 q24,CB,partial,no,"No citation, Gold answer is 1/3rd correct",Lakshya Garg
 q25,CB,wrong,no,Incorrect threshold: claims a grade of 1.0 is required instead of an unrounded overall grade below 1.3. Adds an unsupported reference to specific SPO regulations. No citation provided.,Sujay Suhas Gaikwad
@@ -36,15 +36,15 @@ q34,CB,correct,no,"No citation provided. The answer matches the gold answer, but
 q35,CB,partial,no,"It only mentioned the written exam, there's akso teamwork assignment and particpation.",Chang Hsuan Yang
 q36,CB,wrong,no,Completely irrelevant answer.,Lakshya Garg
 q37,CB,wrong,no,wrong deadline: states six weeks instead of three weeks after the end of the first or second examination period. Adds an unsupported eight-week grading period for final theses. No citation provided.,Sujay Suhas Gaikwad
-q38,CB,correct,yes,,Chang Hsuan Yang
+q38,CB,correct,no,"closed-book, no citation",Chang Hsuan Yang
 q39,CB,correct,no,no citation; rule is in module_handbook_mpmd_2024 p8,Tales Thury Vieira Hauache
 q40,CB,wrong,no,no citation; rule is in module_handbook_mpmd_2024 p5,Tales Thury Vieira Hauache
 q41,CB,partial,no,Missed important information about Elective subjets.,Lakshya Garg
-q42,CB,correct,yes,,Chang Hsuan Yang
+q42,CB,correct,no,"closed-book, no citation",Chang Hsuan Yang
 q43,CB,correct,no,no citation; rule is in 19_22 p3 and 17_19 p7,Tales Thury Vieira Hauache
 q44,CB,wrong,no,"No citation, eludes to a minimum TOEFL score but gold did not identify it. Hallucinating?",Angela Salapa
 q45,CB,refused_ok,,"Citation missing, System answer is correct but the Gold answer is not.",Lakshya Garg
-q46,CB,wrong,yes,"It's 27 hours, though rest of the text support the claim.",Chang Hsuan Yang
+q46,CB,wrong,no,"It's 27 hours, though rest of the text support the claim.",Chang Hsuan Yang
 q47,CB,partial,no,Omits two key conditions: examiner agreement and topic suitability. Adds unsupported claims about general RSPO rules and individual thesis requirements. No citation provided.,Sujay Suhas Gaikwad
 q48,CB,wrong,no,"no citation, The system answer is opposite of the Gold answer.",Lakshya Garg
 q49,CB,wrong,no,Hallucination (from HTW website?),Angela Salapa

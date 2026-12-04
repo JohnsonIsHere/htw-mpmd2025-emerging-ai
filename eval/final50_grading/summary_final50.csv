@@ -1,5 +1,5 @@
 run,name,n,correct,partial,wrong,refused_ok,refused_wrong,accuracy,accuracy_lo,accuracy_hi,hallucinations,hallucination_rate,hallucination_lo,hallucination_hi,support_no,penalty_total,penalty_per_question
-c_final50_closedbook_flashlite31_CB,CB (no passages),50,18,7,24,1,0,0.36,0.2414,0.4986,42,0.84,0.7149,0.9166,41,-54,-1.08
+c_final50_closedbook_flashlite31_CB,CB (no passages),50,18,7,24,1,0,0.36,0.2414,0.4986,49,0.98,0.895,0.9965,49,-54,-1.08
 c_final50_gold_flashlite31_V1,V1 gold,50,38,1,1,10,0,0.76,0.6259,0.857,2,0.04,0.011,0.1346,2,35,0.7
 c_final50_gold_flashlite31_V1T,V1T gold,50,39,0,1,10,0,0.78,0.6476,0.8725,1,0.02,0.0035,0.105,1,36,0.72
 c_final50_gold_flashlite31_V2,V2 gold,50,38,1,1,10,0,0.76,0.6259,0.857,3,0.06,0.0206,0.1622,3,35,0.7
