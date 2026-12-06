@@ -6,6 +6,10 @@ staff_cost_per_hour,24.55,EUR/h,"TVoeD VKA EG 6 Stufe 1, EUR 3,240.30 per month 
 price_input_tokens,0.2238,EUR per 1M tokens,"ai.google.dev/pricing: gemini-3.1-flash-lite, paid tier (Standard), USD 0.25 per 1M text input tokens; converted with usd_per_eur",A,2026-12-01,Angela Salapa
 price_output_tokens,1.3426,EUR per 1M tokens,"ai.google.dev/pricing: gemini-3.1-flash-lite, paid tier (Standard), USD 1.50 per 1M output tokens incl. thinking tokens; converted with usd_per_eur",A,2026-12-01,Angela Salapa
 usd_per_eur,1.1172,USD per EUR,"ECB euro reference exchange rate, 30 Oct 2026 (ecb.europa.eu)",A,2026-12-01,Angela Salapa
-avg_input_tokens_per_answer,,tokens,runs/<final>/answers.jsonl,own run,,
-avg_output_tokens_per_answer,,tokens,runs/<final>/answers.jsonl,own run,,
-fixed_cost_per_month,,EUR/month,"hosting estimate, own assumption",B,,
+avg_input_tokens_per_answer,2361.9,tokens,"runs/c_final50_dense_rerank_section_flashlite31_V2/answers.jsonl (final RAG, V2 dense + rerank, n = 50; business/run_costs_role_c_final50.csv)",own run,2026-12-06,Angela Salapa
+avg_output_tokens_per_answer,74.0,tokens,"runs/c_final50_dense_rerank_section_flashlite31_V2/answers.jsonl (final RAG, n = 50; business/run_costs_role_c_final50.csv)",own run,2026-12-06,Angela Salapa
+fixed_cost_per_month,0,EUR/month,"own assumption: runs on existing HTW servers, no extra hosting; API cost counted per answer",B,2026-12-06,Angela Salapa
+avg_input_tokens_per_answer_longcontext,143307.5,tokens,"runs/e_final50_longcontext_flashlite31/answers.jsonl (all 270 pages, n = 50; 7,165,374 tokens in total)",own run,2026-12-06,Angela Salapa
+avg_output_tokens_per_answer_longcontext,75.8,tokens,"runs/e_final50_longcontext_flashlite31/answers.jsonl (n = 50; 3,788 tokens in total)",own run,2026-12-06,Angela Salapa
+doc_update_cost_per_year,196,EUR/year,"own assumption: 1 working day (8 h x EUR 24.55) a year to add changed regulations and rerun the 50 test questions",B,2026-12-06,Angela Salapa
+minutes_saved_per_email_staff_assisted,4,min,"own assumption: checking a cited draft ~3 min instead of answering from scratch ~7 min; break-even = 196 / (4 x 0.41) = ~120 emails/year",B,2026-12-06,Angela Salapa
