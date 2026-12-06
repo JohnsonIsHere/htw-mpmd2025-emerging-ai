@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="460" height="450" font-family="sans-serif" font-size="12">
+<text x="280.0" y="16" text-anchor="middle">Qwen2.5 7B judge</text>
+<text x="12" y="270.0" text-anchor="start">Humans</text>
+<text x="152.0" y="102" text-anchor="start" transform="rotate(-40 152.0 102)">correct</text>
+<text x="216.0" y="102" text-anchor="start" transform="rotate(-40 216.0 102)">partial</text>
+<text x="280.0" y="102" text-anchor="start" transform="rotate(-40 280.0 102)">wrong</text>
+<text x="344.0" y="102" text-anchor="start" transform="rotate(-40 344.0 102)">refused_ok</text>
+<text x="408.0" y="102" text-anchor="start" transform="rotate(-40 408.0 102)">refused_wrong</text>
+<text x="112" y="146.0" text-anchor="end">correct</text>
+<rect x="120" y="110" width="62" height="62" fill="#1D9E75" fill-opacity="0.87"/>
+<text x="152.0" y="146.0" text-anchor="middle">224</text>
+<rect x="184" y="110" width="62" height="62" fill="#D85A30" fill-opacity="0.26"/>
+<text x="216.0" y="146.0" text-anchor="middle">42</text>
+<rect x="248" y="110" width="62" height="62" fill="#D85A30" fill-opacity="0.19"/>
+<text x="280.0" y="146.0" text-anchor="middle">22</text>
+<rect x="312" y="110" width="62" height="62" fill="#D85A30" fill-opacity="0.04"/>
+<rect x="376" y="110" width="62" height="62" fill="#D85A30" fill-opacity="0.04"/>
+<text x="112" y="210.0" text-anchor="end">partial</text>
+<rect x="120" y="174" width="62" height="62" fill="#D85A30" fill-opacity="0.13"/>
+<text x="152.0" y="210.0" text-anchor="middle">4</text>
+<rect x="184" y="174" width="62" height="62" fill="#1D9E75" fill-opacity="0.15"/>
+<text x="216.0" y="210.0" text-anchor="middle">8</text>
+<rect x="248" y="174" width="62" height="62" fill="#D85A30" fill-opacity="0.13"/>
+<text x="280.0" y="210.0" text-anchor="middle">3</text>
+<rect x="312" y="174" width="62" height="62" fill="#D85A30" fill-opacity="0.04"/>
+<rect x="376" y="174" width="62" height="62" fill="#D85A30" fill-opacity="0.04"/>
+<text x="112" y="274.0" text-anchor="end">wrong</text>
+<rect x="120" y="238" width="62" height="62" fill="#D85A30" fill-opacity="0.13"/>
+<text x="152.0" y="274.0" text-anchor="middle">4</text>
+<rect x="184" y="238" width="62" height="62" fill="#D85A30" fill-opacity="0.15"/>
+<text x="216.0" y="274.0" text-anchor="middle">9</text>
+<rect x="248" y="238" width="62" height="62" fill="#1D9E75" fill-opacity="0.18"/>
+<text x="280.0" y="274.0" text-anchor="middle">18</text>
+<rect x="312" y="238" width="62" height="62" fill="#D85A30" fill-opacity="0.13"/>
+<text x="344.0" y="274.0" text-anchor="middle">2</text>
+<rect x="376" y="238" width="62" height="62" fill="#D85A30" fill-opacity="0.13"/>
+<text x="408.0" y="274.0" text-anchor="middle">2</text>
+<text x="112" y="338.0" text-anchor="end">refused_ok</text>
+<rect x="120" y="302" width="62" height="62" fill="#D85A30" fill-opacity="0.15"/>
+<text x="152.0" y="338.0" text-anchor="middle">10</text>
+<rect x="184" y="302" width="62" height="62" fill="#D85A30" fill-opacity="0.04"/>
+<rect x="248" y="302" width="62" height="62" fill="#D85A30" fill-opacity="0.04"/>
+<rect x="312" y="302" width="62" height="62" fill="#1D9E75" fill-opacity="0.36"/>
+<text x="344.0" y="338.0" text-anchor="middle">71</text>
+<rect x="376" y="302" width="62" height="62" fill="#D85A30" fill-opacity="0.04"/>
+<text x="112" y="402.0" text-anchor="end">refused_wrong</text>
+<rect x="120" y="366" width="62" height="62" fill="#D85A30" fill-opacity="0.04"/>
+<rect x="184" y="366" width="62" height="62" fill="#D85A30" fill-opacity="0.04"/>
+<rect x="248" y="366" width="62" height="62" fill="#D85A30" fill-opacity="0.12"/>
+<text x="280.0" y="402.0" text-anchor="middle">1</text>
+<rect x="312" y="366" width="62" height="62" fill="#D85A30" fill-opacity="0.22"/>
+<text x="344.0" y="402.0" text-anchor="middle">30</text>
+<rect x="376" y="366" width="62" height="62" fill="#1D9E75" fill-opacity="0.04"/>
+</svg>

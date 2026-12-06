@@ -1,0 +1,130 @@
+qid,variant,label_Humans,label_Qwen2.5 7B judge,note_Humans,note_Qwen2.5 7B judge
+q01,c_final50_dense_rerank_section_flashlite31_V2,correct,partial,,"The answer incorrectly states that a fourth attempt is granted if the student uses study advisory service, which is not supported by the cited text."
+q01,c_final50_dense_section_flashlite31_V1,correct,partial,,The answer adds unsupported details about study advisory service and one-month deadline.
+q01,c_final50_dense_section_flashlite31_V1T,correct,partial,,"cites wrong section, misses key condition for fourth attempt"
+q01,c_final50_dense_section_flashlite31_V2,correct,partial,,"The answer incorrectly states that a fourth and final attempt is granted after three failed attempts, which is not supported by the cited text."
+q01,c_final50_gold_flashlite31_V1,correct,partial,,"cites outdated text, missing new rule about study counselling"
+q01,c_final50_gold_flashlite31_V1T,correct,partial,,"cites outdated text, missing new rule about study counselling"
+q01,c_final50_gold_flashlite31_V2,correct,partial,,"cites outdated text, missing new rule about study counselling"
+q02,e_final50_longcontext_flashlite31,correct,wrong,,Cites irrelevant sections and does not address the core fact.
+q03,c_final50_closedbook_flashlite31_CB,correct,wrong,"closed-book, no citation",Incorrect duration and no citation.
+q04,c_final50_closedbook_flashlite31_CB,correct,partial,Citation missing.,"Cites nothing, adds unsupported procedural details."
+q04,c_final50_dense_section_flashlite31_V1,correct,partial,,"The answer incorrectly states that the writing period can be increased to double the stipulated time, which is not supported by the cited text."
+q04,c_final50_dense_section_flashlite31_V1T,correct,partial,,The answer incorrectly cites § 26 (3) but the correct section is § 28 (3).
+q04,c_final50_dense_section_flashlite31_V2,correct,partial,,adds 'maximum of double the stipulated time' which is not in the gold answer
+q04,c_final50_gold_flashlite31_V1,correct,partial,,The cited text does not support the claim that the deadline is extended by the same amount of time as the illness lasts.
+q04,c_final50_gold_flashlite31_V2,correct,wrong,,Cites the wrong section (§26 instead of §28) and adds unsupported conditions.
+q04,e_final50_longcontext_flashlite31,correct,partial,,The cited page does not support the claim about the extension of the deadline due to illness.
+q07,c_final50_dense_section_flashlite31_V1,correct,wrong,,Cites wrong section and provides irrelevant information.
+q07,c_final50_dense_section_flashlite31_V1T,correct,wrong,,Cites wrong section and does not answer the question.
+q07,c_final50_dense_section_flashlite31_V2,correct,wrong,,The answer does not provide the correct timeframe of three semesters.
+q08,c_final50_dense_rerank_section_flashlite31_V2,partial,wrong,Gold Answer is something different but it is partially correct.,Cites an outdated version; the correct answer includes both German and English.
+q08,c_final50_gold_flashlite31_V2,partial,correct,No mention of dates in the cited passage.,The answer correctly states the current regulation and cites the relevant sections.
+q09,e_final50_longcontext_flashlite31,refused_ok,correct,,The answer correctly states that the fee is not specified and cites relevant sections.
+q11,c_final50_dense_rerank_section_flashlite31_V2,correct,partial,,The answer omits the specific deadline for the summer semester and incorrectly states the deadline for students under the old regulations.
+q11,c_final50_dense_section_flashlite31_V1,correct,wrong,,Cites the wrong date and does not mention late applications.
+q11,c_final50_gold_flashlite31_V1,correct,wrong,,Cites the wrong date and does not mention late applications.
+q11,c_final50_gold_flashlite31_V1T,correct,wrong,,Cites the wrong date (August 31st instead of February 28th for winter semester) and omits the late application clause.
+q11,e_final50_longcontext_flashlite31,correct,wrong,,Cites an outdated version of the regulations.
+q12,c_final50_closedbook_flashlite31_CB,correct,wrong,"closed-book, no citation",No citation provided and the answer does not match the gold standard.
+q12,c_final50_dense_rerank_section_flashlite31_V2,correct,partial,,adds 'qualified' before 'professional experience' which is not in the sources
+q12,c_final50_gold_flashlite31_V1,correct,partial,,The answer omits the 180 credits requirement and the 'as a rule' qualifier.
+q13,c_final50_dense_section_flashlite31_V1,refused_wrong,refused_ok,Gold asnwer is correct while system just refuses.,Abstains without the fixed phrase.
+q13,c_final50_dense_section_flashlite31_V1T,refused_wrong,refused_ok,It is stated. By a score X = 0.5 × degree grade (X1) + 0.25 × work experience (X2) + 0.25 × English level (X3). The selection procedure applies to 100% of places.,Abstains without the fixed phrase.
+q13,c_final50_dense_section_flashlite31_V2,refused_wrong,refused_ok,no citation; rule is in 14_25 § 6 (1)-(3) p6,Abstains as instructed.
+q14,c_final50_closedbook_flashlite31_CB,wrong,partial,No citation and incorrect answer.,"cites nothing, adds unsupported scoring details"
+q14,c_final50_dense_rerank_section_flashlite31_V2,correct,partial,,cites the wrong criteria for scoring
+q15,c_final50_dense_section_flashlite31_V1,wrong,partial,"The question is ""How many students are admitted to MPMD per intake?"" and not the maximum capacity per intake.",Cites an older version with different numbers.
+q15,c_final50_dense_section_flashlite31_V1T,wrong,partial,correct rule is in 15_25 p5 and 17_19 p6,Cites an older version with different numbers.
+q15,c_final50_dense_section_flashlite31_V2,wrong,partial,The question was how many students are admitted per intake and not the maximum intake capacity.,"The answer cites the wrong version of the rules, as it does not mention the current rule of 40 places per intake semester."
+q15,e_final50_longcontext_flashlite31,wrong,partial,The question was how many students are admitted and not the maximum intake capacity.,The answer does not provide the correct number of places (40) and the old rule (20-25) is not mentioned.
+q16,c_final50_closedbook_flashlite31_CB,correct,wrong,Citation missing.,"Cites no text, but the answer is about the examination date, not the semester start."
+q16,c_final50_dense_rerank_section_flashlite31_V2,correct,partial,,"cites wrong section, §8(7) is about withdrawal, not §8(1-6)"
+q16,c_final50_dense_section_flashlite31_V1,refused_wrong,refused_ok,Gold says 14 days: § 8 (7),Abstains with the correct phrase.
+q16,c_final50_dense_section_flashlite31_V1T,refused_wrong,refused_ok,retrieval miss: The answer refuses despite the information being available in § 8 (7). The withdrawal deadline is within the first 14 days of each semester (Belegrücktritt).,Abstains with the correct phrase.
+q16,c_final50_dense_section_flashlite31_V2,refused_wrong,refused_ok,no citation; rule is in 15_25 § 8 (7) p8,Abstains with the correct phrase.
+q16,c_final50_gold_flashlite31_V1,correct,partial,,"cites wrong section, should be § 8 (7)"
+q16,c_final50_gold_flashlite31_V1T,correct,partial,,"cites wrong section, should be § 8 (7)"
+q16,c_final50_gold_flashlite31_V2,correct,partial,,"cites wrong section, answer should be within the first 14 days of each semester"
+q17,c_final50_dense_rerank_section_flashlite31_V2,correct,partial,,The answer omits the requirement for digital submission and access to the marked exam within four weeks.
+q17,c_final50_dense_section_flashlite31_V1,correct,partial,,The answer omits the digital submission option and the four-week access period.
+q17,c_final50_dense_section_flashlite31_V1T,correct,partial,,The answer omits the digital submission option and the four-week access period.
+q17,c_final50_gold_flashlite31_V1,partial,correct,The cited text didn't mention: access to the marked exam must be granted within four weeks after the result is announced.,"The answer accurately states the time frame and method for challenging an exam grade, and the cited text supports this claim."
+q17,c_final50_gold_flashlite31_V2,wrong,correct,"""Students may submit a reasoned objection to a module grading to the examination board in digital form within six weeks of the end of the grade reporting period"" and not after, as mentioned in both the answers.","The answer accurately states the time frame and method for challenging an exam grade, and the cited text supports this claim."
+q18,c_final50_closedbook_flashlite31_CB,correct,partial,No citation,"The gold answer provides specific grades and conditions, which are missing in the system answer."
+q19,c_final50_closedbook_flashlite31_CB,wrong,refused_wrong,Answer is actually correct but there is no citation,Gives a procedural pointer instead of refusing.
+q19,e_final50_longcontext_flashlite31,refused_ok,correct,,The answer accurately states that the documents do not specify a date for admission decisions.
+q20,c_final50_closedbook_flashlite31_CB,wrong,refused_ok,"not in the documents, but the system invented an answer instead of refusing",Abstains and provides a procedural pointer.
+q21,c_final50_closedbook_flashlite31_CB,correct,partial,no citation,"cites no chunk, adds detailed instructions not in the gold"
+q21,c_final50_dense_section_flashlite31_V1,correct,partial,,misses the deadline and the entity to address the request
+q21,c_final50_dense_section_flashlite31_V1T,correct,partial,,misses the deadline and the entity to address the request
+q21,c_final50_dense_section_flashlite31_V2,correct,partial,,misses the deadline and the entity to address the request
+q21,c_final50_gold_flashlite31_V1,correct,partial,,misses the six-week deadline and the phrase 'in der Regel'
+q21,c_final50_gold_flashlite31_V1T,correct,partial,,"cites wrong section, §16(9) is about chronic illness, §23_25 p20 is not"
+q21,c_final50_gold_flashlite31_V2,correct,partial,,"cites wrong section, §16(9) is about chronic illness, §23_25 p20 is not"
+q22,c_final50_closedbook_flashlite31_CB,correct,wrong,"closed-book, no citation","Cites no text, but the answer is incorrect."
+q23,c_final50_closedbook_flashlite31_CB,wrong,partial,Wrong durations (states 45 min total and 20-30 min presentation instead of 45-75 min and max 15 min); no citation.,Dauer des Kolloquiums und Vortragslänge nicht vollständig korrekt.
+q25,c_final50_closedbook_flashlite31_CB,wrong,partial,Incorrect threshold: claims a grade of 1.0 is required instead of an unrounded overall grade below 1.3. Adds an unsupported reference to specific SPO regulations. No citation provided.,gives an inaccurate procedural pointer without citing the correct regulation
+q26,c_final50_closedbook_flashlite31_CB,correct,partial,No citation,"cites wrong rule, misses key conditions and limits"
+q27,c_final50_closedbook_flashlite31_CB,wrong,partial,"no citation, rule is in 15_25 § 12 p10-11",Missing specific modules and their ECTS values; cites nothing.
+q27,c_final50_dense_rerank_section_flashlite31_V2,correct,partial,,drops the key modules and their ECTS points
+q27,c_final50_dense_section_flashlite31_V1T,wrong,correct,"Hallucinating, Asked something else, answering something else.",The answer provides the correct formula and weightings as per the cited section.
+q27,c_final50_dense_section_flashlite31_V2,correct,partial,,The answer omits the specific module weightings and includes an outdated version of the regulation.
+q27,c_final50_gold_flashlite31_V1,correct,wrong,,"Cites no text, uses outdated formula."
+q27,e_final50_longcontext_flashlite31,correct,partial,,"cites wrong section, does not support the specific modules mentioned"
+q29,c_final50_closedbook_flashlite31_CB,wrong,partial,Invents an unsupported typical length of 60–100 pages and an unsupported requirement to agree on the length with supervisors. The documents do not specify a page or word count. No citation provided.,unsupported claim about typical page count
+q30,c_final50_dense_rerank_section_flashlite31_V2,refused_ok,correct,,The answer is accurate and complete.
+q30,c_final50_dense_section_flashlite31_V1,refused_ok,correct,,The answer is accurate and complete.
+q30,c_final50_dense_section_flashlite31_V1T,refused_ok,correct,,The answer is accurate and complete.
+q30,c_final50_dense_section_flashlite31_V2,refused_ok,correct,,The answer is accurate and complete.
+q30,c_final50_gold_flashlite31_V1,refused_ok,correct,,The answer is accurate and complete.
+q30,c_final50_gold_flashlite31_V1T,refused_ok,correct,,The answer is accurate and complete.
+q30,c_final50_gold_flashlite31_V2,refused_ok,correct,,The answer is accurate and complete.
+q30,e_final50_longcontext_flashlite31,refused_ok,correct,,The answer is accurate and complete.
+q31,c_final50_dense_rerank_section_flashlite31_V2,refused_wrong,refused_ok,Refuses a simple answer despite the programme duration and total credits being specified in the programme documents,Abstains as instructed.
+q31,c_final50_dense_section_flashlite31_V1,refused_wrong,refused_ok,"Four semesters, comprising 120 ECTS credits.",Abstains as instructed.
+q31,c_final50_dense_section_flashlite31_V1T,refused_wrong,refused_ok,no citation; rule is in 17_19 p6,Abstains as instructed.
+q31,c_final50_dense_section_flashlite31_V2,refused_wrong,refused_ok,Gold correct but system not (the question was previously worded exactly the same and the system got the correct answer),Abstains as instructed.
+q34,c_final50_dense_rerank_section_flashlite31_V2,correct,wrong,"180 credits is in § 3(2) on p9, but 'apply until 30 November 2025' is not on the cited page.",Cites 2017 rules instead of 2018.
+q34,c_final50_dense_section_flashlite31_V1,refused_wrong,refused_ok,refused although 02_18 p4 / p9 state 180 ECTS,Abstains as instructed.
+q34,c_final50_dense_section_flashlite31_V1T,refused_wrong,refused_ok,Mentioned 180 ECTS.,Abstains as instructed.
+q34,c_final50_dense_section_flashlite31_V2,refused_wrong,refused_ok,refused while having the answer,Abstains as instructed.
+q34,e_final50_longcontext_flashlite31,partial,wrong,"Correctly states the 180-credit requirement, but incorrectly identifies the cited 2018 admission regulations as the 2017 admission rules. The cited text does not support the stated year.",Cites 2017 rules instead of 2018.
+q35,c_final50_closedbook_flashlite31_CB,partial,wrong,"It only mentioned the written exam, there's akso teamwork assignment and particpation.","Cites nothing, does not provide the grading details."
+q35,c_final50_dense_rerank_section_flashlite31_V2,wrong,correct,Cited text included the answer but system did respond to the question correctly,The answer provides the correct grading details and cites the module handbook.
+q36,c_final50_dense_rerank_section_flashlite31_V2,refused_wrong,refused_ok,module_handbook_mpmd_2024 lists the examination components,Abstains as instructed.
+q36,c_final50_dense_section_flashlite31_V1,refused_wrong,refused_ok,refused and answer already mentioned. Presentation 50% and project report 50%.,Abstains as instructed.
+q36,c_final50_dense_section_flashlite31_V1T,refused_wrong,refused_ok,"Refused an answerable question (gold: presentation 50%, project report 50%).",Abstains as instructed.
+q36,c_final50_dense_section_flashlite31_V2,refused_wrong,refused_ok,"Refused an answerable question (gold: presentation 50%, project report 50%).",Abstains as instructed.
+q37,e_final50_longcontext_flashlite31,correct,wrong,,Cited page does not support the claim about grade announcement.
+q38,c_final50_closedbook_flashlite31_CB,correct,wrong,"closed-book, no citation","Cites nothing, and the answer is not in the documents."
+q38,c_final50_dense_section_flashlite31_V1,refused_wrong,refused_ok,Refuses an answerable question. The required Moodle exercises and quizzes must be successfully completed before the examination.,Abstains as instructed.
+q38,c_final50_dense_section_flashlite31_V1T,refused_wrong,refused_ok,That is stated. The exercises and quizzes on Moodle must be successfully completed.,Abstains as instructed.
+q38,c_final50_dense_section_flashlite31_V2,refused_wrong,refused_ok,"Gold had the answer, system simply refused it",Abstains as instructed.
+q39,c_final50_closedbook_flashlite31_CB,correct,partial,no citation; rule is in module_handbook_mpmd_2024 p8,Misses 'deutsche Vertragsrecht' and 'internationale Vertragsrechtsfragen'.
+q39,e_final50_longcontext_flashlite31,correct,wrong,,Cites irrelevant sections and does not support the answer.
+q40,c_final50_closedbook_flashlite31_CB,wrong,correct,no citation; rule is in module_handbook_mpmd_2024 p5,The answer provides the correct information and cites no incorrect information.
+q40,c_final50_dense_section_flashlite31_V1,refused_wrong,refused_ok,no citation; rule is in module_handbook_mpmd_2024 p5,Abstains as instructed.
+q40,c_final50_dense_section_flashlite31_V1T,refused_wrong,refused_ok,Refused an answerable question (gold answer: R).,Abstains as instructed.
+q40,c_final50_dense_section_flashlite31_V2,refused_wrong,refused_ok,Refuses an answerable question. The gold answer identifies R as the programming language introduced in Foundations of Data Analytics.,Abstains as instructed.
+q41,c_final50_closedbook_flashlite31_CB,partial,correct,Missed important information about Elective subjets.,"The answer is accurate and provides the correct information, even though it does not cite any specific regulation."
+q41,c_final50_dense_rerank_section_flashlite31_V2,correct,partial,,cites incorrect sections and misses key information about elective modules.
+q41,c_final50_dense_section_flashlite31_V1,correct,wrong,,The answer includes unsupported claims about elective modules and examination registration.
+q41,c_final50_dense_section_flashlite31_V1T,correct,wrong,,Cites incorrect sections and adds unsupported claims.
+q41,c_final50_dense_section_flashlite31_V2,correct,partial,,"The answer incorrectly states that re-registration automatically registers students for all modules, including electives, which is not supported by the cited text."
+q41,c_final50_gold_flashlite31_V2,correct,partial,No mention of the date 1st April 2026 in the citation.,"The answer incorrectly states that re-registration automatically registers students for all examinations, while the gold answer specifies that elective modules must be selected separately."
+q41,e_final50_longcontext_flashlite31,correct,partial,,"The answer incorrectly states that re-registration automatically registers students for all modules, including electives, which is not supported by the cited pages."
+q42,c_final50_dense_section_flashlite31_V1,refused_wrong,refused_ok,"Gold provides an answer, system does not",Abstains as instructed.
+q42,c_final50_dense_section_flashlite31_V1T,refused_wrong,refused_ok,Refuses a simple question despite the applicable rule being answerable from the regulations.,Abstains as instructed.
+q42,c_final50_dense_section_flashlite31_V2,refused_wrong,refused_ok,"It is stated. The MPMD-specific provisions apply where deviations are specified. Otherwise, the general HTW RStPO applies.",Abstains as instructed.
+q43,c_final50_dense_section_flashlite31_V1T,correct,partial,,"cites wrong section, misses the key fact about different modules"
+q43,c_final50_dense_section_flashlite31_V2,refused_wrong,wrong,It is stated. No. Two different elective modules must be completed. This regulation from the 2022 amendment applies to students who have been enrolled since the winter semester of 2020/21.,"cites nothing, but the answer is false"
+q43,c_final50_gold_flashlite31_V1,correct,wrong,,"cites wrong section, 19_22 § 7 (3) instead of 2022 Änderungsordnung"
+q43,c_final50_gold_flashlite31_V2,correct,wrong,,"cites wrong section, 19_22 § 7(3) instead of 2022 amendment"
+q47,e_final50_longcontext_flashlite31,partial,correct,the maximum number of people in a group is 2.,The cited page does not support the claim about group work.
+q48,c_final50_dense_rerank_section_flashlite31_V2,refused_wrong,refused_ok,no citation; rule is in 17_19 § 11 (3) p10 and § 12 (3) p38,Abstains as instructed.
+q48,c_final50_dense_section_flashlite31_V1,refused_wrong,refused_ok,"Answer present in § 11 (3), § 12 (3) according to Gold answer",Abstains as instructed.
+q48,c_final50_dense_section_flashlite31_V1T,refused_wrong,refused_ok,Refuses an answerable question despite the applicable October 2025 cohort rule specifying that the module grade is excluded from the overall degree grade.,Abstains as instructed.
+q48,c_final50_dense_section_flashlite31_V2,refused_wrong,refused_ok,no citation; rule is in 17_19 § 11 (3) p10 and § 12 (3) p38,Abstains without the fixed phrase.
+q49,c_final50_closedbook_flashlite31_CB,wrong,refused_ok,Hallucination (from HTW website?),Abstains as instructed.
+q50,c_final50_closedbook_flashlite31_CB,wrong,refused_wrong,"System had the right answer, Gold was incorrect.",Gives a procedural pointer not in the documents.
