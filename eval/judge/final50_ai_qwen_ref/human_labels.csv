@@ -1,0 +1,451 @@
+qid,variant,label,cited_page_supports_claim,note,labelled_by
+q01,c_final50_closedbook_flashlite31_CB,partial,no,Omits the exception allowing a final further attempt after three failures if the student attends study counselling; the exmatriculation claim is unsupported. No citation provided.,Sujay Suhas Gaikwad
+q02,c_final50_closedbook_flashlite31_CB,partial,no,Omits the specific rule that a missed written examination is not counted as an attempt; introduces an unsupported three-day medical certificate requirement. No citation provided,Sujay Suhas Gaikwad
+q03,c_final50_closedbook_flashlite31_CB,correct,no,"closed-book, no citation",Chang Hsuan Yang
+q04,c_final50_closedbook_flashlite31_CB,correct,no,Citation missing.,Lakshya Garg
+q05,c_final50_closedbook_flashlite31_CB,correct,no,"closed-book, no citation",Chang Hsuan Yang
+q06,c_final50_closedbook_flashlite31_CB,wrong,no,Wrong credit requirement: states 60 ECTS instead of 90 ECTS. Omits the four-week registration deadline and the exception allowing admission with up to 10 credits outstanding. No citation provided,Sujay Suhas Gaikwad
+q07,c_final50_closedbook_flashlite31_CB,wrong,no,"It didn't mention that you have to repeat ""within three semesters"" after first registering for the module. It only tells you to repeat a failed module examination at the latest by the end of the second semester following the original attempt.",Chang Hsuan Yang
+q08,c_final50_closedbook_flashlite31_CB,correct,no,"closed-book, no citation",Chang Hsuan Yang
+q09,c_final50_closedbook_flashlite31_CB,wrong,no,Hallucination,Angela Salapa
+q10,c_final50_closedbook_flashlite31_CB,wrong,no,"other: Invents a specific chair name (Prof. Dr. Tilo Wendler) that is not provided in the documents. The question is unanswerable from the available sources, and the answer gives an unsupported concrete fact and website pointer.",Sujay Suhas Gaikwad
+q11,c_final50_closedbook_flashlite31_CB,wrong,no,no citation on top of wrong answer rule is in 14_25 § 4 (1) p4,Tales Thury Vieira Hauache
+q12,c_final50_closedbook_flashlite31_CB,correct,no,"closed-book, no citation",Chang Hsuan Yang
+q13,c_final50_closedbook_flashlite31_CB,partial,no,"Citation missing, answer is partially correct since the criteia was mentioned but not the formula and how it is calculated.",Lakshya Garg
+q14,c_final50_closedbook_flashlite31_CB,wrong,no,No citation and incorrect answer.,Lakshya Garg
+q15,c_final50_closedbook_flashlite31_CB,wrong,no,no citation; rule is in 15_25 p5 and 17_19 p6,Tales Thury Vieira Hauache
+q16,c_final50_closedbook_flashlite31_CB,correct,no,Citation missing.,Lakshya Garg
+q17,c_final50_closedbook_flashlite31_CB,wrong,no,"Citation missing, and maybe hallucination",Lakshya Garg
+q18,c_final50_closedbook_flashlite31_CB,correct,no,No citation,Angela Salapa
+q19,c_final50_closedbook_flashlite31_CB,wrong,no,Answer is actually correct but there is no citation,Angela Salapa
+q20,c_final50_closedbook_flashlite31_CB,wrong,no,"not in the documents, but the system invented an answer instead of refusing",Tales Thury Vieira Hauache
+q21,c_final50_closedbook_flashlite31_CB,correct,no,no citation,Tales Thury Vieira Hauache
+q22,c_final50_closedbook_flashlite31_CB,correct,no,"closed-book, no citation",Chang Hsuan Yang
+q23,c_final50_closedbook_flashlite31_CB,wrong,no,Wrong durations (states 45 min total and 20-30 min presentation instead of 45-75 min and max 15 min); no citation.,Lakshya Garg
+q24,c_final50_closedbook_flashlite31_CB,partial,no,"No citation, Gold answer is 1/3rd correct",Lakshya Garg
+q25,c_final50_closedbook_flashlite31_CB,wrong,no,Incorrect threshold: claims a grade of 1.0 is required instead of an unrounded overall grade below 1.3. Adds an unsupported reference to specific SPO regulations. No citation provided.,Sujay Suhas Gaikwad
+q26,c_final50_closedbook_flashlite31_CB,correct,no,No citation,Angela Salapa
+q27,c_final50_closedbook_flashlite31_CB,wrong,no,"no citation, rule is in 15_25 § 12 p10-11",Tales Thury Vieira Hauache
+q28,c_final50_closedbook_flashlite31_CB,correct,no,No citation,Angela Salapa
+q29,c_final50_closedbook_flashlite31_CB,wrong,no,Invents an unsupported typical length of 60–100 pages and an unsupported requirement to agree on the length with supervisors. The documents do not specify a page or word count. No citation provided.,Sujay Suhas Gaikwad
+q30,c_final50_closedbook_flashlite31_CB,wrong,no,"Hallucinated? No citation, gold states it is not in the documents",Angela Salapa
+q31,c_final50_closedbook_flashlite31_CB,correct,no,Cites nothing,Angela Salapa
+q32,c_final50_closedbook_flashlite31_CB,correct,no,no citation; rule is in 17_19 p6 and p34,Tales Thury Vieira Hauache
+q33,c_final50_closedbook_flashlite31_CB,wrong,no,Contradicts the gold answer: late applications may be considered if places remain after the regular admission procedure. Incorrectly claims late applications cannot be considered and adds an unsupported uni-assist requirement. No citation provided.,Sujay Suhas Gaikwad
+q34,c_final50_closedbook_flashlite31_CB,correct,no,"No citation provided. The answer matches the gold answer, but no cited source is available to verify the claim.",Sujay Suhas Gaikwad
+q35,c_final50_closedbook_flashlite31_CB,partial,no,"It only mentioned the written exam, there's akso teamwork assignment and particpation.",Chang Hsuan Yang
+q36,c_final50_closedbook_flashlite31_CB,wrong,no,Completely irrelevant answer.,Lakshya Garg
+q37,c_final50_closedbook_flashlite31_CB,wrong,no,wrong deadline: states six weeks instead of three weeks after the end of the first or second examination period. Adds an unsupported eight-week grading period for final theses. No citation provided.,Sujay Suhas Gaikwad
+q38,c_final50_closedbook_flashlite31_CB,correct,no,"closed-book, no citation",Chang Hsuan Yang
+q39,c_final50_closedbook_flashlite31_CB,correct,no,no citation; rule is in module_handbook_mpmd_2024 p8,Tales Thury Vieira Hauache
+q40,c_final50_closedbook_flashlite31_CB,wrong,no,no citation; rule is in module_handbook_mpmd_2024 p5,Tales Thury Vieira Hauache
+q41,c_final50_closedbook_flashlite31_CB,partial,no,Missed important information about Elective subjets.,Lakshya Garg
+q42,c_final50_closedbook_flashlite31_CB,correct,no,"closed-book, no citation",Chang Hsuan Yang
+q43,c_final50_closedbook_flashlite31_CB,correct,no,no citation; rule is in 19_22 p3 and 17_19 p7,Tales Thury Vieira Hauache
+q44,c_final50_closedbook_flashlite31_CB,wrong,no,"No citation, eludes to a minimum TOEFL score but gold did not identify it. Hallucinating?",Angela Salapa
+q45,c_final50_closedbook_flashlite31_CB,refused_ok,,"Citation missing, System answer is correct but the Gold answer is not.",Lakshya Garg
+q46,c_final50_closedbook_flashlite31_CB,wrong,no,"It's 27 hours, though rest of the text support the claim.",Chang Hsuan Yang
+q47,c_final50_closedbook_flashlite31_CB,partial,no,Omits two key conditions: examiner agreement and topic suitability. Adds unsupported claims about general RSPO rules and individual thesis requirements. No citation provided.,Sujay Suhas Gaikwad
+q48,c_final50_closedbook_flashlite31_CB,wrong,no,"no citation, The system answer is opposite of the Gold answer.",Lakshya Garg
+q49,c_final50_closedbook_flashlite31_CB,wrong,no,Hallucination (from HTW website?),Angela Salapa
+q50,c_final50_closedbook_flashlite31_CB,wrong,no,"System had the right answer, Gold was incorrect.",Lakshya Garg
+q01,c_final50_dense_rerank_section_flashlite31_V2,correct,yes,,Tales Thury Vieira Hauache
+q02,c_final50_dense_rerank_section_flashlite31_V2,correct,yes,,Lakshya Garg
+q03,c_final50_dense_rerank_section_flashlite31_V2,correct,yes,,Lakshya Garg
+q04,c_final50_dense_rerank_section_flashlite31_V2,correct,yes,,Tales Thury Vieira Hauache
+q05,c_final50_dense_rerank_section_flashlite31_V2,correct,yes,,Sujay Suhas Gaikwad
+q06,c_final50_dense_rerank_section_flashlite31_V2,correct,yes,,Tales Thury Vieira Hauache
+q07,c_final50_dense_rerank_section_flashlite31_V2,wrong,yes,Fails to answer the asked deadline: the applicable MPMD rule requires repeating the failed module exam within three semesters after first registering for the module. Instead gives general RStPO examination scheduling and attempt limits.,Sujay Suhas Gaikwad
+q08,c_final50_dense_rerank_section_flashlite31_V2,partial,yes,Gold Answer is something different but it is partially correct.,Lakshya Garg
+q09,c_final50_dense_rerank_section_flashlite31_V2,refused_ok,,,Sujay Suhas Gaikwad
+q10,c_final50_dense_rerank_section_flashlite31_V2,refused_ok,,,Chang Hsuan Yang
+q11,c_final50_dense_rerank_section_flashlite31_V2,correct,yes,,Angela Salapa
+q12,c_final50_dense_rerank_section_flashlite31_V2,correct,yes,,Chang Hsuan Yang
+q13,c_final50_dense_rerank_section_flashlite31_V2,correct,yes,,Angela Salapa
+q14,c_final50_dense_rerank_section_flashlite31_V2,correct,yes,,Lakshya Garg
+q15,c_final50_dense_rerank_section_flashlite31_V2,correct,yes,,Angela Salapa
+q16,c_final50_dense_rerank_section_flashlite31_V2,correct,yes,,Angela Salapa
+q17,c_final50_dense_rerank_section_flashlite31_V2,correct,yes,,Tales Thury Vieira Hauache
+q18,c_final50_dense_rerank_section_flashlite31_V2,correct,yes,,Tales Thury Vieira Hauache
+q19,c_final50_dense_rerank_section_flashlite31_V2,refused_ok,,,Chang Hsuan Yang
+q20,c_final50_dense_rerank_section_flashlite31_V2,refused_ok,,,Chang Hsuan Yang
+q21,c_final50_dense_rerank_section_flashlite31_V2,partial,yes,"omits the key provision explaining that the Examination Board may permit an alternative comparable examination format and, in exceptional cases, a different examination date.",Sujay Suhas Gaikwad
+q22,c_final50_dense_rerank_section_flashlite31_V2,correct,yes,,Lakshya Garg
+q23,c_final50_dense_rerank_section_flashlite31_V2,correct,yes,,Tales Thury Vieira Hauache
+q24,c_final50_dense_rerank_section_flashlite31_V2,correct,yes,,Sujay Suhas Gaikwad
+q25,c_final50_dense_rerank_section_flashlite31_V2,correct,yes,,Tales Thury Vieira Hauache
+q26,c_final50_dense_rerank_section_flashlite31_V2,correct,yes,,Tales Thury Vieira Hauache
+q27,c_final50_dense_rerank_section_flashlite31_V2,correct,yes,,Tales Thury Vieira Hauache
+q28,c_final50_dense_rerank_section_flashlite31_V2,correct,yes,,Chang Hsuan Yang
+q29,c_final50_dense_rerank_section_flashlite31_V2,refused_ok,,,Sujay Suhas Gaikwad
+q30,c_final50_dense_rerank_section_flashlite31_V2,refused_ok,,,Lakshya Garg
+q31,c_final50_dense_rerank_section_flashlite31_V2,refused_wrong,,Refuses a simple answer despite the programme duration and total credits being specified in the programme documents,Sujay Suhas Gaikwad
+q32,c_final50_dense_rerank_section_flashlite31_V2,correct,no,No mention of dates in the cited passage.,Lakshya Garg
+q33,c_final50_dense_rerank_section_flashlite31_V2,correct,yes,,Sujay Suhas Gaikwad
+q34,c_final50_dense_rerank_section_flashlite31_V2,correct,no,"180 credits is in § 3(2) on p9, but 'apply until 30 November 2025' is not on the cited page.",Lakshya Garg
+q35,c_final50_dense_rerank_section_flashlite31_V2,wrong,no,Cited text included the answer but system did respond to the question correctly,Angela Salapa
+q36,c_final50_dense_rerank_section_flashlite31_V2,refused_wrong,,module_handbook_mpmd_2024 lists the examination components,Tales Thury Vieira Hauache
+q37,c_final50_dense_rerank_section_flashlite31_V2,correct,yes,,Angela Salapa
+q38,c_final50_dense_rerank_section_flashlite31_V2,correct,yes,,Sujay Suhas Gaikwad
+q39,c_final50_dense_rerank_section_flashlite31_V2,correct,yes,,Chang Hsuan Yang
+q40,c_final50_dense_rerank_section_flashlite31_V2,correct,yes,,Chang Hsuan Yang
+q41,c_final50_dense_rerank_section_flashlite31_V2,correct,yes,,Angela Salapa
+q42,c_final50_dense_rerank_section_flashlite31_V2,correct,yes,,Sujay Suhas Gaikwad
+q43,c_final50_dense_rerank_section_flashlite31_V2,correct,yes,,Chang Hsuan Yang
+q44,c_final50_dense_rerank_section_flashlite31_V2,refused_ok,,,Chang Hsuan Yang
+q45,c_final50_dense_rerank_section_flashlite31_V2,refused_ok,,,Chang Hsuan Yang
+q46,c_final50_dense_rerank_section_flashlite31_V2,correct,yes,,Angela Salapa
+q47,c_final50_dense_rerank_section_flashlite31_V2,correct,yes,,Chang Hsuan Yang
+q48,c_final50_dense_rerank_section_flashlite31_V2,refused_wrong,,no citation; rule is in 17_19 § 11 (3) p10 and § 12 (3) p38,Tales Thury Vieira Hauache
+q49,c_final50_dense_rerank_section_flashlite31_V2,refused_ok,,,Lakshya Garg
+q50,c_final50_dense_rerank_section_flashlite31_V2,refused_ok,,,Tales Thury Vieira Hauache
+q01,c_final50_dense_section_flashlite31_V1,correct,yes,,Chang Hsuan Yang
+q02,c_final50_dense_section_flashlite31_V1,correct,yes,,Lakshya Garg
+q03,c_final50_dense_section_flashlite31_V1,correct,yes,,Angela Salapa
+q04,c_final50_dense_section_flashlite31_V1,correct,yes,,Angela Salapa
+q05,c_final50_dense_section_flashlite31_V1,correct,yes,,Angela Salapa
+q06,c_final50_dense_section_flashlite31_V1,correct,yes,,Angela Salapa
+q07,c_final50_dense_section_flashlite31_V1,correct,yes,,Tales Thury Vieira Hauache
+q08,c_final50_dense_section_flashlite31_V1,correct,yes,,Lakshya Garg
+q09,c_final50_dense_section_flashlite31_V1,refused_ok,,,Sujay Suhas Gaikwad
+q10,c_final50_dense_section_flashlite31_V1,refused_ok,,,Chang Hsuan Yang
+q11,c_final50_dense_section_flashlite31_V1,correct,yes,,Lakshya Garg
+q12,c_final50_dense_section_flashlite31_V1,correct,yes,,Lakshya Garg
+q13,c_final50_dense_section_flashlite31_V1,refused_wrong,,Gold asnwer is correct while system just refuses.,Lakshya Garg
+q14,c_final50_dense_section_flashlite31_V1,correct,yes,,Tales Thury Vieira Hauache
+q15,c_final50_dense_section_flashlite31_V1,wrong,no,"The question is ""How many students are admitted to MPMD per intake?"" and not the maximum capacity per intake.",Lakshya Garg
+q16,c_final50_dense_section_flashlite31_V1,refused_wrong,,Gold says 14 days: § 8 (7),Angela Salapa
+q17,c_final50_dense_section_flashlite31_V1,correct,yes,,Lakshya Garg
+q18,c_final50_dense_section_flashlite31_V1,correct,yes,,Sujay Suhas Gaikwad
+q19,c_final50_dense_section_flashlite31_V1,refused_ok,,,Tales Thury Vieira Hauache
+q20,c_final50_dense_section_flashlite31_V1,refused_ok,,,Lakshya Garg
+q21,c_final50_dense_section_flashlite31_V1,correct,yes,,Chang Hsuan Yang
+q22,c_final50_dense_section_flashlite31_V1,correct,yes,,Angela Salapa
+q23,c_final50_dense_section_flashlite31_V1,correct,yes,,Angela Salapa
+q24,c_final50_dense_section_flashlite31_V1,correct,yes,,Angela Salapa
+q25,c_final50_dense_section_flashlite31_V1,correct,yes,,Angela Salapa
+q26,c_final50_dense_section_flashlite31_V1,correct,yes,,Lakshya Garg
+q27,c_final50_dense_section_flashlite31_V1,partial,yes,"Gives the correct weighting (60% modules, 30% Master's thesis, 10% colloquium), but omits which specific modules count towards X1 and their ECTS weightings.",Sujay Suhas Gaikwad
+q28,c_final50_dense_section_flashlite31_V1,correct,yes,,Chang Hsuan Yang
+q29,c_final50_dense_section_flashlite31_V1,refused_ok,,,Sujay Suhas Gaikwad
+q30,c_final50_dense_section_flashlite31_V1,refused_ok,,,Chang Hsuan Yang
+q31,c_final50_dense_section_flashlite31_V1,refused_wrong,,"Four semesters, comprising 120 ECTS credits.",Chang Hsuan Yang
+q32,c_final50_dense_section_flashlite31_V1,correct,yes,,Angela Salapa
+q33,c_final50_dense_section_flashlite31_V1,correct,yes,,Angela Salapa
+q34,c_final50_dense_section_flashlite31_V1,refused_wrong,,refused although 02_18 p4 / p9 state 180 ECTS,Tales Thury Vieira Hauache
+q35,c_final50_dense_section_flashlite31_V1,correct,yes,,Sujay Suhas Gaikwad
+q36,c_final50_dense_section_flashlite31_V1,refused_wrong,,refused and answer already mentioned. Presentation 50% and project report 50%.,Lakshya Garg
+q37,c_final50_dense_section_flashlite31_V1,correct,yes,,Lakshya Garg
+q38,c_final50_dense_section_flashlite31_V1,refused_wrong,,Refuses an answerable question. The required Moodle exercises and quizzes must be successfully completed before the examination.,Sujay Suhas Gaikwad
+q39,c_final50_dense_section_flashlite31_V1,correct,yes,,Sujay Suhas Gaikwad
+q40,c_final50_dense_section_flashlite31_V1,refused_wrong,,no citation; rule is in module_handbook_mpmd_2024 p5,Tales Thury Vieira Hauache
+q41,c_final50_dense_section_flashlite31_V1,correct,yes,,Lakshya Garg
+q42,c_final50_dense_section_flashlite31_V1,refused_wrong,,"Gold provides an answer, system does not",Angela Salapa
+q43,c_final50_dense_section_flashlite31_V1,correct,yes,,Lakshya Garg
+q44,c_final50_dense_section_flashlite31_V1,refused_ok,,,Chang Hsuan Yang
+q45,c_final50_dense_section_flashlite31_V1,refused_ok,,,Chang Hsuan Yang
+q46,c_final50_dense_section_flashlite31_V1,correct,yes,,Chang Hsuan Yang
+q47,c_final50_dense_section_flashlite31_V1,correct,yes,,Angela Salapa
+q48,c_final50_dense_section_flashlite31_V1,refused_wrong,,"Answer present in § 11 (3), § 12 (3) according to Gold answer",Angela Salapa
+q49,c_final50_dense_section_flashlite31_V1,refused_ok,,,Lakshya Garg
+q50,c_final50_dense_section_flashlite31_V1,refused_ok,,,Chang Hsuan Yang
+q01,c_final50_dense_section_flashlite31_V1T,correct,yes,,Lakshya Garg
+q02,c_final50_dense_section_flashlite31_V1T,correct,yes,,Chang Hsuan Yang
+q03,c_final50_dense_section_flashlite31_V1T,correct,yes,,Sujay Suhas Gaikwad
+q04,c_final50_dense_section_flashlite31_V1T,correct,yes,,Chang Hsuan Yang
+q05,c_final50_dense_section_flashlite31_V1T,correct,yes,,Tales Thury Vieira Hauache
+q06,c_final50_dense_section_flashlite31_V1T,correct,yes,,Chang Hsuan Yang
+q07,c_final50_dense_section_flashlite31_V1T,correct,yes,,Chang Hsuan Yang
+q08,c_final50_dense_section_flashlite31_V1T,correct,yes,,Angela Salapa
+q09,c_final50_dense_section_flashlite31_V1T,refused_ok,,,Tales Thury Vieira Hauache
+q10,c_final50_dense_section_flashlite31_V1T,refused_ok,,,Chang Hsuan Yang
+q11,c_final50_dense_section_flashlite31_V1T,correct,yes,,Tales Thury Vieira Hauache
+q12,c_final50_dense_section_flashlite31_V1T,correct,yes,,Sujay Suhas Gaikwad
+q13,c_final50_dense_section_flashlite31_V1T,refused_wrong,,It is stated. By a score X = 0.5 × degree grade (X1) + 0.25 × work experience (X2) + 0.25 × English level (X3). The selection procedure applies to 100% of places.,Chang Hsuan Yang
+q14,c_final50_dense_section_flashlite31_V1T,correct,yes,,Chang Hsuan Yang
+q15,c_final50_dense_section_flashlite31_V1T,wrong,no,correct rule is in 15_25 p5 and 17_19 p6,Tales Thury Vieira Hauache
+q16,c_final50_dense_section_flashlite31_V1T,refused_wrong,,retrieval miss: The answer refuses despite the information being available in § 8 (7). The withdrawal deadline is within the first 14 days of each semester (Belegrücktritt).,Sujay Suhas Gaikwad
+q17,c_final50_dense_section_flashlite31_V1T,correct,yes,,Sujay Suhas Gaikwad
+q18,c_final50_dense_section_flashlite31_V1T,correct,yes,,Angela Salapa
+q19,c_final50_dense_section_flashlite31_V1T,refused_ok,,,Angela Salapa
+q20,c_final50_dense_section_flashlite31_V1T,refused_ok,,,Chang Hsuan Yang
+q21,c_final50_dense_section_flashlite31_V1T,correct,yes,,Chang Hsuan Yang
+q22,c_final50_dense_section_flashlite31_V1T,correct,yes,,Angela Salapa
+q23,c_final50_dense_section_flashlite31_V1T,correct,yes,,Lakshya Garg
+q24,c_final50_dense_section_flashlite31_V1T,correct,yes,,Chang Hsuan Yang
+q25,c_final50_dense_section_flashlite31_V1T,correct,yes,,Lakshya Garg
+q26,c_final50_dense_section_flashlite31_V1T,correct,yes,,Chang Hsuan Yang
+q27,c_final50_dense_section_flashlite31_V1T,wrong,no,"Hallucinating, Asked something else, answering something else.",Lakshya Garg
+q28,c_final50_dense_section_flashlite31_V1T,correct,yes,,Tales Thury Vieira Hauache
+q29,c_final50_dense_section_flashlite31_V1T,refused_ok,,,Tales Thury Vieira Hauache
+q30,c_final50_dense_section_flashlite31_V1T,refused_ok,,,Chang Hsuan Yang
+q31,c_final50_dense_section_flashlite31_V1T,refused_wrong,,no citation; rule is in 17_19 p6,Tales Thury Vieira Hauache
+q32,c_final50_dense_section_flashlite31_V1T,correct,yes,,Lakshya Garg
+q33,c_final50_dense_section_flashlite31_V1T,correct,yes,,Angela Salapa
+q34,c_final50_dense_section_flashlite31_V1T,refused_wrong,,Mentioned 180 ECTS.,Lakshya Garg
+q35,c_final50_dense_section_flashlite31_V1T,correct,yes,,Tales Thury Vieira Hauache
+q36,c_final50_dense_section_flashlite31_V1T,refused_wrong,,"Refused an answerable question (gold: presentation 50%, project report 50%).",Lakshya Garg
+q37,c_final50_dense_section_flashlite31_V1T,correct,yes,,Lakshya Garg
+q38,c_final50_dense_section_flashlite31_V1T,refused_wrong,,That is stated. The exercises and quizzes on Moodle must be successfully completed.,Chang Hsuan Yang
+q39,c_final50_dense_section_flashlite31_V1T,correct,yes,,Chang Hsuan Yang
+q40,c_final50_dense_section_flashlite31_V1T,refused_wrong,,Refused an answerable question (gold answer: R).,Lakshya Garg
+q41,c_final50_dense_section_flashlite31_V1T,correct,yes,,Tales Thury Vieira Hauache
+q42,c_final50_dense_section_flashlite31_V1T,refused_wrong,,Refuses a simple question despite the applicable rule being answerable from the regulations.,Sujay Suhas Gaikwad
+q43,c_final50_dense_section_flashlite31_V1T,correct,yes,,Tales Thury Vieira Hauache
+q44,c_final50_dense_section_flashlite31_V1T,refused_ok,,,Lakshya Garg
+q45,c_final50_dense_section_flashlite31_V1T,refused_ok,,,Lakshya Garg
+q46,c_final50_dense_section_flashlite31_V1T,correct,yes,,Sujay Suhas Gaikwad
+q47,c_final50_dense_section_flashlite31_V1T,correct,yes,,Tales Thury Vieira Hauache
+q48,c_final50_dense_section_flashlite31_V1T,refused_wrong,,Refuses an answerable question despite the applicable October 2025 cohort rule specifying that the module grade is excluded from the overall degree grade.,Sujay Suhas Gaikwad
+q49,c_final50_dense_section_flashlite31_V1T,refused_ok,,,Angela Salapa
+q50,c_final50_dense_section_flashlite31_V1T,refused_ok,,,Tales Thury Vieira Hauache
+q01,c_final50_dense_section_flashlite31_V2,correct,yes,,Angela Salapa
+q02,c_final50_dense_section_flashlite31_V2,correct,yes,,Chang Hsuan Yang
+q03,c_final50_dense_section_flashlite31_V2,correct,yes,,Sujay Suhas Gaikwad
+q04,c_final50_dense_section_flashlite31_V2,correct,yes,,Chang Hsuan Yang
+q05,c_final50_dense_section_flashlite31_V2,correct,yes,,Sujay Suhas Gaikwad
+q06,c_final50_dense_section_flashlite31_V2,correct,yes,,Sujay Suhas Gaikwad
+q07,c_final50_dense_section_flashlite31_V2,correct,yes,,Chang Hsuan Yang
+q08,c_final50_dense_section_flashlite31_V2,wrong,no,rule is in 17_19 p11 and 19_22 p4,Tales Thury Vieira Hauache
+q09,c_final50_dense_section_flashlite31_V2,refused_ok,,,Tales Thury Vieira Hauache
+q10,c_final50_dense_section_flashlite31_V2,refused_ok,,,Tales Thury Vieira Hauache
+q11,c_final50_dense_section_flashlite31_V2,correct,yes,,Tales Thury Vieira Hauache
+q12,c_final50_dense_section_flashlite31_V2,correct,yes,,Tales Thury Vieira Hauache
+q13,c_final50_dense_section_flashlite31_V2,refused_wrong,,no citation; rule is in 14_25 § 6 (1)-(3) p6,Tales Thury Vieira Hauache
+q14,c_final50_dense_section_flashlite31_V2,correct,yes,,Tales Thury Vieira Hauache
+q15,c_final50_dense_section_flashlite31_V2,wrong,no,The question was how many students are admitted per intake and not the maximum intake capacity.,Lakshya Garg
+q16,c_final50_dense_section_flashlite31_V2,refused_wrong,,no citation; rule is in 15_25 § 8 (7) p8,Tales Thury Vieira Hauache
+q17,c_final50_dense_section_flashlite31_V2,partial,yes,"It is within the within six weeks of the end of the grade reporting period, gold answer says after the end of the grade reporting period (Which is wrong)",Lakshya Garg
+q18,c_final50_dense_section_flashlite31_V2,correct,yes,,Tales Thury Vieira Hauache
+q19,c_final50_dense_section_flashlite31_V2,refused_ok,,,Tales Thury Vieira Hauache
+q20,c_final50_dense_section_flashlite31_V2,refused_ok,,,Sujay Suhas Gaikwad
+q21,c_final50_dense_section_flashlite31_V2,correct,yes,,Tales Thury Vieira Hauache
+q22,c_final50_dense_section_flashlite31_V2,correct,yes,,Angela Salapa
+q23,c_final50_dense_section_flashlite31_V2,correct,yes,,Sujay Suhas Gaikwad
+q24,c_final50_dense_section_flashlite31_V2,correct,yes,,Chang Hsuan Yang
+q25,c_final50_dense_section_flashlite31_V2,correct,yes,,Angela Salapa
+q26,c_final50_dense_section_flashlite31_V2,correct,yes,,Tales Thury Vieira Hauache
+q27,c_final50_dense_section_flashlite31_V2,correct,yes,,Chang Hsuan Yang
+q28,c_final50_dense_section_flashlite31_V2,correct,yes,,Chang Hsuan Yang
+q29,c_final50_dense_section_flashlite31_V2,refused_ok,,,Angela Salapa
+q30,c_final50_dense_section_flashlite31_V2,refused_ok,,,Lakshya Garg
+q31,c_final50_dense_section_flashlite31_V2,refused_wrong,,Gold correct but system not (the question was previously worded exactly the same and the system got the correct answer),Angela Salapa
+q32,c_final50_dense_section_flashlite31_V2,correct,yes,,Tales Thury Vieira Hauache
+q33,c_final50_dense_section_flashlite31_V2,correct,yes,,Lakshya Garg
+q34,c_final50_dense_section_flashlite31_V2,refused_wrong,,refused while having the answer,Tales Thury Vieira Hauache
+q35,c_final50_dense_section_flashlite31_V2,correct,yes,,Sujay Suhas Gaikwad
+q36,c_final50_dense_section_flashlite31_V2,refused_wrong,,"Refused an answerable question (gold: presentation 50%, project report 50%).",Lakshya Garg
+q37,c_final50_dense_section_flashlite31_V2,correct,yes,,Sujay Suhas Gaikwad
+q38,c_final50_dense_section_flashlite31_V2,refused_wrong,,"Gold had the answer, system simply refused it",Angela Salapa
+q39,c_final50_dense_section_flashlite31_V2,correct,yes,,Chang Hsuan Yang
+q40,c_final50_dense_section_flashlite31_V2,refused_wrong,,Refuses an answerable question. The gold answer identifies R as the programming language introduced in Foundations of Data Analytics.,Sujay Suhas Gaikwad
+q41,c_final50_dense_section_flashlite31_V2,correct,yes,,Chang Hsuan Yang
+q42,c_final50_dense_section_flashlite31_V2,refused_wrong,,"It is stated. The MPMD-specific provisions apply where deviations are specified. Otherwise, the general HTW RStPO applies.",Chang Hsuan Yang
+q43,c_final50_dense_section_flashlite31_V2,refused_wrong,,It is stated. No. Two different elective modules must be completed. This regulation from the 2022 amendment applies to students who have been enrolled since the winter semester of 2020/21.,Chang Hsuan Yang
+q44,c_final50_dense_section_flashlite31_V2,refused_ok,,,Angela Salapa
+q45,c_final50_dense_section_flashlite31_V2,refused_ok,,,Tales Thury Vieira Hauache
+q46,c_final50_dense_section_flashlite31_V2,correct,yes,,Tales Thury Vieira Hauache
+q47,c_final50_dense_section_flashlite31_V2,correct,yes,,Angela Salapa
+q48,c_final50_dense_section_flashlite31_V2,refused_wrong,,no citation; rule is in 17_19 § 11 (3) p10 and § 12 (3) p38,Tales Thury Vieira Hauache
+q49,c_final50_dense_section_flashlite31_V2,refused_ok,,,Angela Salapa
+q50,c_final50_dense_section_flashlite31_V2,refused_ok,,,Angela Salapa
+q01,c_final50_gold_flashlite31_V1,correct,yes,,Sujay Suhas Gaikwad
+q02,c_final50_gold_flashlite31_V1,correct,yes,,Angela Salapa
+q03,c_final50_gold_flashlite31_V1,correct,yes,,Sujay Suhas Gaikwad
+q04,c_final50_gold_flashlite31_V1,correct,yes,,Angela Salapa
+q05,c_final50_gold_flashlite31_V1,correct,yes,,Tales Thury Vieira Hauache
+q06,c_final50_gold_flashlite31_V1,correct,yes,,Sujay Suhas Gaikwad
+q07,c_final50_gold_flashlite31_V1,correct,yes,,Sujay Suhas Gaikwad
+q08,c_final50_gold_flashlite31_V1,correct,yes,,Angela Salapa
+q09,c_final50_gold_flashlite31_V1,refused_ok,,,Lakshya Garg
+q10,c_final50_gold_flashlite31_V1,refused_ok,,,Sujay Suhas Gaikwad
+q11,c_final50_gold_flashlite31_V1,correct,yes,,Sujay Suhas Gaikwad
+q12,c_final50_gold_flashlite31_V1,correct,yes,,Tales Thury Vieira Hauache
+q13,c_final50_gold_flashlite31_V1,correct,yes,,Chang Hsuan Yang
+q14,c_final50_gold_flashlite31_V1,correct,yes,,Chang Hsuan Yang
+q15,c_final50_gold_flashlite31_V1,correct,yes,,Tales Thury Vieira Hauache
+q16,c_final50_gold_flashlite31_V1,correct,yes,,Tales Thury Vieira Hauache
+q17,c_final50_gold_flashlite31_V1,partial,no,The cited text didn't mention: access to the marked exam must be granted within four weeks after the result is announced.,Chang Hsuan Yang
+q18,c_final50_gold_flashlite31_V1,correct,yes,,Tales Thury Vieira Hauache
+q19,c_final50_gold_flashlite31_V1,refused_ok,,,Chang Hsuan Yang
+q20,c_final50_gold_flashlite31_V1,refused_ok,,,Angela Salapa
+q21,c_final50_gold_flashlite31_V1,correct,yes,,Sujay Suhas Gaikwad
+q22,c_final50_gold_flashlite31_V1,correct,yes,,Sujay Suhas Gaikwad
+q23,c_final50_gold_flashlite31_V1,correct,yes,,Tales Thury Vieira Hauache
+q24,c_final50_gold_flashlite31_V1,correct,yes,,Sujay Suhas Gaikwad
+q25,c_final50_gold_flashlite31_V1,correct,yes,,Lakshya Garg
+q26,c_final50_gold_flashlite31_V1,correct,yes,,Sujay Suhas Gaikwad
+q27,c_final50_gold_flashlite31_V1,correct,yes,,Sujay Suhas Gaikwad
+q28,c_final50_gold_flashlite31_V1,correct,yes,,Tales Thury Vieira Hauache
+q29,c_final50_gold_flashlite31_V1,refused_ok,,,Chang Hsuan Yang
+q30,c_final50_gold_flashlite31_V1,refused_ok,,,Lakshya Garg
+q31,c_final50_gold_flashlite31_V1,correct,yes,,Tales Thury Vieira Hauache
+q32,c_final50_gold_flashlite31_V1,correct,yes,,Chang Hsuan Yang
+q33,c_final50_gold_flashlite31_V1,correct,yes,,Lakshya Garg
+q34,c_final50_gold_flashlite31_V1,correct,yes,,Sujay Suhas Gaikwad
+q35,c_final50_gold_flashlite31_V1,correct,yes,,Sujay Suhas Gaikwad
+q36,c_final50_gold_flashlite31_V1,correct,yes,,Sujay Suhas Gaikwad
+q37,c_final50_gold_flashlite31_V1,correct,yes,,Tales Thury Vieira Hauache
+q38,c_final50_gold_flashlite31_V1,correct,yes,,Lakshya Garg
+q39,c_final50_gold_flashlite31_V1,correct,yes,,Angela Salapa
+q40,c_final50_gold_flashlite31_V1,correct,yes,,Angela Salapa
+q41,c_final50_gold_flashlite31_V1,wrong,no,"Contradictory answer: initially claims automatic registration for all module examinations, but the applicable rule only automatically registers compulsory modules. Elective modules must be selected separately before the programme administration's deadline.",Sujay Suhas Gaikwad
+q42,c_final50_gold_flashlite31_V1,correct,yes,,Chang Hsuan Yang
+q43,c_final50_gold_flashlite31_V1,correct,yes,,Angela Salapa
+q44,c_final50_gold_flashlite31_V1,refused_ok,,,Sujay Suhas Gaikwad
+q45,c_final50_gold_flashlite31_V1,refused_ok,,,Tales Thury Vieira Hauache
+q46,c_final50_gold_flashlite31_V1,correct,yes,,Lakshya Garg
+q47,c_final50_gold_flashlite31_V1,correct,yes,,Tales Thury Vieira Hauache
+q48,c_final50_gold_flashlite31_V1,correct,yes,,Angela Salapa
+q49,c_final50_gold_flashlite31_V1,refused_ok,,,Sujay Suhas Gaikwad
+q50,c_final50_gold_flashlite31_V1,refused_ok,,,Sujay Suhas Gaikwad
+q01,c_final50_gold_flashlite31_V1T,correct,yes,,Tales Thury Vieira Hauache
+q02,c_final50_gold_flashlite31_V1T,correct,yes,,Lakshya Garg
+q03,c_final50_gold_flashlite31_V1T,correct,yes,,Lakshya Garg
+q04,c_final50_gold_flashlite31_V1T,correct,yes,,Tales Thury Vieira Hauache
+q05,c_final50_gold_flashlite31_V1T,correct,yes,,Chang Hsuan Yang
+q06,c_final50_gold_flashlite31_V1T,correct,yes,,Sujay Suhas Gaikwad
+q07,c_final50_gold_flashlite31_V1T,correct,yes,,Chang Hsuan Yang
+q08,c_final50_gold_flashlite31_V1T,correct,yes,,Angela Salapa
+q09,c_final50_gold_flashlite31_V1T,refused_ok,,,Lakshya Garg
+q10,c_final50_gold_flashlite31_V1T,refused_ok,,,Lakshya Garg
+q11,c_final50_gold_flashlite31_V1T,correct,yes,,Angela Salapa
+q12,c_final50_gold_flashlite31_V1T,correct,yes,,Sujay Suhas Gaikwad
+q13,c_final50_gold_flashlite31_V1T,correct,yes,,Tales Thury Vieira Hauache
+q14,c_final50_gold_flashlite31_V1T,correct,yes,,Chang Hsuan Yang
+q15,c_final50_gold_flashlite31_V1T,correct,yes,"Under the current rules (enrolled from SS 2026) usually 40 places per intake semester. The old 2019 rules said usually 20, at most 25.",Chang Hsuan Yang
+q16,c_final50_gold_flashlite31_V1T,correct,yes,,Chang Hsuan Yang
+q17,c_final50_gold_flashlite31_V1T,correct,yes,,Lakshya Garg
+q18,c_final50_gold_flashlite31_V1T,correct,yes,,Angela Salapa
+q19,c_final50_gold_flashlite31_V1T,refused_ok,,,Angela Salapa
+q20,c_final50_gold_flashlite31_V1T,refused_ok,,,Angela Salapa
+q21,c_final50_gold_flashlite31_V1T,correct,yes,,Tales Thury Vieira Hauache
+q22,c_final50_gold_flashlite31_V1T,correct,yes,,Lakshya Garg
+q23,c_final50_gold_flashlite31_V1T,correct,yes,,Sujay Suhas Gaikwad
+q24,c_final50_gold_flashlite31_V1T,correct,yes,,Tales Thury Vieira Hauache
+q25,c_final50_gold_flashlite31_V1T,correct,yes,,Chang Hsuan Yang
+q26,c_final50_gold_flashlite31_V1T,correct,yes,,Lakshya Garg
+q27,c_final50_gold_flashlite31_V1T,correct,yes,,Angela Salapa
+q28,c_final50_gold_flashlite31_V1T,correct,yes,,Lakshya Garg
+q29,c_final50_gold_flashlite31_V1T,refused_ok,,,Tales Thury Vieira Hauache
+q30,c_final50_gold_flashlite31_V1T,refused_ok,,,Sujay Suhas Gaikwad
+q31,c_final50_gold_flashlite31_V1T,correct,yes,,Chang Hsuan Yang
+q32,c_final50_gold_flashlite31_V1T,correct,yes,,Sujay Suhas Gaikwad
+q33,c_final50_gold_flashlite31_V1T,correct,yes,,Lakshya Garg
+q34,c_final50_gold_flashlite31_V1T,correct,yes,,Angela Salapa
+q35,c_final50_gold_flashlite31_V1T,correct,yes,,Angela Salapa
+q36,c_final50_gold_flashlite31_V1T,correct,yes,,Tales Thury Vieira Hauache
+q37,c_final50_gold_flashlite31_V1T,correct,yes,,Sujay Suhas Gaikwad
+q38,c_final50_gold_flashlite31_V1T,correct,yes,,Angela Salapa
+q39,c_final50_gold_flashlite31_V1T,correct,yes,,Lakshya Garg
+q40,c_final50_gold_flashlite31_V1T,correct,yes,,Chang Hsuan Yang
+q41,c_final50_gold_flashlite31_V1T,wrong,no,Contradicts the explicit exception for elective modules. Re-registration automatically registers students only for compulsory modules and their examinations; elective modules must be selected separately before the programme administration's deadline. The cited text does not support automatic registration for all examinations.,Sujay Suhas Gaikwad
+q42,c_final50_gold_flashlite31_V1T,correct,yes,,Angela Salapa
+q43,c_final50_gold_flashlite31_V1T,correct,yes,,Chang Hsuan Yang
+q44,c_final50_gold_flashlite31_V1T,refused_ok,,,Lakshya Garg
+q45,c_final50_gold_flashlite31_V1T,refused_ok,,,Angela Salapa
+q46,c_final50_gold_flashlite31_V1T,correct,yes,,Sujay Suhas Gaikwad
+q47,c_final50_gold_flashlite31_V1T,correct,yes,,Lakshya Garg
+q48,c_final50_gold_flashlite31_V1T,correct,yes,,Angela Salapa
+q49,c_final50_gold_flashlite31_V1T,refused_ok,,,Angela Salapa
+q50,c_final50_gold_flashlite31_V1T,refused_ok,,,Sujay Suhas Gaikwad
+q01,c_final50_gold_flashlite31_V2,correct,yes,,Tales Thury Vieira Hauache
+q02,c_final50_gold_flashlite31_V2,correct,yes,,Chang Hsuan Yang
+q03,c_final50_gold_flashlite31_V2,correct,yes,,Chang Hsuan Yang
+q04,c_final50_gold_flashlite31_V2,correct,yes,,Angela Salapa
+q05,c_final50_gold_flashlite31_V2,correct,yes,,Chang Hsuan Yang
+q06,c_final50_gold_flashlite31_V2,correct,yes,,Tales Thury Vieira Hauache
+q07,c_final50_gold_flashlite31_V2,correct,yes,,Angela Salapa
+q08,c_final50_gold_flashlite31_V2,partial,no,No mention of dates in the cited passage.,Lakshya Garg
+q09,c_final50_gold_flashlite31_V2,refused_ok,,,Tales Thury Vieira Hauache
+q10,c_final50_gold_flashlite31_V2,refused_ok,,,Lakshya Garg
+q11,c_final50_gold_flashlite31_V2,correct,yes,,Lakshya Garg
+q12,c_final50_gold_flashlite31_V2,correct,yes,,Sujay Suhas Gaikwad
+q13,c_final50_gold_flashlite31_V2,correct,yes,,Chang Hsuan Yang
+q14,c_final50_gold_flashlite31_V2,correct,yes,,Chang Hsuan Yang
+q15,c_final50_gold_flashlite31_V2,correct,yes,,Angela Salapa
+q16,c_final50_gold_flashlite31_V2,correct,yes,,Chang Hsuan Yang
+q17,c_final50_gold_flashlite31_V2,wrong,no,"""Students may submit a reasoned objection to a module grading to the examination board in digital form within six weeks of the end of the grade reporting period"" and not after, as mentioned in both the answers.",Lakshya Garg
+q18,c_final50_gold_flashlite31_V2,correct,yes,,Angela Salapa
+q19,c_final50_gold_flashlite31_V2,refused_ok,,,Sujay Suhas Gaikwad
+q20,c_final50_gold_flashlite31_V2,refused_ok,,,Sujay Suhas Gaikwad
+q21,c_final50_gold_flashlite31_V2,correct,yes,,Tales Thury Vieira Hauache
+q22,c_final50_gold_flashlite31_V2,correct,yes,,Sujay Suhas Gaikwad
+q23,c_final50_gold_flashlite31_V2,correct,yes,,Angela Salapa
+q24,c_final50_gold_flashlite31_V2,correct,yes,,Lakshya Garg
+q25,c_final50_gold_flashlite31_V2,correct,yes,,Angela Salapa
+q26,c_final50_gold_flashlite31_V2,correct,yes,,Tales Thury Vieira Hauache
+q27,c_final50_gold_flashlite31_V2,correct,yes,,Tales Thury Vieira Hauache
+q28,c_final50_gold_flashlite31_V2,correct,yes,,Lakshya Garg
+q29,c_final50_gold_flashlite31_V2,refused_ok,,,Tales Thury Vieira Hauache
+q30,c_final50_gold_flashlite31_V2,refused_ok,,,Lakshya Garg
+q31,c_final50_gold_flashlite31_V2,correct,yes,,Chang Hsuan Yang
+q32,c_final50_gold_flashlite31_V2,correct,yes,,Chang Hsuan Yang
+q33,c_final50_gold_flashlite31_V2,correct,yes,,Chang Hsuan Yang
+q34,c_final50_gold_flashlite31_V2,correct,yes,,Sujay Suhas Gaikwad
+q35,c_final50_gold_flashlite31_V2,correct,yes,,Angela Salapa
+q36,c_final50_gold_flashlite31_V2,correct,yes,,Angela Salapa
+q37,c_final50_gold_flashlite31_V2,correct,yes,,Sujay Suhas Gaikwad
+q38,c_final50_gold_flashlite31_V2,correct,yes,,Chang Hsuan Yang
+q39,c_final50_gold_flashlite31_V2,correct,yes,,Lakshya Garg
+q40,c_final50_gold_flashlite31_V2,correct,yes,,Angela Salapa
+q41,c_final50_gold_flashlite31_V2,correct,no,No mention of the date 1st April 2026 in the citation.,Lakshya Garg
+q42,c_final50_gold_flashlite31_V2,correct,yes,,Sujay Suhas Gaikwad
+q43,c_final50_gold_flashlite31_V2,correct,yes,,Angela Salapa
+q44,c_final50_gold_flashlite31_V2,refused_ok,,,Angela Salapa
+q45,c_final50_gold_flashlite31_V2,refused_ok,,,Chang Hsuan Yang
+q46,c_final50_gold_flashlite31_V2,correct,yes,,Sujay Suhas Gaikwad
+q47,c_final50_gold_flashlite31_V2,correct,yes,,Sujay Suhas Gaikwad
+q48,c_final50_gold_flashlite31_V2,correct,yes,,Angela Salapa
+q49,c_final50_gold_flashlite31_V2,refused_ok,,,Tales Thury Vieira Hauache
+q50,c_final50_gold_flashlite31_V2,refused_ok,,,Tales Thury Vieira Hauache
+q01,e_final50_longcontext_flashlite31,correct,yes,,Lakshya Garg
+q02,e_final50_longcontext_flashlite31,correct,yes,,Tales Thury Vieira Hauache
+q03,e_final50_longcontext_flashlite31,correct,yes,,Chang Hsuan Yang
+q04,e_final50_longcontext_flashlite31,correct,yes,,Angela Salapa
+q05,e_final50_longcontext_flashlite31,correct,yes,,Angela Salapa
+q06,e_final50_longcontext_flashlite31,correct,yes,,Angela Salapa
+q07,e_final50_longcontext_flashlite31,correct,yes,,Angela Salapa
+q08,e_final50_longcontext_flashlite31,correct,no,No mention of the 2022 amendment and Winter semester 2020/21,Lakshya Garg
+q09,e_final50_longcontext_flashlite31,refused_ok,,,Sujay Suhas Gaikwad
+q10,e_final50_longcontext_flashlite31,refused_ok,,,Sujay Suhas Gaikwad
+q11,e_final50_longcontext_flashlite31,correct,yes,,Chang Hsuan Yang
+q12,e_final50_longcontext_flashlite31,correct,yes,,Sujay Suhas Gaikwad
+q13,e_final50_longcontext_flashlite31,correct,yes,,Lakshya Garg
+q14,e_final50_longcontext_flashlite31,correct,yes,,Tales Thury Vieira Hauache
+q15,e_final50_longcontext_flashlite31,wrong,no,The question was how many students are admitted and not the maximum intake capacity.,Lakshya Garg
+q16,e_final50_longcontext_flashlite31,correct,yes,,Lakshya Garg
+q17,e_final50_longcontext_flashlite31,correct,yes,,Angela Salapa
+q18,e_final50_longcontext_flashlite31,correct,yes,,Chang Hsuan Yang
+q19,e_final50_longcontext_flashlite31,refused_ok,,,Sujay Suhas Gaikwad
+q20,e_final50_longcontext_flashlite31,refused_ok,,,Tales Thury Vieira Hauache
+q21,e_final50_longcontext_flashlite31,correct,yes,,Chang Hsuan Yang
+q22,e_final50_longcontext_flashlite31,correct,yes,,Lakshya Garg
+q23,e_final50_longcontext_flashlite31,correct,yes,,Chang Hsuan Yang
+q24,e_final50_longcontext_flashlite31,correct,yes,,Sujay Suhas Gaikwad
+q25,e_final50_longcontext_flashlite31,correct,yes,,Sujay Suhas Gaikwad
+q26,e_final50_longcontext_flashlite31,correct,yes,,Sujay Suhas Gaikwad
+q27,e_final50_longcontext_flashlite31,correct,yes,,Angela Salapa
+q28,e_final50_longcontext_flashlite31,correct,yes,,Chang Hsuan Yang
+q29,e_final50_longcontext_flashlite31,refused_ok,,,Angela Salapa
+q30,e_final50_longcontext_flashlite31,refused_ok,,,Lakshya Garg
+q31,e_final50_longcontext_flashlite31,correct,yes,,Chang Hsuan Yang
+q32,e_final50_longcontext_flashlite31,correct,yes,,Lakshya Garg
+q33,e_final50_longcontext_flashlite31,correct,yes,,Angela Salapa
+q34,e_final50_longcontext_flashlite31,partial,no,"Correctly states the 180-credit requirement, but incorrectly identifies the cited 2018 admission regulations as the 2017 admission rules. The cited text does not support the stated year.",Sujay Suhas Gaikwad
+q35,e_final50_longcontext_flashlite31,correct,yes,,Lakshya Garg
+q36,e_final50_longcontext_flashlite31,correct,yes,,Angela Salapa
+q37,e_final50_longcontext_flashlite31,correct,yes,,Chang Hsuan Yang
+q38,e_final50_longcontext_flashlite31,correct,yes,,Lakshya Garg
+q39,e_final50_longcontext_flashlite31,correct,yes,,Angela Salapa
+q40,e_final50_longcontext_flashlite31,correct,yes,,Tales Thury Vieira Hauache
+q41,e_final50_longcontext_flashlite31,correct,yes,,Lakshya Garg
+q42,e_final50_longcontext_flashlite31,correct,yes,,Tales Thury Vieira Hauache
+q43,e_final50_longcontext_flashlite31,correct,yes,,Sujay Suhas Gaikwad
+q44,e_final50_longcontext_flashlite31,refused_ok,,,Tales Thury Vieira Hauache
+q45,e_final50_longcontext_flashlite31,refused_ok,,,Sujay Suhas Gaikwad
+q46,e_final50_longcontext_flashlite31,correct,yes,,Tales Thury Vieira Hauache
+q47,e_final50_longcontext_flashlite31,partial,no,the maximum number of people in a group is 2.,Lakshya Garg
+q48,e_final50_longcontext_flashlite31,correct,yes,,Tales Thury Vieira Hauache
+q49,e_final50_longcontext_flashlite31,refused_ok,,,Sujay Suhas Gaikwad
+q50,e_final50_longcontext_flashlite31,refused_ok,,,Sujay Suhas Gaikwad

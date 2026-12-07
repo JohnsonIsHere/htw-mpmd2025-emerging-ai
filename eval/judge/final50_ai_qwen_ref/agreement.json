@@ -1,0 +1,25 @@
+{
+  "a": "Humans (eval/judge/final50_ai_qwen_ref/human_labels.csv, column label)",
+  "b": "Qwen2.5 7B judge (eval/judge/final50_ai_qwen_ref/judge_labels.csv, column label)",
+  "n_compared": 450,
+  "only_in_a": 0,
+  "only_in_b": 0,
+  "percent_agreement": 71.3,
+  "cohen_kappa": 0.524,
+  "percent_agreement_correct_vs_not": 81.8,
+  "cohen_kappa_correct_vs_not": 0.628,
+  "labels_a": {
+    "partial": 15,
+    "correct": 288,
+    "wrong": 35,
+    "refused_ok": 81,
+    "refused_wrong": 31
+  },
+  "labels_b": {
+    "partial": 59,
+    "correct": 242,
+    "wrong": 44,
+    "refused_ok": 103,
+    "refused_wrong": 2
+  }
+}

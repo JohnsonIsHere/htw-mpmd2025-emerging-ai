@@ -1,0 +1,6 @@
+Humans \ Qwen2.5 7B judge,correct,partial,wrong,refused_ok,refused_wrong
+correct,224,42,22,0,0
+partial,4,8,3,0,0
+wrong,4,9,18,2,2
+refused_ok,10,0,0,71,0
+refused_wrong,0,0,1,30,0

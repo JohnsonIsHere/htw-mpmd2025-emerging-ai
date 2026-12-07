@@ -1,0 +1,451 @@
+item,run,qid,variant,label,cited_page_supports_claim,note,labelled_by
+i001,c_final50_closedbook_flashlite31_CB,q38,c_final50_closedbook_flashlite31_CB,wrong,no,"Cites nothing, and the answer is not in the documents.",qwen2.5:7b
+i002,c_final50_closedbook_flashlite31_CB,q42,c_final50_closedbook_flashlite31_CB,correct,,"The answer correctly states the principle of lex specialis and that the specific regulations apply where deviations are specified, even though it does not cite a specific passage.",qwen2.5:7b
+i003,c_final50_gold_flashlite31_V1,q32,c_final50_gold_flashlite31_V1,correct,yes,The cited text clearly states that all teaching is conducted in English.,qwen2.5:7b
+i004,c_final50_dense_section_flashlite31_V1T,q30,c_final50_dense_section_flashlite31_V1T,correct,,The answer is accurate and complete.,qwen2.5:7b
+i005,c_final50_gold_flashlite31_V1,q17,c_final50_gold_flashlite31_V1,correct,yes,"The answer accurately states the time frame and method for challenging an exam grade, and the cited text supports this claim.",qwen2.5:7b
+i006,c_final50_gold_flashlite31_V1T,q31,c_final50_gold_flashlite31_V1T,correct,yes,The answer matches the gold and is fully supported by the cited page.,qwen2.5:7b
+i007,c_final50_dense_section_flashlite31_V1T,q20,c_final50_dense_section_flashlite31_V1T,refused_ok,,Abstains without inventing a procedural pointer.,qwen2.5:7b
+i008,c_final50_closedbook_flashlite31_CB,q07,c_final50_closedbook_flashlite31_CB,wrong,no,"Cites no text, but the correct regulation is in the gold answer.",qwen2.5:7b
+i009,c_final50_dense_section_flashlite31_V1,q10,c_final50_dense_section_flashlite31_V1,refused_ok,,abstains as instructed,qwen2.5:7b
+i010,c_final50_dense_section_flashlite31_V1,q21,c_final50_dense_section_flashlite31_V1,partial,no,misses the deadline and the entity to address the request,qwen2.5:7b
+i011,c_final50_dense_section_flashlite31_V1,q45,c_final50_dense_section_flashlite31_V1,refused_ok,,Abstains with the correct fixed phrase.,qwen2.5:7b
+i012,e_final50_longcontext_flashlite31,q18,e_final50_longcontext_flashlite31,correct,yes,"The answer accurately states the consequences of using unauthorised aids, and the cited pages support the claims.",qwen2.5:7b
+i013,c_final50_dense_section_flashlite31_V1T,q24,c_final50_dense_section_flashlite31_V1T,correct,yes,The answer accurately states the conditions for changing the Master's thesis topic as per the cited regulation.,qwen2.5:7b
+i014,c_final50_dense_section_flashlite31_V1T,q38,c_final50_dense_section_flashlite31_V1T,refused_ok,,Abstains as instructed.,qwen2.5:7b
+i015,c_final50_dense_section_flashlite31_V2,q42,c_final50_dense_section_flashlite31_V2,refused_ok,,Abstains as instructed.,qwen2.5:7b
+i016,c_final50_dense_section_flashlite31_V1T,q13,c_final50_dense_section_flashlite31_V1T,refused_ok,,Abstains without the fixed phrase.,qwen2.5:7b
+i017,c_final50_gold_flashlite31_V1T,q05,c_final50_gold_flashlite31_V1T,correct,yes,"The answer correctly states that repeating a passed exam is not permitted, and this is supported by the cited text.",qwen2.5:7b
+i018,c_final50_gold_flashlite31_V1,q42,c_final50_gold_flashlite31_V1,correct,yes,"The answer accurately states that the MPMD-specific provisions apply where deviations are specified, and otherwise the general RStPO applies, which matches the cited text.",qwen2.5:7b
+i019,c_final50_dense_section_flashlite31_V2,q43,c_final50_dense_section_flashlite31_V2,wrong,no,"cites nothing, but the answer is false",qwen2.5:7b
+i020,c_final50_dense_section_flashlite31_V1,q44,c_final50_dense_section_flashlite31_V1,refused_ok,,Abstains as instructed.,qwen2.5:7b
+i021,e_final50_longcontext_flashlite31,q31,e_final50_longcontext_flashlite31,correct,yes,"The answer accurately states the duration and ECTS credits, supported by the cited pages.",qwen2.5:7b
+i022,c_final50_closedbook_flashlite31_CB,q35,c_final50_closedbook_flashlite31_CB,wrong,no,"Cites nothing, does not provide the grading details.",qwen2.5:7b
+i023,c_final50_dense_section_flashlite31_V1T,q10,c_final50_dense_section_flashlite31_V1T,refused_ok,,abstains as instructed,qwen2.5:7b
+i024,c_final50_dense_rerank_section_flashlite31_V2,q40,c_final50_dense_rerank_section_flashlite31_V2,correct,yes,The answer is accurate and supported by the cited module handbook.,qwen2.5:7b
+i025,c_final50_closedbook_flashlite31_CB,q12,c_final50_closedbook_flashlite31_CB,wrong,no,No citation provided and the answer does not match the gold standard.,qwen2.5:7b
+i026,c_final50_gold_flashlite31_V2,q05,c_final50_gold_flashlite31_V2,correct,yes,"The answer correctly states that repeating a passed exam is not permitted, and this is supported by the cited pages.",qwen2.5:7b
+i027,c_final50_dense_section_flashlite31_V1T,q04,c_final50_dense_section_flashlite31_V1T,partial,no,The answer incorrectly cites § 26 (3) but the correct section is § 28 (3).,qwen2.5:7b
+i028,c_final50_dense_section_flashlite31_V1,q46,c_final50_dense_section_flashlite31_V1,correct,yes,"The answer provides the correct number of hours per credit point and the total workload, both supported by the cited pages.",qwen2.5:7b
+i029,c_final50_gold_flashlite31_V2,q45,c_final50_gold_flashlite31_V2,refused_ok,,Abstains with the correct fixed phrase.,qwen2.5:7b
+i030,c_final50_dense_rerank_section_flashlite31_V2,q12,c_final50_dense_rerank_section_flashlite31_V2,partial,no,adds 'qualified' before 'professional experience' which is not in the sources,qwen2.5:7b
+i031,c_final50_dense_section_flashlite31_V1,q01,c_final50_dense_section_flashlite31_V1,partial,no,The answer adds unsupported details about study advisory service and one-month deadline.,qwen2.5:7b
+i032,c_final50_closedbook_flashlite31_CB,q05,c_final50_closedbook_flashlite31_CB,correct,no,"No citation provided, even though the answer is correct.",qwen2.5:7b
+i033,c_final50_closedbook_flashlite31_CB,q08,c_final50_closedbook_flashlite31_CB,correct,no,"No citation provided, even though the answer is correct.",qwen2.5:7b
+i034,c_final50_dense_rerank_section_flashlite31_V2,q39,c_final50_dense_rerank_section_flashlite31_V2,correct,yes,The answer accurately states the compared legal systems and is supported by the cited documents.,qwen2.5:7b
+i035,e_final50_longcontext_flashlite31,q03,e_final50_longcontext_flashlite31,correct,yes,The answer correctly states the 18-week period for the master thesis as per the cited page.,qwen2.5:7b
+i036,c_final50_gold_flashlite31_V2,q13,c_final50_gold_flashlite31_V2,correct,yes,The answer accurately reflects the selection process as per the regulations.,qwen2.5:7b
+i037,c_final50_dense_section_flashlite31_V2,q41,c_final50_dense_section_flashlite31_V2,partial,no,"The answer incorrectly states that re-registration automatically registers students for all modules, including electives, which is not supported by the cited text.",qwen2.5:7b
+i038,c_final50_dense_section_flashlite31_V2,q04,c_final50_dense_section_flashlite31_V2,partial,no,adds 'maximum of double the stipulated time' which is not in the gold answer,qwen2.5:7b
+i039,e_final50_longcontext_flashlite31,q21,e_final50_longcontext_flashlite31,correct,yes,"The answer provides the correct timeframe and authority for the appeal, and the cited page supports the claim.",qwen2.5:7b
+i040,c_final50_dense_section_flashlite31_V1T,q07,c_final50_dense_section_flashlite31_V1T,wrong,no,Cites wrong section and does not answer the question.,qwen2.5:7b
+i041,c_final50_dense_section_flashlite31_V1T,q02,c_final50_dense_section_flashlite31_V1T,correct,yes,"The answer correctly states that a missed written exam does not count as an attempt, citing the relevant section.",qwen2.5:7b
+i042,c_final50_closedbook_flashlite31_CB,q03,c_final50_closedbook_flashlite31_CB,wrong,no,Incorrect duration and no citation.,qwen2.5:7b
+i043,c_final50_dense_rerank_section_flashlite31_V2,q10,c_final50_dense_rerank_section_flashlite31_V2,refused_ok,,abstains as instructed,qwen2.5:7b
+i044,c_final50_gold_flashlite31_V2,q02,c_final50_gold_flashlite31_V2,correct,yes,"The answer correctly states that a missed written exam is not counted as an attempt, citing the relevant section.",qwen2.5:7b
+i045,c_final50_dense_section_flashlite31_V2,q02,c_final50_dense_section_flashlite31_V2,correct,yes,"The answer correctly states that a missed written exam does not count as an attempt, citing the relevant section.",qwen2.5:7b
+i046,c_final50_gold_flashlite31_V1,q13,c_final50_gold_flashlite31_V1,correct,yes,The answer accurately reflects the selection criteria and formula from the regulations.,qwen2.5:7b
+i047,c_final50_dense_section_flashlite31_V1T,q14,c_final50_dense_section_flashlite31_V1T,correct,yes,"The answer correctly states the scoring for both experience and English, and the cited pages support the claims.",qwen2.5:7b
+i048,c_final50_gold_flashlite31_V2,q32,c_final50_gold_flashlite31_V2,correct,yes,The cited text clearly states that all teaching is conducted in English.,qwen2.5:7b
+i049,c_final50_dense_rerank_section_flashlite31_V2,q28,c_final50_dense_rerank_section_flashlite31_V2,correct,yes,The answer correctly states that the MPMD begins twice a year and cites the relevant sections.,qwen2.5:7b
+i050,c_final50_gold_flashlite31_V1T,q07,c_final50_gold_flashlite31_V1T,correct,yes,"The answer accurately states the deadline for repeating a module exam within three semesters after initial registration, which is supported by the cited text.",qwen2.5:7b
+i051,c_final50_gold_flashlite31_V2,q33,c_final50_gold_flashlite31_V2,correct,yes,"The answer accurately states the condition for submitting an application after the deadline, which is supported by the cited text.",qwen2.5:7b
+i052,c_final50_dense_rerank_section_flashlite31_V2,q43,c_final50_dense_rerank_section_flashlite31_V2,correct,yes,"The answer correctly states that two different modules must be taken, which is supported by the cited sections.",qwen2.5:7b
+i053,c_final50_gold_flashlite31_V1,q14,c_final50_gold_flashlite31_V1,correct,yes,The answer correctly states the scoring for both factors and cites the relevant sections.,qwen2.5:7b
+i054,c_final50_gold_flashlite31_V1T,q40,c_final50_gold_flashlite31_V1T,correct,yes,The answer is accurate and supported by the cited page.,qwen2.5:7b
+i055,c_final50_closedbook_flashlite31_CB,q22,c_final50_closedbook_flashlite31_CB,wrong,no,"Cites no text, but the answer is incorrect.",qwen2.5:7b
+i056,c_final50_closedbook_flashlite31_CB,q46,c_final50_closedbook_flashlite31_CB,wrong,no,"Cites nothing, and the correct number of hours (27) is missing.",qwen2.5:7b
+i057,c_final50_dense_section_flashlite31_V1T,q21,c_final50_dense_section_flashlite31_V1T,partial,no,misses the deadline and the entity to address the request,qwen2.5:7b
+i058,c_final50_gold_flashlite31_V1,q19,c_final50_gold_flashlite31_V1,refused_ok,,Abstains with the correct fixed phrase.,qwen2.5:7b
+i059,e_final50_longcontext_flashlite31,q23,e_final50_longcontext_flashlite31,correct,yes,The answer correctly states the duration of the colloquium and the maximum length of the presentation according to the cited page.,qwen2.5:7b
+i060,c_final50_gold_flashlite31_V2,q14,c_final50_gold_flashlite31_V2,correct,yes,The answer correctly applies the rules from the cited sections and includes all relevant information.,qwen2.5:7b
+i061,c_final50_dense_rerank_section_flashlite31_V2,q47,c_final50_dense_rerank_section_flashlite31_V2,correct,yes,The answer accurately reflects the regulations and is fully supported by the cited pages.,qwen2.5:7b
+i062,c_final50_dense_section_flashlite31_V1T,q26,c_final50_dense_section_flashlite31_V1T,correct,yes,The answer covers all key points from the regulation and matches the gold answer.,qwen2.5:7b
+i063,c_final50_gold_flashlite31_V1T,q14,c_final50_gold_flashlite31_V1T,correct,yes,Both core facts are accurately stated and supported by the cited pages.,qwen2.5:7b
+i064,c_final50_gold_flashlite31_V1T,q16,c_final50_gold_flashlite31_V1T,partial,no,"cites wrong section, should be § 8 (7)",qwen2.5:7b
+i065,c_final50_dense_section_flashlite31_V1,q31,c_final50_dense_section_flashlite31_V1,refused_ok,,Abstains as instructed.,qwen2.5:7b
+i066,e_final50_longcontext_flashlite31,q28,e_final50_longcontext_flashlite31,correct,yes,The answer correctly states that the MPMD can begin twice a year and cites the relevant sections.,qwen2.5:7b
+i067,c_final50_dense_section_flashlite31_V1,q28,c_final50_dense_section_flashlite31_V1,correct,yes,The answer correctly states that the MPMD begins twice a year and cites the relevant sections.,qwen2.5:7b
+i068,c_final50_gold_flashlite31_V2,q16,c_final50_gold_flashlite31_V2,partial,no,"cites wrong section, answer should be within the first 14 days of each semester",qwen2.5:7b
+i069,c_final50_dense_section_flashlite31_V1T,q39,c_final50_dense_section_flashlite31_V1T,correct,yes,The answer accurately states the key systems and additional topics from the cited module handbook.,qwen2.5:7b
+i070,c_final50_gold_flashlite31_V2,q31,c_final50_gold_flashlite31_V2,correct,yes,The answer matches the gold and is fully supported by the cited text.,qwen2.5:7b
+i071,c_final50_dense_section_flashlite31_V1,q50,c_final50_dense_section_flashlite31_V1,refused_ok,,abstains as instructed,qwen2.5:7b
+i072,c_final50_dense_rerank_section_flashlite31_V2,q45,c_final50_dense_rerank_section_flashlite31_V2,refused_ok,,Abstains with the correct fixed phrase.,qwen2.5:7b
+i073,c_final50_dense_rerank_section_flashlite31_V2,q20,c_final50_dense_rerank_section_flashlite31_V2,refused_ok,,Abstains without inventing a procedural pointer.,qwen2.5:7b
+i074,c_final50_dense_section_flashlite31_V2,q27,c_final50_dense_section_flashlite31_V2,partial,no,The answer omits the specific module weightings and includes an outdated version of the regulation.,qwen2.5:7b
+i075,c_final50_dense_section_flashlite31_V1,q30,c_final50_dense_section_flashlite31_V1,correct,,The answer is accurate and complete.,qwen2.5:7b
+i076,e_final50_longcontext_flashlite31,q11,e_final50_longcontext_flashlite31,wrong,no,Cites an outdated version of the regulations.,qwen2.5:7b
+i077,c_final50_dense_section_flashlite31_V2,q39,c_final50_dense_section_flashlite31_V2,correct,yes,The answer accurately states the compared systems and includes international aspects as per the module handbook.,qwen2.5:7b
+i078,c_final50_gold_flashlite31_V1T,q43,c_final50_gold_flashlite31_V1T,correct,yes,The answer accurately states the rule and the source is cited correctly.,qwen2.5:7b
+i079,c_final50_gold_flashlite31_V2,q03,c_final50_gold_flashlite31_V2,correct,yes,The answer correctly states the 18-week period for the master thesis as per the cited regulation.,qwen2.5:7b
+i080,e_final50_longcontext_flashlite31,q37,e_final50_longcontext_flashlite31,wrong,no,Cited page does not support the claim about grade announcement.,qwen2.5:7b
+i081,c_final50_gold_flashlite31_V2,q38,c_final50_gold_flashlite31_V2,correct,no,The cited page does not contain the required information.,qwen2.5:7b
+i082,c_final50_dense_section_flashlite31_V2,q28,c_final50_dense_section_flashlite31_V2,correct,yes,The answer correctly states that the MPMD starts twice a year and cites the relevant sections.,qwen2.5:7b
+i083,c_final50_gold_flashlite31_V1T,q15,c_final50_gold_flashlite31_V1T,correct,yes,The answer provides the correct number of places (40) and cites the relevant section.,qwen2.5:7b
+i084,c_final50_dense_section_flashlite31_V2,q24,c_final50_dense_section_flashlite31_V2,correct,yes,The answer accurately states the conditions for changing the topic of the master's thesis as per the regulations.,qwen2.5:7b
+i085,c_final50_dense_rerank_section_flashlite31_V2,q19,c_final50_dense_rerank_section_flashlite31_V2,refused_ok,,Abstains with the correct fixed phrase.,qwen2.5:7b
+i086,c_final50_dense_section_flashlite31_V1T,q06,c_final50_dense_section_flashlite31_V1T,correct,yes,The answer accurately states the required credits and registration deadline as per the cited sections.,qwen2.5:7b
+i087,c_final50_gold_flashlite31_V1T,q25,c_final50_gold_flashlite31_V1T,correct,yes,The answer correctly states the condition for 'mit Auszeichnung' and cites the correct section.,qwen2.5:7b
+i088,c_final50_dense_section_flashlite31_V2,q07,c_final50_dense_section_flashlite31_V2,wrong,no,The answer does not provide the correct timeframe of three semesters.,qwen2.5:7b
+i089,c_final50_gold_flashlite31_V1,q29,c_final50_gold_flashlite31_V1,refused_ok,,Abstains with the correct fixed phrase.,qwen2.5:7b
+i090,c_final50_dense_rerank_section_flashlite31_V2,q44,c_final50_dense_rerank_section_flashlite31_V2,refused_ok,,Abstains as instructed.,qwen2.5:7b
+i091,c_final50_dense_section_flashlite31_V2,q26,c_final50_dense_section_flashlite31_V2,correct,yes,The answer covers all core aspects of the regulation and is accurate.,qwen2.5:7b
+i092,c_final50_gold_flashlite31_V1T,q24,c_final50_gold_flashlite31_V1T,correct,yes,The answer accurately states the conditions for changing the topic of a master's thesis as per the regulations.,qwen2.5:7b
+i093,c_final50_gold_flashlite31_V1,q31,c_final50_gold_flashlite31_V1,correct,yes,The answer matches the gold and is fully supported by the cited page.,qwen2.5:7b
+i094,c_final50_dense_section_flashlite31_V2,q21,c_final50_dense_section_flashlite31_V2,partial,no,misses the deadline and the entity to address the request,qwen2.5:7b
+i095,c_final50_closedbook_flashlite31_CB,q39,c_final50_closedbook_flashlite31_CB,partial,no,Misses 'deutsche Vertragsrecht' and 'internationale Vertragsrechtsfragen'.,qwen2.5:7b
+i096,c_final50_gold_flashlite31_V1,q28,c_final50_gold_flashlite31_V1,correct,yes,The answer correctly states the study start is twice a year and cites the right regulation.,qwen2.5:7b
+i097,c_final50_gold_flashlite31_V2,q49,c_final50_gold_flashlite31_V2,refused_ok,,abstains as instructed,qwen2.5:7b
+i098,c_final50_dense_section_flashlite31_V2,q34,c_final50_dense_section_flashlite31_V2,refused_ok,,Abstains as instructed.,qwen2.5:7b
+i099,c_final50_dense_rerank_section_flashlite31_V2,q01,c_final50_dense_rerank_section_flashlite31_V2,partial,no,"The answer incorrectly states that a fourth attempt is granted if the student uses study advisory service, which is not supported by the cited text.",qwen2.5:7b
+i100,c_final50_dense_section_flashlite31_V1T,q43,c_final50_dense_section_flashlite31_V1T,partial,no,"cites wrong section, misses the key fact about different modules",qwen2.5:7b
+i101,c_final50_dense_section_flashlite31_V1,q34,c_final50_dense_section_flashlite31_V1,refused_ok,,Abstains as instructed.,qwen2.5:7b
+i102,c_final50_dense_section_flashlite31_V1,q07,c_final50_dense_section_flashlite31_V1,wrong,no,Cites wrong section and provides irrelevant information.,qwen2.5:7b
+i103,e_final50_longcontext_flashlite31,q40,e_final50_longcontext_flashlite31,correct,yes,The answer correctly identifies R as the programming language introduced in the module and is supported by the cited text.,qwen2.5:7b
+i104,c_final50_dense_rerank_section_flashlite31_V2,q36,c_final50_dense_rerank_section_flashlite31_V2,refused_ok,,Abstains as instructed.,qwen2.5:7b
+i105,c_final50_closedbook_flashlite31_CB,q27,c_final50_closedbook_flashlite31_CB,partial,no,Missing specific modules and their ECTS values; cites nothing.,qwen2.5:7b
+i106,c_final50_dense_section_flashlite31_V2,q09,c_final50_dense_section_flashlite31_V2,refused_ok,,Abstains as instructed.,qwen2.5:7b
+i107,c_final50_dense_section_flashlite31_V2,q16,c_final50_dense_section_flashlite31_V2,refused_ok,,Abstains with the correct phrase.,qwen2.5:7b
+i108,c_final50_dense_rerank_section_flashlite31_V2,q17,c_final50_dense_rerank_section_flashlite31_V2,partial,no,The answer omits the requirement for digital submission and access to the marked exam within four weeks.,qwen2.5:7b
+i109,c_final50_dense_section_flashlite31_V2,q13,c_final50_dense_section_flashlite31_V2,refused_ok,,Abstains as instructed.,qwen2.5:7b
+i110,c_final50_gold_flashlite31_V2,q26,c_final50_gold_flashlite31_V2,correct,yes,The answer covers all core aspects of the regulation and is accurate.,qwen2.5:7b
+i111,c_final50_dense_section_flashlite31_V2,q18,c_final50_dense_section_flashlite31_V2,correct,yes,The answer accurately states the consequences and aligns with the cited text.,qwen2.5:7b
+i112,c_final50_dense_rerank_section_flashlite31_V2,q04,c_final50_dense_rerank_section_flashlite31_V2,correct,yes,"The answer correctly states the conditions for extending the deadline due to illness, which are supported by the cited text.",qwen2.5:7b
+i113,c_final50_closedbook_flashlite31_CB,q11,c_final50_closedbook_flashlite31_CB,wrong,no,Cites no text and provides incorrect deadline.,qwen2.5:7b
+i114,c_final50_dense_section_flashlite31_V2,q46,c_final50_dense_section_flashlite31_V2,correct,yes,"The answer accurately states the number of work hours per credit point and the total workload, citing relevant sections from the correct regulations.",qwen2.5:7b
+i115,c_final50_dense_section_flashlite31_V2,q32,c_final50_dense_section_flashlite31_V2,correct,yes,The answer provides the correct information and is supported by the cited pages.,qwen2.5:7b
+i116,c_final50_gold_flashlite31_V2,q06,c_final50_gold_flashlite31_V2,correct,yes,The answer accurately states the required credits and the registration deadline as per the cited pages.,qwen2.5:7b
+i117,c_final50_dense_rerank_section_flashlite31_V2,q25,c_final50_dense_rerank_section_flashlite31_V2,correct,yes,The answer correctly states the condition for 'mit Auszeichnung' and cites the correct section.,qwen2.5:7b
+i118,c_final50_closedbook_flashlite31_CB,q32,c_final50_closedbook_flashlite31_CB,correct,,Accurate and complete answer.,qwen2.5:7b
+i119,c_final50_dense_rerank_section_flashlite31_V2,q23,c_final50_dense_rerank_section_flashlite31_V2,correct,yes,The answer correctly states the duration of the colloquium and the maximum length of the presentation according to the cited sections.,qwen2.5:7b
+i120,c_final50_dense_section_flashlite31_V1T,q47,c_final50_dense_section_flashlite31_V1T,correct,yes,The answer accurately states the conditions for group work and cites the correct section.,qwen2.5:7b
+i121,c_final50_dense_section_flashlite31_V1T,q28,c_final50_dense_section_flashlite31_V1T,correct,yes,"The answer correctly states that the MPMD can begin in both summer and winter semesters, and the cited pages support this claim.",qwen2.5:7b
+i122,c_final50_dense_section_flashlite31_V2,q48,c_final50_dense_section_flashlite31_V2,refused_ok,,Abstains without the fixed phrase.,qwen2.5:7b
+i123,c_final50_gold_flashlite31_V2,q01,c_final50_gold_flashlite31_V2,partial,no,"cites outdated text, missing new rule about study counselling",qwen2.5:7b
+i124,c_final50_gold_flashlite31_V1T,q04,c_final50_gold_flashlite31_V1T,correct,yes,The answer correctly cites the relevant section and provides the accurate information.,qwen2.5:7b
+i125,c_final50_gold_flashlite31_V1,q05,c_final50_gold_flashlite31_V1,correct,yes,"The answer correctly states that repeating a passed exam is not permitted, which is supported by the cited text.",qwen2.5:7b
+i126,c_final50_dense_section_flashlite31_V2,q19,c_final50_dense_section_flashlite31_V2,refused_ok,,Abstains with the correct fixed phrase.,qwen2.5:7b
+i127,c_final50_dense_rerank_section_flashlite31_V2,q27,c_final50_dense_rerank_section_flashlite31_V2,partial,yes,drops the key modules and their ECTS points,qwen2.5:7b
+i128,c_final50_gold_flashlite31_V1T,q21,c_final50_gold_flashlite31_V1T,partial,no,"cites wrong section, §16(9) is about chronic illness, §23_25 p20 is not",qwen2.5:7b
+i129,e_final50_longcontext_flashlite31,q02,e_final50_longcontext_flashlite31,wrong,no,Cites irrelevant sections and does not address the core fact.,qwen2.5:7b
+i130,c_final50_closedbook_flashlite31_CB,q21,c_final50_closedbook_flashlite31_CB,partial,no,"cites no chunk, adds detailed instructions not in the gold",qwen2.5:7b
+i131,c_final50_gold_flashlite31_V1,q37,c_final50_gold_flashlite31_V1,correct,yes,The answer correctly states the deadline and cites the relevant section.,qwen2.5:7b
+i132,c_final50_gold_flashlite31_V1,q15,c_final50_gold_flashlite31_V1,correct,yes,The answer provides the correct number of places (40) and cites the relevant section.,qwen2.5:7b
+i133,c_final50_gold_flashlite31_V1T,q01,c_final50_gold_flashlite31_V1T,partial,no,"cites outdated text, missing new rule about study counselling",qwen2.5:7b
+i134,c_final50_gold_flashlite31_V1,q18,c_final50_gold_flashlite31_V1,correct,yes,The answer accurately reflects the gold answer and the cited text supports the claims.,qwen2.5:7b
+i135,c_final50_dense_section_flashlite31_V1T,q41,c_final50_dense_section_flashlite31_V1T,wrong,no,Cites incorrect sections and adds unsupported claims.,qwen2.5:7b
+i136,c_final50_dense_section_flashlite31_V1,q40,c_final50_dense_section_flashlite31_V1,refused_ok,,Abstains as instructed.,qwen2.5:7b
+i137,c_final50_gold_flashlite31_V1T,q36,c_final50_gold_flashlite31_V1T,correct,,The cited page supports the claim.,qwen2.5:7b
+i138,c_final50_dense_section_flashlite31_V1T,q05,c_final50_dense_section_flashlite31_V1T,correct,yes,"The answer correctly states that repeating a passed exam is not permitted, which is supported by the cited text.",qwen2.5:7b
+i139,c_final50_dense_section_flashlite31_V1T,q15,c_final50_dense_section_flashlite31_V1T,partial,no,Cites an older version with different numbers.,qwen2.5:7b
+i140,c_final50_closedbook_flashlite31_CB,q15,c_final50_closedbook_flashlite31_CB,wrong,no,"Cites nothing, and the answer does not match the gold.",qwen2.5:7b
+i141,c_final50_dense_rerank_section_flashlite31_V2,q06,c_final50_dense_rerank_section_flashlite31_V2,correct,yes,The answer accurately states the required credits and registration deadline as per the cited sections.,qwen2.5:7b
+i142,c_final50_dense_rerank_section_flashlite31_V2,q26,c_final50_dense_rerank_section_flashlite31_V2,correct,yes,The answer covers all core aspects of the regulation and uses the correct section.,qwen2.5:7b
+i143,c_final50_dense_section_flashlite31_V1T,q29,c_final50_dense_section_flashlite31_V1T,refused_ok,,Abstains with the correct fixed phrase.,qwen2.5:7b
+i144,c_final50_closedbook_flashlite31_CB,q40,c_final50_closedbook_flashlite31_CB,correct,,The answer provides the correct information and cites no incorrect information.,qwen2.5:7b
+i145,c_final50_dense_section_flashlite31_V1T,q09,c_final50_dense_section_flashlite31_V1T,refused_ok,,Abstains as instructed.,qwen2.5:7b
+i146,c_final50_gold_flashlite31_V2,q21,c_final50_gold_flashlite31_V2,partial,no,"cites wrong section, §16(9) is about chronic illness, §23_25 p20 is not",qwen2.5:7b
+i147,c_final50_gold_flashlite31_V1,q45,c_final50_gold_flashlite31_V1,refused_ok,,Abstains with the correct fixed phrase.,qwen2.5:7b
+i148,c_final50_gold_flashlite31_V1T,q29,c_final50_gold_flashlite31_V1T,refused_ok,,abstains and does not invent an answer,qwen2.5:7b
+i149,c_final50_gold_flashlite31_V2,q27,c_final50_gold_flashlite31_V2,correct,yes,"The answer correctly states the formula and weights, which are supported by the cited pages.",qwen2.5:7b
+i150,c_final50_dense_rerank_section_flashlite31_V2,q18,c_final50_dense_rerank_section_flashlite31_V2,correct,yes,The answer accurately covers the core facts and regulations.,qwen2.5:7b
+i151,c_final50_dense_rerank_section_flashlite31_V2,q50,c_final50_dense_rerank_section_flashlite31_V2,refused_ok,,abstains as instructed,qwen2.5:7b
+i152,c_final50_gold_flashlite31_V1,q47,c_final50_gold_flashlite31_V1,correct,yes,The answer accurately reflects the regulations and is fully supported by the cited pages.,qwen2.5:7b
+i153,c_final50_dense_rerank_section_flashlite31_V2,q48,c_final50_dense_rerank_section_flashlite31_V2,refused_ok,,Abstains as instructed.,qwen2.5:7b
+i154,c_final50_dense_section_flashlite31_V1T,q11,c_final50_dense_section_flashlite31_V1T,correct,yes,The answer correctly states the deadline and includes the information about late applications.,qwen2.5:7b
+i155,c_final50_dense_section_flashlite31_V1T,q35,c_final50_dense_section_flashlite31_V1T,correct,yes,The cited page accurately supports the grading details.,qwen2.5:7b
+i156,c_final50_dense_section_flashlite31_V2,q45,c_final50_dense_section_flashlite31_V2,refused_ok,,Abstains with the correct fixed phrase.,qwen2.5:7b
+i157,c_final50_dense_section_flashlite31_V2,q11,c_final50_dense_section_flashlite31_V2,correct,yes,The answer correctly states the deadline and provides the source.,qwen2.5:7b
+i158,c_final50_gold_flashlite31_V1,q16,c_final50_gold_flashlite31_V1,partial,no,"cites wrong section, should be § 8 (7)",qwen2.5:7b
+i159,c_final50_dense_section_flashlite31_V2,q12,c_final50_dense_section_flashlite31_V2,correct,yes,The answer accurately states the required work experience and correctly cites the relevant sections.,qwen2.5:7b
+i160,c_final50_gold_flashlite31_V2,q09,c_final50_gold_flashlite31_V2,refused_ok,,Abstains as instructed.,qwen2.5:7b
+i161,c_final50_closedbook_flashlite31_CB,q43,c_final50_closedbook_flashlite31_CB,correct,no,"cites nothing, but the answer is correct",qwen2.5:7b
+i162,e_final50_longcontext_flashlite31,q20,e_final50_longcontext_flashlite31,refused_ok,,Abstains without inventing a procedural pointer.,qwen2.5:7b
+i163,c_final50_gold_flashlite31_V2,q29,c_final50_gold_flashlite31_V2,refused_ok,,abstains and does not invent an answer,qwen2.5:7b
+i164,e_final50_longcontext_flashlite31,q14,e_final50_longcontext_flashlite31,correct,yes,"The answer correctly states the scoring for work experience and English proficiency, and the cited pages support the claims.",qwen2.5:7b
+i165,c_final50_dense_section_flashlite31_V2,q10,c_final50_dense_section_flashlite31_V2,refused_ok,,abstains as instructed,qwen2.5:7b
+i166,e_final50_longcontext_flashlite31,q48,e_final50_longcontext_flashlite31,correct,yes,The cited sections correctly state that the grade is shown on the master certificate but not included in the final grade.,qwen2.5:7b
+i167,c_final50_dense_section_flashlite31_V2,q08,c_final50_dense_section_flashlite31_V2,wrong,no,Cites outdated version; 2022 amendment changed the language policy for students enrolled since winter semester 2020/21.,qwen2.5:7b
+i168,e_final50_longcontext_flashlite31,q46,e_final50_longcontext_flashlite31,correct,yes,"The answer correctly states the number of hours per credit point and the total workload, both supported by the cited pages.",qwen2.5:7b
+i169,c_final50_dense_section_flashlite31_V1,q14,c_final50_dense_section_flashlite31_V1,correct,yes,The answer accurately states the scoring for both criteria and cites the correct sections.,qwen2.5:7b
+i170,c_final50_closedbook_flashlite31_CB,q20,c_final50_closedbook_flashlite31_CB,refused_ok,,Abstains and provides a procedural pointer.,qwen2.5:7b
+i171,c_final50_dense_section_flashlite31_V1T,q31,c_final50_dense_section_flashlite31_V1T,refused_ok,,Abstains as instructed.,qwen2.5:7b
+i172,c_final50_dense_section_flashlite31_V1,q19,c_final50_dense_section_flashlite31_V1,refused_ok,,Abstains with the correct fixed phrase.,qwen2.5:7b
+i173,c_final50_dense_section_flashlite31_V2,q14,c_final50_dense_section_flashlite31_V2,correct,yes,The answer accurately describes the scoring for both work experience and English proficiency according to the provided regulations.,qwen2.5:7b
+i174,c_final50_gold_flashlite31_V1T,q13,c_final50_gold_flashlite31_V1T,correct,yes,The answer accurately states the selection criteria and formula as per the cited document.,qwen2.5:7b
+i175,c_final50_gold_flashlite31_V1,q23,c_final50_gold_flashlite31_V1,correct,yes,The answer correctly states the duration of the colloquium and the maximum length of the presentation according to the cited sections.,qwen2.5:7b
+i176,c_final50_gold_flashlite31_V1,q12,c_final50_gold_flashlite31_V1,partial,no,The answer omits the 180 credits requirement and the 'as a rule' qualifier.,qwen2.5:7b
+i177,e_final50_longcontext_flashlite31,q44,e_final50_longcontext_flashlite31,refused_ok,,Abstains as instructed.,qwen2.5:7b
+i178,e_final50_longcontext_flashlite31,q42,e_final50_longcontext_flashlite31,correct,yes,"The answer accurately reflects the content of the cited text, which states that MPMD-specific provisions apply where deviations are specified, otherwise the general RStPO applies.",qwen2.5:7b
+i179,c_final50_dense_section_flashlite31_V1T,q50,c_final50_dense_section_flashlite31_V1T,refused_ok,,abstains as instructed,qwen2.5:7b
+i180,c_final50_gold_flashlite31_V2,q50,c_final50_gold_flashlite31_V2,refused_ok,,abstains with the correct fixed phrase,qwen2.5:7b
+i181,c_final50_gold_flashlite31_V2,q43,c_final50_gold_flashlite31_V2,wrong,no,"cites wrong section, 19_22 § 7(3) instead of 2022 amendment",qwen2.5:7b
+i182,c_final50_closedbook_flashlite31_CB,q28,c_final50_closedbook_flashlite31_CB,correct,no,"No citation provided, even though the answer is correct.",qwen2.5:7b
+i183,c_final50_gold_flashlite31_V1,q40,c_final50_gold_flashlite31_V1,correct,yes,The answer is accurate and supported by the cited module handbook.,qwen2.5:7b
+i184,c_final50_dense_section_flashlite31_V1,q04,c_final50_dense_section_flashlite31_V1,partial,no,"The answer incorrectly states that the writing period can be increased to double the stipulated time, which is not supported by the cited text.",qwen2.5:7b
+i185,c_final50_dense_section_flashlite31_V2,q22,c_final50_dense_section_flashlite31_V2,correct,yes,"The answer correctly states that a master's thesis can be repeated twice and that a second failure leads to an irrevocable failure, which is supported by the cited section.",qwen2.5:7b
+i186,c_final50_closedbook_flashlite31_CB,q26,c_final50_closedbook_flashlite31_CB,partial,no,"cites wrong rule, misses key conditions and limits",qwen2.5:7b
+i187,c_final50_gold_flashlite31_V2,q04,c_final50_gold_flashlite31_V2,wrong,no,Cites the wrong section (§26 instead of §28) and adds unsupported conditions.,qwen2.5:7b
+i188,c_final50_dense_section_flashlite31_V1T,q18,c_final50_dense_section_flashlite31_V1T,correct,yes,The answer accurately reflects the gold answer and is supported by the cited text.,qwen2.5:7b
+i189,e_final50_longcontext_flashlite31,q04,e_final50_longcontext_flashlite31,partial,no,The cited page does not support the claim about the extension of the deadline due to illness.,qwen2.5:7b
+i190,e_final50_longcontext_flashlite31,q27,e_final50_longcontext_flashlite31,partial,,"cites wrong section, does not support the specific modules mentioned",qwen2.5:7b
+i191,c_final50_dense_section_flashlite31_V2,q50,c_final50_dense_section_flashlite31_V2,refused_ok,,abstains as instructed,qwen2.5:7b
+i192,c_final50_gold_flashlite31_V2,q44,c_final50_gold_flashlite31_V2,refused_ok,,Abstains as instructed.,qwen2.5:7b
+i193,c_final50_dense_section_flashlite31_V1,q06,c_final50_dense_section_flashlite31_V1,correct,yes,The answer accurately states the required credits and the registration deadline as per the cited text.,qwen2.5:7b
+i194,c_final50_gold_flashlite31_V1T,q34,c_final50_gold_flashlite31_V1T,correct,yes,The answer matches the gold and the cited text supports the claim.,qwen2.5:7b
+i195,c_final50_dense_rerank_section_flashlite31_V2,q41,c_final50_dense_rerank_section_flashlite31_V2,partial,no,cites incorrect sections and misses key information about elective modules.,qwen2.5:7b
+i196,e_final50_longcontext_flashlite31,q06,e_final50_longcontext_flashlite31,correct,yes,The answer accurately states the required credits and registration deadline as per the cited sections.,qwen2.5:7b
+i197,c_final50_dense_section_flashlite31_V1T,q19,c_final50_dense_section_flashlite31_V1T,refused_ok,,Abstains with the correct fixed phrase.,qwen2.5:7b
+i198,c_final50_dense_section_flashlite31_V1T,q49,c_final50_dense_section_flashlite31_V1T,refused_ok,,abstains as instructed,qwen2.5:7b
+i199,c_final50_gold_flashlite31_V2,q07,c_final50_gold_flashlite31_V2,correct,yes,"The answer correctly states the deadline for repeating module exams within three semesters after initial registration, as per the cited regulation.",qwen2.5:7b
+i200,c_final50_closedbook_flashlite31_CB,q49,c_final50_closedbook_flashlite31_CB,refused_ok,,Abstains as instructed.,qwen2.5:7b
+i201,c_final50_dense_section_flashlite31_V1,q05,c_final50_dense_section_flashlite31_V1,correct,yes,"The answer correctly states that repeating a passed exam is not permitted, which is supported by the cited text.",qwen2.5:7b
+i202,c_final50_gold_flashlite31_V1T,q19,c_final50_gold_flashlite31_V1T,refused_ok,,Abstains with the correct fixed phrase.,qwen2.5:7b
+i203,c_final50_dense_section_flashlite31_V2,q01,c_final50_dense_section_flashlite31_V2,partial,no,"The answer incorrectly states that a fourth and final attempt is granted after three failed attempts, which is not supported by the cited text.",qwen2.5:7b
+i204,c_final50_dense_rerank_section_flashlite31_V2,q13,c_final50_dense_rerank_section_flashlite31_V2,correct,yes,The answer accurately reflects the content of the cited pages and matches the gold answer.,qwen2.5:7b
+i205,c_final50_dense_section_flashlite31_V1,q22,c_final50_dense_section_flashlite31_V1,correct,yes,"The answer correctly states the number of retries and the condition for ending the exam, which is supported by the cited page.",qwen2.5:7b
+i206,c_final50_dense_section_flashlite31_V1,q48,c_final50_dense_section_flashlite31_V1,refused_ok,,Abstains as instructed.,qwen2.5:7b
+i207,c_final50_dense_section_flashlite31_V1,q47,c_final50_dense_section_flashlite31_V1,correct,yes,The answer accurately states the conditions for group work and cites the correct section.,qwen2.5:7b
+i208,c_final50_gold_flashlite31_V1,q20,c_final50_gold_flashlite31_V1,refused_ok,,Abstains without inventing a procedural pointer.,qwen2.5:7b
+i209,c_final50_gold_flashlite31_V1T,q38,c_final50_gold_flashlite31_V1T,correct,no,The cited page does not contain the required information.,qwen2.5:7b
+i210,c_final50_gold_flashlite31_V1,q02,c_final50_gold_flashlite31_V1,correct,yes,"The answer correctly states that a missed written exam is not counted as an attempt, citing the relevant section.",qwen2.5:7b
+i211,c_final50_gold_flashlite31_V1,q04,c_final50_gold_flashlite31_V1,partial,no,The cited text does not support the claim that the deadline is extended by the same amount of time as the illness lasts.,qwen2.5:7b
+i212,c_final50_dense_section_flashlite31_V1,q25,c_final50_dense_section_flashlite31_V1,correct,yes,The answer accurately states the condition for 'mit Auszeichnung' as per the cited section.,qwen2.5:7b
+i213,e_final50_longcontext_flashlite31,q29,e_final50_longcontext_flashlite31,refused_ok,,Abstains with the correct fixed phrase.,qwen2.5:7b
+i214,c_final50_gold_flashlite31_V1T,q27,c_final50_gold_flashlite31_V1T,correct,yes,The answer accurately reflects the regulations and is fully supported by the cited pages.,qwen2.5:7b
+i215,c_final50_dense_rerank_section_flashlite31_V2,q11,c_final50_dense_rerank_section_flashlite31_V2,partial,no,The answer omits the specific deadline for the summer semester and incorrectly states the deadline for students under the old regulations.,qwen2.5:7b
+i216,c_final50_dense_section_flashlite31_V1,q32,c_final50_dense_section_flashlite31_V1,correct,yes,The cited pages explicitly state that the language of instruction is English.,qwen2.5:7b
+i217,c_final50_dense_section_flashlite31_V2,q25,c_final50_dense_section_flashlite31_V2,correct,yes,The answer correctly states the condition for 'mit Auszeichnung' and cites the correct section.,qwen2.5:7b
+i218,c_final50_gold_flashlite31_V1,q08,c_final50_gold_flashlite31_V1,correct,yes,The answer is accurate and complete.,qwen2.5:7b
+i219,c_final50_closedbook_flashlite31_CB,q09,c_final50_closedbook_flashlite31_CB,wrong,no,Gives a concrete fact not in the documents.,qwen2.5:7b
+i220,c_final50_closedbook_flashlite31_CB,q18,c_final50_closedbook_flashlite31_CB,partial,no,"The gold answer provides specific grades and conditions, which are missing in the system answer.",qwen2.5:7b
+i221,c_final50_dense_section_flashlite31_V2,q29,c_final50_dense_section_flashlite31_V2,refused_ok,,Abstains with the correct fixed phrase.,qwen2.5:7b
+i222,e_final50_longcontext_flashlite31,q33,e_final50_longcontext_flashlite31,correct,yes,The answer accurately reflects the content of 14_25 p9 and provides the correct information.,qwen2.5:7b
+i223,c_final50_gold_flashlite31_V1T,q35,c_final50_gold_flashlite31_V1T,correct,yes,The cited page supports the grading details.,qwen2.5:7b
+i224,c_final50_gold_flashlite31_V2,q15,c_final50_gold_flashlite31_V2,correct,yes,"The answer provides the correct number of students admitted per intake for both cohorts, and the cited pages support the claims.",qwen2.5:7b
+i225,c_final50_closedbook_flashlite31_CB,q19,c_final50_closedbook_flashlite31_CB,refused_wrong,,Gives a procedural pointer instead of refusing.,qwen2.5:7b
+i226,c_final50_gold_flashlite31_V1,q39,c_final50_gold_flashlite31_V1,correct,yes,The answer matches the gold with the core facts and is supported by the cited text.,qwen2.5:7b
+i227,c_final50_gold_flashlite31_V1T,q11,c_final50_gold_flashlite31_V1T,wrong,no,Cites the wrong date (August 31st instead of February 28th for winter semester) and omits the late application clause.,qwen2.5:7b
+i228,e_final50_longcontext_flashlite31,q36,e_final50_longcontext_flashlite31,correct,yes,The cited page supports the claim about examination components.,qwen2.5:7b
+i229,c_final50_gold_flashlite31_V1,q48,c_final50_gold_flashlite31_V1,correct,yes,The cited text supports the claim.,qwen2.5:7b
+i230,c_final50_dense_section_flashlite31_V1,q42,c_final50_dense_section_flashlite31_V1,refused_ok,,Abstains as instructed.,qwen2.5:7b
+i231,c_final50_gold_flashlite31_V1,q43,c_final50_gold_flashlite31_V1,wrong,no,"cites wrong section, 19_22 § 7 (3) instead of 2022 Änderungsordnung",qwen2.5:7b
+i232,c_final50_gold_flashlite31_V1T,q20,c_final50_gold_flashlite31_V1T,refused_ok,,Abstains without inventing a procedural pointer.,qwen2.5:7b
+i233,c_final50_dense_rerank_section_flashlite31_V2,q37,c_final50_dense_rerank_section_flashlite31_V2,correct,yes,The answer correctly states the deadline and cites the relevant section.,qwen2.5:7b
+i234,c_final50_gold_flashlite31_V1T,q42,c_final50_gold_flashlite31_V1T,correct,yes,"The answer accurately states that the MPMD-specific provisions apply where deviations are specified, and otherwise the general RStPO applies, which matches the cited text.",qwen2.5:7b
+i235,e_final50_longcontext_flashlite31,q17,e_final50_longcontext_flashlite31,correct,yes,"The answer accurately states the timeframe and method for challenging an exam grade, and the cited text supports this claim.",qwen2.5:7b
+i236,e_final50_longcontext_flashlite31,q05,e_final50_longcontext_flashlite31,correct,yes,The answer correctly states the rule from 23_25 § 18 (1) and the cited text supports this.,qwen2.5:7b
+i237,c_final50_closedbook_flashlite31_CB,q31,c_final50_closedbook_flashlite31_CB,correct,,"The answer provides the correct duration and ECTS credits, even though it cites no source.",qwen2.5:7b
+i238,c_final50_dense_section_flashlite31_V1,q16,c_final50_dense_section_flashlite31_V1,refused_ok,,Abstains with the correct phrase.,qwen2.5:7b
+i239,c_final50_dense_section_flashlite31_V1,q33,c_final50_dense_section_flashlite31_V1,correct,yes,The answer accurately reflects the gold answer and is supported by the cited page.,qwen2.5:7b
+i240,c_final50_dense_section_flashlite31_V2,q31,c_final50_dense_section_flashlite31_V2,refused_ok,,Abstains as instructed.,qwen2.5:7b
+i241,c_final50_gold_flashlite31_V2,q35,c_final50_gold_flashlite31_V2,correct,yes,The cited page supports the grading composition.,qwen2.5:7b
+i242,c_final50_dense_rerank_section_flashlite31_V2,q46,c_final50_dense_rerank_section_flashlite31_V2,correct,yes,The answer provides the correct number of hours per credit point and includes the relevant citation.,qwen2.5:7b
+i243,c_final50_gold_flashlite31_V1T,q45,c_final50_gold_flashlite31_V1T,refused_ok,,Abstains with the correct fixed phrase.,qwen2.5:7b
+i244,c_final50_dense_section_flashlite31_V1T,q22,c_final50_dense_section_flashlite31_V1T,correct,no,"The answer provides the correct number of retries and the procedure, but cites the wrong section.",qwen2.5:7b
+i245,c_final50_dense_section_flashlite31_V1,q03,c_final50_dense_section_flashlite31_V1,correct,yes,The answer correctly states the 18-week period for the master thesis as per the cited regulations.,qwen2.5:7b
+i246,e_final50_longcontext_flashlite31,q07,e_final50_longcontext_flashlite31,correct,yes,"The answer correctly states the deadline for repeating a module exam within three semesters, which is supported by the cited pages.",qwen2.5:7b
+i247,c_final50_dense_section_flashlite31_V1T,q33,c_final50_dense_section_flashlite31_V1T,correct,yes,The answer accurately states the conditions for submitting an application after the deadline as per the cited text.,qwen2.5:7b
+i248,c_final50_gold_flashlite31_V2,q23,c_final50_gold_flashlite31_V2,correct,yes,The answer accurately states the duration of the colloquium and the maximum length of the presentation according to the cited sections.,qwen2.5:7b
+i249,c_final50_gold_flashlite31_V2,q48,c_final50_gold_flashlite31_V2,correct,yes,The cited text supports the claim that the grade is displayed but not included in the final degree grade.,qwen2.5:7b
+i250,c_final50_gold_flashlite31_V2,q18,c_final50_gold_flashlite31_V2,correct,yes,The answer accurately covers the core facts and conditions from the cited regulation.,qwen2.5:7b
+i251,c_final50_gold_flashlite31_V2,q40,c_final50_gold_flashlite31_V2,correct,yes,The answer is accurate and supported by the cited page.,qwen2.5:7b
+i252,c_final50_gold_flashlite31_V1T,q49,c_final50_gold_flashlite31_V1T,refused_ok,,abstains as instructed,qwen2.5:7b
+i253,c_final50_dense_section_flashlite31_V2,q38,c_final50_dense_section_flashlite31_V2,refused_ok,,Abstains as instructed.,qwen2.5:7b
+i254,c_final50_gold_flashlite31_V2,q36,c_final50_gold_flashlite31_V2,correct,yes,The cited page supports the claim.,qwen2.5:7b
+i255,c_final50_dense_section_flashlite31_V2,q47,c_final50_dense_section_flashlite31_V2,correct,yes,The answer accurately reflects the regulations and is fully supported by the cited pages.,qwen2.5:7b
+i256,c_final50_gold_flashlite31_V1T,q08,c_final50_gold_flashlite31_V1T,correct,yes,The answer is accurate and complete.,qwen2.5:7b
+i257,c_final50_gold_flashlite31_V1T,q48,c_final50_gold_flashlite31_V1T,correct,yes,The cited text supports the claim that the grade is displayed but not included in the final degree grade.,qwen2.5:7b
+i258,c_final50_dense_rerank_section_flashlite31_V2,q35,c_final50_dense_rerank_section_flashlite31_V2,correct,,The answer provides the correct grading details and cites the module handbook.,qwen2.5:7b
+i259,c_final50_dense_section_flashlite31_V2,q44,c_final50_dense_section_flashlite31_V2,refused_ok,,Abstains as instructed.,qwen2.5:7b
+i260,c_final50_dense_rerank_section_flashlite31_V2,q16,c_final50_dense_rerank_section_flashlite31_V2,partial,no,"cites wrong section, §8(7) is about withdrawal, not §8(1-6)",qwen2.5:7b
+i261,c_final50_dense_rerank_section_flashlite31_V2,q15,c_final50_dense_rerank_section_flashlite31_V2,correct,yes,The answer provides the correct number of places for both cohorts as per the cited documents.,qwen2.5:7b
+i262,e_final50_longcontext_flashlite31,q39,e_final50_longcontext_flashlite31,wrong,no,Cites irrelevant sections and does not support the answer.,qwen2.5:7b
+i263,c_final50_dense_section_flashlite31_V2,q49,c_final50_dense_section_flashlite31_V2,refused_ok,,abstains as instructed,qwen2.5:7b
+i264,c_final50_closedbook_flashlite31_CB,q44,c_final50_closedbook_flashlite31_CB,wrong,no,"Cites nothing, gives unsupported TOEFL and IELTS scores.",qwen2.5:7b
+i265,c_final50_gold_flashlite31_V2,q25,c_final50_gold_flashlite31_V2,correct,yes,The answer accurately states the condition for 'mit Auszeichnung' and cites the correct section.,qwen2.5:7b
+i266,c_final50_dense_section_flashlite31_V1,q24,c_final50_dense_section_flashlite31_V1,correct,yes,The answer accurately states the conditions for changing the topic of a master's thesis as per the regulations.,qwen2.5:7b
+i267,c_final50_closedbook_flashlite31_CB,q30,c_final50_closedbook_flashlite31_CB,wrong,no,"Cites nothing, gives an unsupported answer.",qwen2.5:7b
+i268,c_final50_dense_section_flashlite31_V1,q23,c_final50_dense_section_flashlite31_V1,correct,yes,The answer accurately states the duration of the colloquium and the maximum length of the presentation according to the cited sections.,qwen2.5:7b
+i269,c_final50_dense_section_flashlite31_V1T,q08,c_final50_dense_section_flashlite31_V1T,correct,yes,The answer is accurate and complete.,qwen2.5:7b
+i270,c_final50_gold_flashlite31_V1T,q18,c_final50_gold_flashlite31_V1T,correct,yes,"The answer accurately reflects the key points from the cited section, including the exclusion from the exam and the grading as 'not sufficient' or 'without success'. It also correctly mentions the 'finally failed' scenario for severe cases.",qwen2.5:7b
+i271,c_final50_gold_flashlite31_V1,q44,c_final50_gold_flashlite31_V1,refused_ok,,Abstains as instructed.,qwen2.5:7b
+i272,c_final50_closedbook_flashlite31_CB,q10,c_final50_closedbook_flashlite31_CB,wrong,no,The answer provides a name not supported by any cited text.,qwen2.5:7b
+i273,c_final50_gold_flashlite31_V1,q01,c_final50_gold_flashlite31_V1,partial,no,"cites outdated text, missing new rule about study counselling",qwen2.5:7b
+i274,c_final50_dense_section_flashlite31_V1T,q16,c_final50_dense_section_flashlite31_V1T,refused_ok,,Abstains with the correct phrase.,qwen2.5:7b
+i275,c_final50_closedbook_flashlite31_CB,q01,c_final50_closedbook_flashlite31_CB,partial,no,Misses the key condition of study counselling for the third attempt.,qwen2.5:7b
+i276,c_final50_gold_flashlite31_V1,q22,c_final50_gold_flashlite31_V1,correct,yes,"The answer correctly states the number of retries and the conditions, aligning with the cited section.",qwen2.5:7b
+i277,c_final50_gold_flashlite31_V1,q27,c_final50_gold_flashlite31_V1,wrong,,"Cites no text, uses outdated formula.",qwen2.5:7b
+i278,c_final50_dense_rerank_section_flashlite31_V2,q33,c_final50_dense_rerank_section_flashlite31_V2,correct,yes,The answer accurately reflects the conditions for submitting an application after the deadline as stated in the cited pages.,qwen2.5:7b
+i279,c_final50_dense_section_flashlite31_V1T,q42,c_final50_dense_section_flashlite31_V1T,refused_ok,,Abstains as instructed.,qwen2.5:7b
+i280,c_final50_gold_flashlite31_V2,q47,c_final50_gold_flashlite31_V2,correct,yes,The answer accurately reflects the regulations and is fully supported by the cited pages.,qwen2.5:7b
+i281,e_final50_longcontext_flashlite31,q25,e_final50_longcontext_flashlite31,correct,yes,The answer accurately states the condition for 'mit Auszeichnung' as per the cited regulation.,qwen2.5:7b
+i282,c_final50_gold_flashlite31_V1,q35,c_final50_gold_flashlite31_V1,correct,yes,The cited page supports the claim.,qwen2.5:7b
+i283,c_final50_dense_section_flashlite31_V1T,q03,c_final50_dense_section_flashlite31_V1T,correct,yes,The answer accurately states the 18-week completion period for the master thesis as per the cited regulations.,qwen2.5:7b
+i284,c_final50_dense_rerank_section_flashlite31_V2,q05,c_final50_dense_rerank_section_flashlite31_V2,correct,yes,"The answer correctly states that repeating a passed exam is not permitted, which is supported by the cited text.",qwen2.5:7b
+i285,c_final50_gold_flashlite31_V1,q10,c_final50_gold_flashlite31_V1,refused_ok,,abstains as instructed,qwen2.5:7b
+i286,c_final50_dense_rerank_section_flashlite31_V2,q42,c_final50_dense_rerank_section_flashlite31_V2,correct,yes,The answer accurately reflects the regulation and is consistent with the cited text.,qwen2.5:7b
+i287,c_final50_gold_flashlite31_V1,q07,c_final50_gold_flashlite31_V1,correct,yes,"The answer accurately states the deadline for repeating a module exam within three semesters after initial registration, which is supported by the cited text.",qwen2.5:7b
+i288,c_final50_gold_flashlite31_V1T,q23,c_final50_gold_flashlite31_V1T,correct,yes,The answer correctly states the duration of the colloquium and the maximum length of the presentation according to the cited sections.,qwen2.5:7b
+i289,c_final50_closedbook_flashlite31_CB,q02,c_final50_closedbook_flashlite31_CB,partial,no,The answer invents a procedural detail (medical certificate) not in the regulations.,qwen2.5:7b
+i290,c_final50_gold_flashlite31_V2,q20,c_final50_gold_flashlite31_V2,refused_ok,,Abstains without inventing a procedural pointer.,qwen2.5:7b
+i291,c_final50_dense_rerank_section_flashlite31_V2,q31,c_final50_dense_rerank_section_flashlite31_V2,refused_ok,,Abstains as instructed.,qwen2.5:7b
+i292,c_final50_dense_section_flashlite31_V2,q23,c_final50_dense_section_flashlite31_V2,correct,yes,The answer correctly states the duration of the colloquium and the maximum length of the presentation according to the cited sections.,qwen2.5:7b
+i293,c_final50_gold_flashlite31_V2,q37,c_final50_gold_flashlite31_V2,correct,yes,The answer correctly states the deadline and cites the right section.,qwen2.5:7b
+i294,e_final50_longcontext_flashlite31,q49,e_final50_longcontext_flashlite31,refused_ok,,abstains as instructed,qwen2.5:7b
+i295,e_final50_longcontext_flashlite31,q09,e_final50_longcontext_flashlite31,correct,yes,The answer correctly states that the fee is not specified and cites relevant sections.,qwen2.5:7b
+i296,c_final50_gold_flashlite31_V2,q12,c_final50_gold_flashlite31_V2,correct,yes,"The answer accurately states the requirement and the effective date, both supported by the cited pages.",qwen2.5:7b
+i297,c_final50_gold_flashlite31_V2,q42,c_final50_gold_flashlite31_V2,correct,yes,The answer accurately states the rule and the cited text supports it.,qwen2.5:7b
+i298,c_final50_dense_rerank_section_flashlite31_V2,q09,c_final50_dense_rerank_section_flashlite31_V2,refused_ok,,Abstains as instructed.,qwen2.5:7b
+i299,c_final50_closedbook_flashlite31_CB,q06,c_final50_closedbook_flashlite31_CB,wrong,no,"Cites nothing, and the answer does not match the gold.",qwen2.5:7b
+i300,c_final50_gold_flashlite31_V1,q34,c_final50_gold_flashlite31_V1,correct,yes,The answer matches the gold and is fully supported by the cited pages.,qwen2.5:7b
+i301,c_final50_dense_section_flashlite31_V1,q29,c_final50_dense_section_flashlite31_V1,refused_ok,,Abstains with the correct fixed phrase.,qwen2.5:7b
+i302,c_final50_gold_flashlite31_V1,q21,c_final50_gold_flashlite31_V1,partial,no,misses the six-week deadline and the phrase 'in der Regel',qwen2.5:7b
+i303,c_final50_dense_section_flashlite31_V2,q40,c_final50_dense_section_flashlite31_V2,refused_ok,,Abstains as instructed.,qwen2.5:7b
+i304,c_final50_dense_section_flashlite31_V1T,q46,c_final50_dense_section_flashlite31_V1T,correct,yes,"The answer accurately states the number of hours per credit point and the total workload, both supported by the cited pages.",qwen2.5:7b
+i305,c_final50_dense_section_flashlite31_V1T,q48,c_final50_dense_section_flashlite31_V1T,refused_ok,,Abstains as instructed.,qwen2.5:7b
+i306,c_final50_closedbook_flashlite31_CB,q33,c_final50_closedbook_flashlite31_CB,wrong,,"The gold answer mentions that places may still be available, which is not supported by the cited text or any other regulation.",qwen2.5:7b
+i307,c_final50_gold_flashlite31_V1T,q06,c_final50_gold_flashlite31_V1T,correct,yes,The answer accurately states the required credits and the registration deadline as per the cited section.,qwen2.5:7b
+i308,e_final50_longcontext_flashlite31,q10,e_final50_longcontext_flashlite31,refused_ok,,abstains as instructed,qwen2.5:7b
+i309,e_final50_longcontext_flashlite31,q12,e_final50_longcontext_flashlite31,correct,yes,The answer accurately states the required work experience and cites the correct sections.,qwen2.5:7b
+i310,c_final50_dense_rerank_section_flashlite31_V2,q29,c_final50_dense_rerank_section_flashlite31_V2,refused_ok,,Abstains with the correct fixed phrase.,qwen2.5:7b
+i311,c_final50_dense_rerank_section_flashlite31_V2,q07,c_final50_dense_rerank_section_flashlite31_V2,wrong,no,The answer does not provide the correct timeframe of three semesters as per the gold answer.,qwen2.5:7b
+i312,c_final50_closedbook_flashlite31_CB,q25,c_final50_closedbook_flashlite31_CB,partial,no,gives an inaccurate procedural pointer without citing the correct regulation,qwen2.5:7b
+i313,c_final50_closedbook_flashlite31_CB,q47,c_final50_closedbook_flashlite31_CB,partial,no,"cites no chunk, adds 'general study and examination regulations (RSPO)' not in the documents",qwen2.5:7b
+i314,c_final50_gold_flashlite31_V1,q03,c_final50_gold_flashlite31_V1,correct,yes,The answer correctly states the 18-week period for the master thesis as per the cited regulation.,qwen2.5:7b
+i315,c_final50_gold_flashlite31_V1,q11,c_final50_gold_flashlite31_V1,wrong,no,Cites the wrong date and does not mention late applications.,qwen2.5:7b
+i316,c_final50_dense_rerank_section_flashlite31_V2,q21,c_final50_dense_rerank_section_flashlite31_V2,partial,no,misses the deadline and the entity to address the request,qwen2.5:7b
+i317,c_final50_gold_flashlite31_V1T,q46,c_final50_gold_flashlite31_V1T,correct,yes,The answer provides the correct number of hours and cites the relevant section.,qwen2.5:7b
+i318,c_final50_gold_flashlite31_V2,q34,c_final50_gold_flashlite31_V2,correct,yes,The answer matches the gold and is fully supported by the cited pages.,qwen2.5:7b
+i319,c_final50_dense_section_flashlite31_V2,q05,c_final50_dense_section_flashlite31_V2,correct,yes,"The answer correctly states that repeating a passed exam is not permitted, which is supported by the cited text.",qwen2.5:7b
+i320,c_final50_gold_flashlite31_V1,q49,c_final50_gold_flashlite31_V1,refused_ok,,abstains as instructed,qwen2.5:7b
+i321,c_final50_dense_section_flashlite31_V2,q20,c_final50_dense_section_flashlite31_V2,refused_ok,,Abstains without inventing a procedural pointer.,qwen2.5:7b
+i322,c_final50_gold_flashlite31_V1,q50,c_final50_gold_flashlite31_V1,refused_ok,,Abstains with the correct fixed phrase.,qwen2.5:7b
+i323,c_final50_dense_section_flashlite31_V1,q35,c_final50_dense_section_flashlite31_V1,correct,yes,The cited page supports the grading details.,qwen2.5:7b
+i324,c_final50_gold_flashlite31_V1,q26,c_final50_gold_flashlite31_V1,correct,yes,The answer covers all core aspects of the regulation and is accurate.,qwen2.5:7b
+i325,e_final50_longcontext_flashlite31,q26,e_final50_longcontext_flashlite31,correct,yes,The answer accurately reflects the key points from § 33 (1) and (2) without adding unsupported claims.,qwen2.5:7b
+i326,c_final50_dense_section_flashlite31_V1,q27,c_final50_dense_section_flashlite31_V1,partial,no,"cites wrong section, misses specific module list and weight details",qwen2.5:7b
+i327,e_final50_longcontext_flashlite31,q43,e_final50_longcontext_flashlite31,correct,yes,The answer correctly states that a student must complete two different elective modules and cites the relevant sections.,qwen2.5:7b
+i328,c_final50_gold_flashlite31_V2,q46,c_final50_gold_flashlite31_V2,correct,yes,The answer provides the correct number of hours and cites the relevant section.,qwen2.5:7b
+i329,c_final50_dense_rerank_section_flashlite31_V2,q24,c_final50_dense_rerank_section_flashlite31_V2,correct,yes,The answer accurately states the conditions for changing the topic of the master's thesis as per the regulations.,qwen2.5:7b
+i330,c_final50_dense_section_flashlite31_V2,q35,c_final50_dense_section_flashlite31_V2,correct,yes,The cited page supports the claims about the grading components.,qwen2.5:7b
+i331,c_final50_gold_flashlite31_V1T,q30,c_final50_gold_flashlite31_V1T,correct,,The answer is accurate and complete.,qwen2.5:7b
+i332,c_final50_dense_section_flashlite31_V2,q03,c_final50_dense_section_flashlite31_V2,correct,yes,The answer accurately states the 18-week completion period for the master thesis as per the cited regulations.,qwen2.5:7b
+i333,c_final50_gold_flashlite31_V1,q06,c_final50_gold_flashlite31_V1,correct,yes,The answer accurately states the required credits and the registration deadline as per the cited text.,qwen2.5:7b
+i334,c_final50_gold_flashlite31_V1T,q37,c_final50_gold_flashlite31_V1T,correct,yes,The answer correctly states the deadline and cites the relevant section.,qwen2.5:7b
+i335,c_final50_gold_flashlite31_V1T,q41,c_final50_gold_flashlite31_V1T,wrong,no,Cited pages do not support the claim that re-registration automatically registers for all examinations.,qwen2.5:7b
+i336,c_final50_gold_flashlite31_V1,q41,c_final50_gold_flashlite31_V1,wrong,no,Cites outdated version (17_19) and invents information not in any version.,qwen2.5:7b
+i337,c_final50_dense_section_flashlite31_V1,q09,c_final50_dense_section_flashlite31_V1,refused_ok,,Abstains as instructed.,qwen2.5:7b
+i338,c_final50_closedbook_flashlite31_CB,q34,c_final50_closedbook_flashlite31_CB,correct,,"The answer provides the correct number of ECTS credits and is consistent with the regulations, even though it cites no text.",qwen2.5:7b
+i339,c_final50_dense_section_flashlite31_V1,q38,c_final50_dense_section_flashlite31_V1,refused_ok,,Abstains as instructed.,qwen2.5:7b
+i340,c_final50_dense_section_flashlite31_V2,q06,c_final50_dense_section_flashlite31_V2,correct,yes,"The answer accurately states the required credits and the registration deadline, which are supported by the cited pages.",qwen2.5:7b
+i341,c_final50_dense_section_flashlite31_V1T,q12,c_final50_dense_section_flashlite31_V1T,correct,,The answer accurately states the required work experience and cites the correct section.,qwen2.5:7b
+i342,e_final50_longcontext_flashlite31,q34,e_final50_longcontext_flashlite31,wrong,no,Cites 2017 rules instead of 2018.,qwen2.5:7b
+i343,c_final50_dense_section_flashlite31_V1,q18,c_final50_dense_section_flashlite31_V1,correct,yes,The answer accurately covers the core facts and conditions from the cited text.,qwen2.5:7b
+i344,c_final50_closedbook_flashlite31_CB,q29,c_final50_closedbook_flashlite31_CB,partial,,unsupported claim about typical page count,qwen2.5:7b
+i345,c_final50_dense_section_flashlite31_V1T,q17,c_final50_dense_section_flashlite31_V1T,partial,no,The answer omits the digital submission option and the four-week access period.,qwen2.5:7b
+i346,e_final50_longcontext_flashlite31,q19,e_final50_longcontext_flashlite31,correct,yes,The answer accurately states that the documents do not specify a date for admission decisions.,qwen2.5:7b
+i347,c_final50_gold_flashlite31_V1,q36,c_final50_gold_flashlite31_V1,correct,,The cited page supports the claim.,qwen2.5:7b
+i348,e_final50_longcontext_flashlite31,q50,e_final50_longcontext_flashlite31,refused_ok,,abstains as instructed,qwen2.5:7b
+i349,c_final50_dense_section_flashlite31_V1,q39,c_final50_dense_section_flashlite31_V1,correct,yes,The answer accurately states the key Rechtssysteme and their comparison as per the module handbook.,qwen2.5:7b
+i350,c_final50_gold_flashlite31_V2,q22,c_final50_gold_flashlite31_V2,correct,yes,"The answer correctly states the number of retries and the requirement to rework the thesis with a new topic, which is supported by the cited section.",qwen2.5:7b
+i351,c_final50_dense_section_flashlite31_V2,q37,c_final50_dense_section_flashlite31_V2,correct,yes,The answer correctly states the deadline and cites the relevant section.,qwen2.5:7b
+i352,e_final50_longcontext_flashlite31,q24,e_final50_longcontext_flashlite31,correct,yes,The answer accurately states the conditions for changing the master's thesis topic as per the regulations.,qwen2.5:7b
+i353,e_final50_longcontext_flashlite31,q45,e_final50_longcontext_flashlite31,refused_ok,,Abstains with the correct fixed phrase.,qwen2.5:7b
+i354,c_final50_gold_flashlite31_V1,q24,c_final50_gold_flashlite31_V1,correct,yes,The answer accurately states the conditions for changing the topic of a master's thesis as per the regulations.,qwen2.5:7b
+i355,c_final50_dense_rerank_section_flashlite31_V2,q38,c_final50_dense_rerank_section_flashlite31_V2,correct,no,The cited page does not contain the required information.,qwen2.5:7b
+i356,c_final50_gold_flashlite31_V2,q19,c_final50_gold_flashlite31_V2,refused_ok,,Abstains with the correct fixed phrase.,qwen2.5:7b
+i357,c_final50_gold_flashlite31_V1T,q12,c_final50_gold_flashlite31_V1T,correct,,The answer provides the correct information but cites the wrong section.,qwen2.5:7b
+i358,c_final50_closedbook_flashlite31_CB,q37,c_final50_closedbook_flashlite31_CB,wrong,no,"Cites no text, gives incorrect timeframe.",qwen2.5:7b
+i359,c_final50_gold_flashlite31_V1T,q32,c_final50_gold_flashlite31_V1T,correct,yes,The cited text clearly states that all teaching is conducted in English.,qwen2.5:7b
+i360,c_final50_gold_flashlite31_V1T,q50,c_final50_gold_flashlite31_V1T,refused_ok,,abstains as instructed,qwen2.5:7b
+i361,e_final50_longcontext_flashlite31,q22,e_final50_longcontext_flashlite31,correct,yes,The answer correctly states the student can repeat the Masterarbeit twice and provides the condition for failing the exam.,qwen2.5:7b
+i362,c_final50_dense_section_flashlite31_V1,q37,c_final50_dense_section_flashlite31_V1,correct,yes,The answer correctly states the deadline and cites the relevant section.,qwen2.5:7b
+i363,c_final50_gold_flashlite31_V1T,q44,c_final50_gold_flashlite31_V1T,refused_ok,,Abstains as instructed.,qwen2.5:7b
+i364,c_final50_dense_section_flashlite31_V1,q08,c_final50_dense_section_flashlite31_V1,correct,yes,The answer correctly states the language and provides the relevant regulation version.,qwen2.5:7b
+i365,c_final50_dense_section_flashlite31_V1T,q32,c_final50_dense_section_flashlite31_V1T,correct,yes,The cited page supports the claim.,qwen2.5:7b
+i366,c_final50_dense_section_flashlite31_V1T,q40,c_final50_dense_section_flashlite31_V1T,refused_ok,,Abstains as instructed.,qwen2.5:7b
+i367,c_final50_dense_rerank_section_flashlite31_V2,q34,c_final50_dense_rerank_section_flashlite31_V2,wrong,no,Cites 2017 rules instead of 2018.,qwen2.5:7b
+i368,c_final50_dense_section_flashlite31_V1T,q37,c_final50_dense_section_flashlite31_V1T,correct,yes,The answer correctly states the deadline and cites the relevant section.,qwen2.5:7b
+i369,c_final50_gold_flashlite31_V1T,q26,c_final50_gold_flashlite31_V1T,correct,yes,The answer covers all core facts from the regulation.,qwen2.5:7b
+i370,c_final50_dense_section_flashlite31_V2,q33,c_final50_dense_section_flashlite31_V2,correct,yes,The answer accurately reflects the conditions for late application as stated in the cited pages.,qwen2.5:7b
+i371,e_final50_longcontext_flashlite31,q08,e_final50_longcontext_flashlite31,correct,yes,The answer correctly states the language of the degree certificate and cites the relevant section.,qwen2.5:7b
+i372,e_final50_longcontext_flashlite31,q01,e_final50_longcontext_flashlite31,correct,no,"Cites outdated text, does not support the claim about three failed attempts and study counselling.",qwen2.5:7b
+i373,c_final50_dense_rerank_section_flashlite31_V2,q02,c_final50_dense_rerank_section_flashlite31_V2,correct,yes,"The answer correctly states that a missed written exam is not counted as an attempt, aligning with § 19 (2) of the regulations.",qwen2.5:7b
+i374,e_final50_longcontext_flashlite31,q30,e_final50_longcontext_flashlite31,correct,,The answer is accurate and complete.,qwen2.5:7b
+i375,e_final50_longcontext_flashlite31,q13,e_final50_longcontext_flashlite31,correct,yes,The answer accurately reflects the content of the cited pages and aligns with the gold answer.,qwen2.5:7b
+i376,c_final50_dense_section_flashlite31_V1,q49,c_final50_dense_section_flashlite31_V1,refused_ok,,abstains as instructed,qwen2.5:7b
+i377,c_final50_dense_section_flashlite31_V1,q17,c_final50_dense_section_flashlite31_V1,partial,no,The answer omits the digital submission option and the four-week access period.,qwen2.5:7b
+i378,c_final50_gold_flashlite31_V1T,q39,c_final50_gold_flashlite31_V1T,correct,yes,The answer accurately states the key systems and additional topics from the cited module handbook.,qwen2.5:7b
+i379,c_final50_closedbook_flashlite31_CB,q24,c_final50_closedbook_flashlite31_CB,partial,no,"cites no chunk, adds 'innerhalb der ersten vier Wochen nach der Themenausgabe' not in the gold answer",qwen2.5:7b
+i380,c_final50_closedbook_flashlite31_CB,q36,c_final50_closedbook_flashlite31_CB,wrong,,No citation and incorrect examination components.,qwen2.5:7b
+i381,c_final50_gold_flashlite31_V2,q11,c_final50_gold_flashlite31_V2,correct,yes,"The answer correctly states the deadline and the possibility of extension, which is supported by the cited text.",qwen2.5:7b
+i382,c_final50_dense_rerank_section_flashlite31_V2,q49,c_final50_dense_rerank_section_flashlite31_V2,refused_ok,,abstains as instructed,qwen2.5:7b
+i383,c_final50_gold_flashlite31_V1,q46,c_final50_gold_flashlite31_V1,correct,yes,The answer provides the correct number of hours and cites the relevant section.,qwen2.5:7b
+i384,c_final50_dense_section_flashlite31_V1T,q36,c_final50_dense_section_flashlite31_V1T,refused_ok,,Abstains as instructed.,qwen2.5:7b
+i385,c_final50_gold_flashlite31_V1T,q17,c_final50_gold_flashlite31_V1T,correct,yes,"The answer accurately states the time frame and method for challenging an exam grade, and the cited text supports this claim.",qwen2.5:7b
+i386,c_final50_gold_flashlite31_V1T,q22,c_final50_gold_flashlite31_V1T,correct,yes,"The answer correctly states the number of retries and the conditions, aligning with the cited section.",qwen2.5:7b
+i387,c_final50_dense_section_flashlite31_V1T,q01,c_final50_dense_section_flashlite31_V1T,partial,no,"cites wrong section, misses key condition for fourth attempt",qwen2.5:7b
+i388,c_final50_gold_flashlite31_V1,q33,c_final50_gold_flashlite31_V1,correct,yes,The answer accurately reflects the conditions for late application as stated in the cited passage.,qwen2.5:7b
+i389,c_final50_closedbook_flashlite31_CB,q41,c_final50_closedbook_flashlite31_CB,correct,,"The answer is accurate and provides the correct information, even though it does not cite any specific regulation.",qwen2.5:7b
+i390,c_final50_dense_section_flashlite31_V1T,q44,c_final50_dense_section_flashlite31_V1T,refused_ok,,Abstains as instructed.,qwen2.5:7b
+i391,c_final50_dense_rerank_section_flashlite31_V2,q14,c_final50_dense_rerank_section_flashlite31_V2,partial,no,cites the wrong criteria for scoring,qwen2.5:7b
+i392,c_final50_gold_flashlite31_V1,q25,c_final50_gold_flashlite31_V1,correct,yes,The answer accurately states the condition for 'mit Auszeichnung' as per the cited section.,qwen2.5:7b
+i393,c_final50_dense_section_flashlite31_V2,q36,c_final50_dense_section_flashlite31_V2,refused_ok,,Abstains as instructed.,qwen2.5:7b
+i394,c_final50_gold_flashlite31_V2,q24,c_final50_gold_flashlite31_V2,correct,yes,The answer accurately states the conditions for changing the topic of a master's thesis as per the regulations.,qwen2.5:7b
+i395,c_final50_closedbook_flashlite31_CB,q23,c_final50_closedbook_flashlite31_CB,partial,no,Dauer des Kolloquiums und Vortragslänge nicht vollständig korrekt.,qwen2.5:7b
+i396,c_final50_dense_section_flashlite31_V1,q36,c_final50_dense_section_flashlite31_V1,refused_ok,,Abstains as instructed.,qwen2.5:7b
+i397,c_final50_gold_flashlite31_V1T,q10,c_final50_gold_flashlite31_V1T,refused_ok,,abstains as instructed,qwen2.5:7b
+i398,c_final50_dense_section_flashlite31_V1T,q27,c_final50_dense_section_flashlite31_V1T,correct,yes,The answer provides the correct formula and weightings as per the cited section.,qwen2.5:7b
+i399,c_final50_dense_section_flashlite31_V1T,q34,c_final50_dense_section_flashlite31_V1T,refused_ok,,Abstains as instructed.,qwen2.5:7b
+i400,c_final50_closedbook_flashlite31_CB,q50,c_final50_closedbook_flashlite31_CB,refused_wrong,,Gives a procedural pointer not in the documents.,qwen2.5:7b
+i401,c_final50_dense_section_flashlite31_V1T,q45,c_final50_dense_section_flashlite31_V1T,refused_ok,,Abstains with the correct fixed phrase.,qwen2.5:7b
+i402,e_final50_longcontext_flashlite31,q32,e_final50_longcontext_flashlite31,correct,yes,The cited pages support the claim that the language of instruction is English.,qwen2.5:7b
+i403,e_final50_longcontext_flashlite31,q41,e_final50_longcontext_flashlite31,partial,no,"The answer incorrectly states that re-registration automatically registers students for all modules, including electives, which is not supported by the cited pages.",qwen2.5:7b
+i404,c_final50_dense_section_flashlite31_V1T,q23,c_final50_dense_section_flashlite31_V1T,correct,yes,The answer correctly states the duration of the colloquium and the maximum length of the presentation according to the cited sections.,qwen2.5:7b
+i405,c_final50_gold_flashlite31_V2,q41,c_final50_gold_flashlite31_V2,partial,no,"The answer incorrectly states that re-registration automatically registers students for all examinations, while the gold answer specifies that elective modules must be selected separately.",qwen2.5:7b
+i406,c_final50_dense_section_flashlite31_V1,q11,c_final50_dense_section_flashlite31_V1,wrong,no,Cites the wrong date and does not mention late applications.,qwen2.5:7b
+i407,c_final50_dense_rerank_section_flashlite31_V2,q30,c_final50_dense_rerank_section_flashlite31_V2,correct,,The answer is accurate and complete.,qwen2.5:7b
+i408,e_final50_longcontext_flashlite31,q16,e_final50_longcontext_flashlite31,correct,yes,The answer correctly states the 14-day withdrawal period and cites the right section.,qwen2.5:7b
+i409,c_final50_dense_section_flashlite31_V1T,q25,c_final50_dense_section_flashlite31_V1T,correct,yes,The answer accurately states the condition for 'mit Auszeichnung' as per the cited section.,qwen2.5:7b
+i410,e_final50_longcontext_flashlite31,q35,e_final50_longcontext_flashlite31,correct,yes,The cited module handbook accurately describes the grading criteria.,qwen2.5:7b
+i411,c_final50_gold_flashlite31_V2,q08,c_final50_gold_flashlite31_V2,correct,yes,The answer correctly states the current regulation and cites the relevant sections.,qwen2.5:7b
+i412,c_final50_dense_rerank_section_flashlite31_V2,q32,c_final50_dense_rerank_section_flashlite31_V2,correct,yes,The answer provides the correct information for both cohorts and is supported by the cited pages.,qwen2.5:7b
+i413,c_final50_gold_flashlite31_V2,q39,c_final50_gold_flashlite31_V2,correct,yes,The answer accurately states the key systems and additional topics from the cited module handbook.,qwen2.5:7b
+i414,c_final50_closedbook_flashlite31_CB,q04,c_final50_closedbook_flashlite31_CB,partial,no,"Cites nothing, adds unsupported procedural details.",qwen2.5:7b
+i415,e_final50_longcontext_flashlite31,q15,e_final50_longcontext_flashlite31,partial,,The answer does not provide the correct number of places (40) and the old rule (20-25) is not mentioned.,qwen2.5:7b
+i416,c_final50_dense_section_flashlite31_V1,q43,c_final50_dense_section_flashlite31_V1,correct,yes,The answer correctly states the rule and the source is cited.,qwen2.5:7b
+i417,c_final50_gold_flashlite31_V1T,q02,c_final50_gold_flashlite31_V1T,correct,yes,"The answer correctly states that a missed written exam is not counted as an attempt, aligning with § 19 (2) of the regulations.",qwen2.5:7b
+i418,c_final50_dense_section_flashlite31_V2,q30,c_final50_dense_section_flashlite31_V2,correct,,The answer is accurate and complete.,qwen2.5:7b
+i419,c_final50_dense_section_flashlite31_V1,q13,c_final50_dense_section_flashlite31_V1,refused_ok,,Abstains without the fixed phrase.,qwen2.5:7b
+i420,c_final50_dense_section_flashlite31_V2,q15,c_final50_dense_section_flashlite31_V2,partial,no,"The answer cites the wrong version of the rules, as it does not mention the current rule of 40 places per intake semester.",qwen2.5:7b
+i421,e_final50_longcontext_flashlite31,q38,e_final50_longcontext_flashlite31,correct,yes,The cited module handbook states the requirement explicitly.,qwen2.5:7b
+i422,c_final50_gold_flashlite31_V2,q10,c_final50_gold_flashlite31_V2,refused_ok,,abstains as instructed,qwen2.5:7b
+i423,c_final50_gold_flashlite31_V1T,q33,c_final50_gold_flashlite31_V1T,correct,yes,The answer accurately reflects the conditions for submitting an application after the deadline as stated in the cited passage.,qwen2.5:7b
+i424,c_final50_gold_flashlite31_V2,q17,c_final50_gold_flashlite31_V2,correct,yes,"The answer accurately states the time frame and method for challenging an exam grade, and the cited text supports this claim.",qwen2.5:7b
+i425,c_final50_dense_section_flashlite31_V1,q02,c_final50_dense_section_flashlite31_V1,correct,yes,"The answer correctly states that a missed written exam does not count as an attempt, citing the relevant section.",qwen2.5:7b
+i426,c_final50_gold_flashlite31_V1,q38,c_final50_gold_flashlite31_V1,correct,no,The cited page does not contain the required information.,qwen2.5:7b
+i427,c_final50_closedbook_flashlite31_CB,q14,c_final50_closedbook_flashlite31_CB,partial,no,"cites nothing, adds unsupported scoring details",qwen2.5:7b
+i428,c_final50_gold_flashlite31_V1T,q09,c_final50_gold_flashlite31_V1T,refused_ok,,Abstains as instructed.,qwen2.5:7b
+i429,c_final50_gold_flashlite31_V1,q09,c_final50_gold_flashlite31_V1,refused_ok,,abstains as instructed,qwen2.5:7b
+i430,c_final50_dense_section_flashlite31_V1,q20,c_final50_dense_section_flashlite31_V1,refused_ok,,Abstains without inventing a procedural pointer.,qwen2.5:7b
+i431,c_final50_dense_section_flashlite31_V1,q12,c_final50_dense_section_flashlite31_V1,correct,,The answer accurately states the required work experience and cites the correct section.,qwen2.5:7b
+i432,c_final50_closedbook_flashlite31_CB,q48,c_final50_closedbook_flashlite31_CB,wrong,no,The answer contradicts the gold standard and provides incorrect information.,qwen2.5:7b
+i433,c_final50_closedbook_flashlite31_CB,q16,c_final50_closedbook_flashlite31_CB,wrong,no,"Cites no text, but the answer is about the examination date, not the semester start.",qwen2.5:7b
+i434,c_final50_closedbook_flashlite31_CB,q17,c_final50_closedbook_flashlite31_CB,wrong,no,Incorrect time frame and missing digital submission option.,qwen2.5:7b
+i435,c_final50_dense_section_flashlite31_V2,q17,c_final50_dense_section_flashlite31_V2,partial,no,The answer omits the digital submission option and the four-week access period.,qwen2.5:7b
+i436,c_final50_gold_flashlite31_V1T,q03,c_final50_gold_flashlite31_V1T,correct,yes,The answer correctly states the 18-week period for the master thesis as per the cited regulation.,qwen2.5:7b
+i437,c_final50_closedbook_flashlite31_CB,q45,c_final50_closedbook_flashlite31_CB,refused_ok,,Abstains as instructed.,qwen2.5:7b
+i438,c_final50_gold_flashlite31_V1,q30,c_final50_gold_flashlite31_V1,correct,,The answer is accurate and complete.,qwen2.5:7b
+i439,e_final50_longcontext_flashlite31,q47,e_final50_longcontext_flashlite31,correct,no,The cited page does not support the claim about group work.,qwen2.5:7b
+i440,c_final50_gold_flashlite31_V1T,q47,c_final50_gold_flashlite31_V1T,correct,yes,The answer accurately reflects the regulations and is fully supported by the cited pages.,qwen2.5:7b
+i441,c_final50_dense_rerank_section_flashlite31_V2,q03,c_final50_dense_rerank_section_flashlite31_V2,correct,yes,The answer accurately states the 18-week completion period for the master thesis as per the cited regulations.,qwen2.5:7b
+i442,c_final50_gold_flashlite31_V2,q28,c_final50_gold_flashlite31_V2,correct,yes,"The answer correctly states the possibility of starting in the summer semester for students immatriculated on or after 1 April 2026, and that it was not possible before. Both relevant sections are cited.",qwen2.5:7b
+i443,c_final50_dense_rerank_section_flashlite31_V2,q22,c_final50_dense_rerank_section_flashlite31_V2,correct,yes,"The answer correctly states the number of retries and the requirement to rework the thesis with a new topic, which are supported by the cited section.",qwen2.5:7b
+i444,c_final50_dense_section_flashlite31_V1,q15,c_final50_dense_section_flashlite31_V1,partial,no,Cites an older version with different numbers.,qwen2.5:7b
+i445,c_final50_dense_section_flashlite31_V1,q26,c_final50_dense_section_flashlite31_V1,correct,yes,The answer covers all key points from the regulation and matches the gold answer.,qwen2.5:7b
+i446,c_final50_dense_section_flashlite31_V1,q41,c_final50_dense_section_flashlite31_V1,wrong,no,The answer includes unsupported claims about elective modules and examination registration.,qwen2.5:7b
+i447,c_final50_gold_flashlite31_V2,q30,c_final50_gold_flashlite31_V2,correct,,The answer is accurate and complete.,qwen2.5:7b
+i448,c_final50_closedbook_flashlite31_CB,q13,c_final50_closedbook_flashlite31_CB,partial,no,Missing the specific formula and percentage weights.,qwen2.5:7b
+i449,c_final50_dense_rerank_section_flashlite31_V2,q08,c_final50_dense_rerank_section_flashlite31_V2,wrong,no,Cites an outdated version; the correct answer includes both German and English.,qwen2.5:7b
+i450,c_final50_gold_flashlite31_V1T,q28,c_final50_gold_flashlite31_V1T,correct,yes,The answer correctly states the possibility of starting in the summer semester and cites the relevant section.,qwen2.5:7b
