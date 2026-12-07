@@ -93,7 +93,7 @@ One entry per working day. What I built, what I tried, what failed, and what I c
 
 ---
 
-## 2026-12-07 — Retrieval Failure Analysis & Final Review
+## 2026-12-05 — Retrieval Failure Analysis & Final Review
 
 **What I did**
 - Ran head-to-head miss analysis comparing `runs/b_8pdf_dense_section` (27/40, 67.5% Recall@5; 13 EN misses) against the upgraded `runs/b_dense_rerank_bgem3_section_8doc` (31/40, 77.5% Recall@5; 9 EN misses, 100.0% DE).
