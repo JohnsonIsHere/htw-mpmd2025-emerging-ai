@@ -90,3 +90,12 @@ One entry per working day. What I built, what I tried, what failed, and what I c
 **What I did**
 - Synced `main` after PR #21 merge and verified all Role B artifacts (`runs/b_8pdf_*`, `AI_USE_LOG.md`, `SOURCES.md`).
 - Completed blind human grading of assigned 90-row batch (`eval/final50_grading/lakshya/label_sheet_filled_lakshya.csv`) using `eval/LABELLING_GUIDE.md` (answer accuracy, refusal checks, and cited-page claim verification) to support Role D's gold-standard evaluation and AI-judge benchmark.
+
+---
+
+## 2026-12-07 — Phase 4: Retrieval Failure Analysis & Final Review
+
+**What I did**
+- Ran head-to-head miss analysis comparing `runs/b_8pdf_dense_section` (27/40, 67.5% Recall@5; 13 EN misses) against the upgraded `runs/b_dense_rerank_bgem3_section_8doc` (31/40, 77.5% Recall@5; 9 EN misses, 100.0% DE).
+- Confirmed reranking plain dense top-15 fixed 5 misses (`q12`, `q13`, `q15`, `q34`, `q42`) with only 1 regression (`q08`), and that most remaining EN misses retrieve official English translation pages (`35/40`, 87.5% when counted).
+- Verified Role B numbers, chart values, and stack details on Slides 7–8 and prepared Role B handover notes for the final report and presentation.
