@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Contribution Map — DRAGulator (HTW Regulations Assistant)</title>
+<style>
+  @page {
+    size: A4 portrait;
+    margin: 8.5mm 9.5mm 8mm 9.5mm;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    color: #1F2937;
+    background: #FFFFFF;
+    font-size: 7.2pt;
+    line-height: 1.28;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* Header */
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 12px;
+    border-bottom: 2px solid #14213D;
+    padding-bottom: 5px;
+    margin-bottom: 7px;
+  }
+
+  .kicker {
+    font-size: 6.8pt;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #2F5FD0;
+    margin-bottom: 1.5px;
+  }
+
+  h1 {
+    font-size: 14.5pt;
+    font-weight: 800;
+    color: #14213D;
+    letter-spacing: -0.015em;
+    line-height: 1.08;
+  }
+
+  .subtitle {
+    font-size: 7.2pt;
+    color: #4A5568;
+    margin-top: 2px;
+  }
+
+  .meta-right {
+    text-align: right;
+    font-size: 6.9pt;
+    color: #4A5568;
+    line-height: 1.38;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .meta-right code {
+    font-family: "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace;
+    font-size: 6.5pt;
+    color: #14213D;
+    background: #F1F4F9;
+    padding: 0.5px 3.5px;
+    border-radius: 3px;
+  }
+
+  /* Table */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+    margin-bottom: 7px;
+  }
+
+  thead th {
+    background: #14213D;
+    color: #FFFFFF;
+    font-size: 7.0pt;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    text-align: left;
+    padding: 4.5px 6px;
+    border: 1px solid #14213D;
+  }
+
+  tbody td {
+    vertical-align: top;
+    padding: 3.9px 6px;
+    border: 1px solid #D5DBE6;
+  }
+
+  tbody tr:nth-child(even) td {
+    background: #F9FAFC;
+  }
+
+  .col-member { width: 15.5%; }
+  .col-work   { width: 35.0%; }
+  .col-files  { width: 38.5%; }
+  .col-slides { width: 11.0%; }
+
+  .member-name {
+    font-weight: 700;
+    color: #14213D;
+    font-size: 8.0pt;
+    line-height: 1.18;
+    margin-bottom: 3px;
+  }
+
+  .role-badge {
+    display: inline-block;
+    font-size: 6.4pt;
+    font-weight: 700;
+    color: #2F5FD0;
+    background: #EBF1FC;
+    border: 1px solid #C6D6F7;
+    border-radius: 3px;
+    padding: 1px 4.5px;
+    margin-bottom: 3.5px;
+  }
+
+  .git-note {
+    font-size: 6.5pt;
+    color: #6B7280;
+    line-height: 1.24;
+  }
+
+  ul.work-list {
+    margin: 0;
+    padding-left: 11px;
+  }
+
+  ul.work-list li {
+    margin-bottom: 1.8px;
+  }
+
+  ul.work-list li:last-child {
+    margin-bottom: 0;
+  }
+
+  ul.work-list code {
+    font-family: "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace;
+    font-size: 6.4pt;
+    color: #14213D;
+  }
+
+  .files-block {
+    font-family: "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace;
+    font-size: 5.95pt;
+    line-height: 1.38;
+    color: #1E293B;
+    overflow-wrap: break-word;
+  }
+
+  .files-block .fline {
+    display: block;
+    margin-bottom: 1px;
+  }
+
+  .files-block .note {
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    font-size: 6.5pt;
+    color: #4A5568;
+    font-style: italic;
+  }
+
+  .files-block .caveat {
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    font-size: 6.45pt;
+    color: #9A3412;
+    display: block;
+    margin-top: 2px;
+    line-height: 1.22;
+  }
+
+  .slides-main {
+    font-weight: 700;
+    color: #14213D;
+    font-size: 7.9pt;
+    margin-bottom: 2px;
+  }
+
+  .slides-desc {
+    font-size: 6.6pt;
+    color: #4A5568;
+    line-height: 1.24;
+  }
+
+  .slides-desc code {
+    font-family: "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace;
+    font-size: 6.0pt;
+  }
+
+  /* Footer / shared work box */
+  .shared-box {
+    background: #F7F6F2;
+    border: 1px solid #D5DBE6;
+    border-left: 3.5px solid #2F5FD0;
+    border-radius: 3px;
+    padding: 5.5px 8px;
+    margin-bottom: 5px;
+  }
+
+  .shared-title {
+    font-size: 7.0pt;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #14213D;
+    margin-bottom: 2.5px;
+  }
+
+  .shared-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3.5px 12px;
+    font-size: 6.85pt;
+    color: #374151;
+    line-height: 1.28;
+  }
+
+  .shared-grid strong {
+    color: #14213D;
+  }
+
+  .shared-grid code {
+    font-family: "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace;
+    font-size: 6.2pt;
+    color: #1E293B;
+  }
+
+  .footer {
+    display: flex;
+    justify-content: space-between;
+    font-size: 6.5pt;
+    color: #6B7280;
+    border-top: 1px solid #E5E7EB;
+    padding-top: 3.5px;
+  }
+
+  .footer code {
+    font-family: "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace;
+    font-size: 6.1pt;
+  }
+</style>
+</head>
+<body>
+
+  <div class="header">
+    <div>
+      <div class="kicker">MPMD 3.4 · Emerging Technologies and AI · HTW Berlin</div>
+      <h1>Contribution Map — DRAGulator</h1>
+      <div class="subtitle">Record of actual work delivered across code, data, evaluation &amp; slides (verified via git)</div>
+    </div>
+    <div class="meta-right">
+      <div><strong>Date:</strong> 7 December 2026</div>
+      <div><strong>Deck:</strong> <code>presentation/DRAGulator_final.pptx</code> (16 slides)</div>
+      <div><strong>Repo:</strong> <code>github.com/JohnsonIsHere/htw-mpmd2025-emerging-ai</code></div>
+    </div>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th class="col-member">Member &amp; Role</th>
+        <th class="col-work">What They Worked On</th>
+        <th class="col-files">Files in Repository</th>
+        <th class="col-slides">Slides</th>
+      </tr>
+    </thead>
+    <tbody>
+      <!-- ROLE A -->
+      <tr>
+        <td>
+          <div class="member-name">Sujay Suhas Gaikwad</div>
+          <div class="role-badge">Role A · Data</div>
+          <div class="git-note">PDF extraction, chunking, 15 test questions, 90 blind labels</div>
+        </td>
+        <td>
+          <ul class="work-list">
+            <li>8-PDF text extraction, cleaning, and page/heading provenance.</li>
+            <li>Fixed-length (500-token, 50-overlap) vs. section-based chunking using <code>BAAI/bge-m3</code> fast tokenizer (262 fixed / 737 section chunks).</li>
+            <li>Filled missing corpus URLs in <code>data/documents.json</code>; wrote 21 pytest unit tests.</li>
+            <li>Authored 15 of the 50 frozen test questions; graded 90 blind final-50 answers.</li>
+          </ul>
+        </td>
+        <td class="files-block">
+          <span class="fline">src/pdf_processing/ (__init__, config, pdf_loader, chunkers).py</span>
+          <span class="fline">scripts/process_pdfs.py · tests/test_pdf_processing.py</span>
+          <span class="fline">data/processed/chunks_{fixed, section}.jsonl</span>
+          <span class="fline">data/processed/processing_summary.json · data/documents.json <span class="note">(URLs)</span></span>
+          <span class="fline">eval/final50_grading/sujay/label_sheet_filled_Sujay.csv.csv</span>
+          <span class="fline">logs/sujay-suhas-gaikwad.md</span>
+        </td>
+        <td>
+          <div class="slides-main">4, 5, 6</div>
+          <div class="slides-desc">Corpus, AI task, chunking.<br>Own row on <strong>15</strong>; shared <strong>16</strong>.</div>
+        </td>
+      </tr>
+
+      <!-- ROLE B -->
+      <tr>
+        <td>
+          <div class="member-name">Lakshya Garg</div>
+          <div class="role-badge">Role B · Search</div>
+          <div class="git-note">Embeddings, retrieval matrix, Recall@5, 90 blind labels</div>
+        </td>
+        <td>
+          <ul class="work-list">
+            <li>Built search pipeline: <code>bge-m3</code> embeddings (Ollama), BM25 (DE/EN snowball stemming), dense, 50/50 hybrid RRF, and <code>bge-reranker-v2-m3</code> cross-encoder reranking.</li>
+            <li>Ran Phase 1 practice tuning and Phase 2 full 8-PDF 8-experiment matrix (4 methods × fixed/section); multi-page Recall@5 evaluation.</li>
+            <li>Graded 90 blind final-50 answers; added Role B technical sources and AI-use log rows.</li>
+          </ul>
+        </td>
+        <td class="files-block">
+          <span class="fline">scripts/build_embeddings.py · scripts/run_search.py · scripts/eval_retrieval.py</span>
+          <span class="fline">data/processed/embeddings_bgem3_ (page, fixed_8pdf, section_8pdf).{npy,ids.json}</span>
+          <span class="fline">runs/b_* <span class="note">(practice &amp; b_8pdf_* 8-doc matrix)</span></span>
+          <span class="fline">eval/final50_grading/lakshya/label_sheet_filled_lakshya.csv</span>
+          <span class="fline">SOURCES.md · AI_USE_LOG.md · logs/lakshya.md</span>
+        </td>
+        <td>
+          <div class="slides-main">7, 8</div>
+          <div class="slides-desc">Pipeline &amp; stack, Recall@5 chart.<br>Own row on <strong>15</strong>; shared <strong>16</strong>.</div>
+        </td>
+      </tr>
+
+      <!-- ROLE C -->
+      <tr>
+        <td>
+          <div class="member-name">Chang Hsuan Yang</div>
+          <div class="role-badge">Role C · Answers</div>
+          <div class="git-note">Generation, calibration, integration, deck build, 90 blind labels</div>
+        </td>
+        <td>
+          <ul class="work-list">
+            <li>Answer step: 6-variant prompt ladder (<code>CB</code>, <code>V0</code>–<code>V2</code>, <code>V1D</code>, <code>V1T</code>), citation/refusal/confidence parser, LLM wrapper (retries, reasoning-token accounting), calibration (Brier/ECE/SVG).</li>
+            <li>Authored 10 DE frozen questions + 21 dev questions; ran 13 final-50 answer runs &amp; cost summaries; dev-only retriever check, added <code>dense_rerank</code> &amp; ran it on frozen 50.</li>
+            <li>Multi-page gold-page safeguard; blinding &amp; multi-chunk updates to <code>labels.py</code>; graded 90 blind items; collected all 450 labels, Wilson CIs &amp; exact McNemar report.</li>
+            <li>Repo setup, handover docs, PR reviews/integration, and 16-slide deck build script.</li>
+          </ul>
+        </td>
+        <td class="files-block">
+          <span class="fline">src/answer/ (llm, prompts, parse, pipeline, calibration).py</span>
+          <span class="fline">scripts/ (run_answers, calibrate, summarize_runs, final50_report, make_page_chunks).py</span>
+          <span class="fline">scripts/run_search.py <span class="note">(dense_rerank)</span> · scripts/labels.py <span class="note">(blinding)</span></span>
+          <span class="fline">runs/c_* · runs/b_dense_rerank_bgem3_section_8doc/</span>
+          <span class="fline">business/run_costs_role_c_{practice,final50}.csv</span>
+          <span class="fline">eval/dev/* · eval/final50_grading/chang/*</span>
+          <span class="fline">eval/final50_grading/ (labels_human_all450, summary_final50, mcnemar_final50).csv</span>
+          <span class="fline">docs/HANDOVERS.md · docs/role_C_decisions.md</span>
+          <span class="fline">presentation/build_deck.py · presentation/DRAGulator_final.pptx</span>
+          <span class="fline">tests/* <span class="note">(excl. test_pdf_processing.py)</span> · README.md · CLAUDE.md · SOURCES.md · AI_USE_LOG.md · logs/chang-hsuan-yang.md</span>
+        </td>
+        <td>
+          <div class="slides-main">9, 10, 15</div>
+          <div class="slides-desc">Answer ladder, failures &amp; calibration, AI-use lead; shared <strong>16</strong>.<br>Backup 20. Built deck via <code>build_deck.py</code>.</div>
+        </td>
+      </tr>
+
+      <!-- ROLE D -->
+      <tr>
+        <td>
+          <div class="member-name">Tales Thury Vieira Hauache</div>
+          <div class="role-badge">Role D · Testing</div>
+          <div class="git-note">Test sets, rubric, labelling tool, results.csv, AI judge, 90 blind labels</div>
+        </td>
+        <td>
+          <ul class="work-list">
+            <li>Built frozen 50-question test set (15 authored by him) and 15 practice questions with script-checked PDF page anchors and EN translation pages.</li>
+            <li>Authored shared labelling rubric (<code>LABELLING_GUIDE.md</code>), blind labelling workflow, browser labelling tool, and Cohen's κ agreement script.</li>
+            <li>Ran T1 human-vs-human agreement check (30 dev answers); graded 90 blind final-50 answers; wrote <code>eval/results.csv</code> builder.</li>
+            <li>AI judge (Qwen2.5 7B, local via Ollama) on all 450 final answers vs human labels: 71.3 % agreement, κ 0.52 (humans: 83.3 %, κ 0.71). <em>PR #37.</em></li>
+          </ul>
+        </td>
+        <td class="files-block">
+          <span class="fline">eval/questions.jsonl · eval/practice.jsonl</span>
+          <span class="fline">eval/LABELLING_GUIDE.md · eval/results.csv</span>
+          <span class="fline">eval/judge/t1_human_vs_human/*</span>
+          <span class="fline">eval/final50_grading/tales/*</span>
+          <span class="fline">scripts/ (build_questions, build_practice, check_gold_chunks, labels, agreement, build_results).py</span>
+          <span class="fline">docs/role_D_decisions.md</span>
+          <span class="fline">scripts/judge.py · eval/judge/final50_ai_qwen_ref/*</span>
+          <span class="fline">logs/tales-thury-vieira-hauache.md</span>
+        </td>
+        <td>
+          <div class="slides-main">11, 12</div>
+          <div class="slides-desc">Eval design, final-50 results; backup 18, 19.<br>Own row on <strong>15</strong>; shared <strong>16</strong>.</div>
+        </td>
+      </tr>
+
+      <!-- ROLE E -->
+      <tr>
+        <td>
+          <div class="member-name">Angela Salapa</div>
+          <div class="role-badge">Role E · Business &amp; Law</div>
+          <div class="git-note">Long-context baseline, cost model, EU AI Act, 10 questions, 90 blind labels</div>
+        </td>
+        <td>
+          <ul class="work-list">
+            <li>Long-context baseline: <code>--mode longcontext</code>, <code>--estimate-only</code>, CB guard; executed dev-21 and final-50 LC runs (all 270 pages in prompt).</li>
+            <li>Cost model inputs: Gemini paid-tier token prices, ECB USD/EUR rate, TVöD staff cost (€24.55/h), and 7 min/email staff-time model.</li>
+            <li>EU AI Act risk/transparency classification, human-oversight analysis, and maturity/hype framing.</li>
+            <li>Authored 10 frozen test questions; graded 90 blind final-50 answers (no AI); added 6 graded Role E sources &amp; AI-use log entries.</li>
+          </ul>
+        </td>
+        <td class="files-block">
+          <span class="fline">scripts/run_answers.py <span class="note">(--mode longcontext, --estimate-only, CB guard)</span></span>
+          <span class="fline">scripts/run_longcontext.py</span>
+          <span class="fline">runs/e_dev21_longcontext_flashlite31/</span>
+          <span class="fline">runs/e_final50_longcontext_flashlite31/</span>
+          <span class="fline">business/cost_inputs.csv · business/cost_inputs.example.csv</span>
+          <span class="fline">eval/final50_grading/angela/label_sheet_filled.csv</span>
+          <span class="fline">docs/role_E_ai_act_memo.md <span class="note">(AI Act classification + oversight plan, 6 Dec)</span></span>
+          <span class="fline">SOURCES.md · AI_USE_LOG.md · logs/angela-salapa.md</span>
+        </td>
+        <td>
+          <div class="slides-main">1–3, 13, 14</div>
+          <div class="slides-desc">Title, problem/user, maturity &amp; hype, business case, EU AI Act.<br>Own row on <strong>15</strong>; shared <strong>16</strong>.</div>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="shared-box">
+    <div class="shared-title">Shared Deliverables, Cross-Role Handoffs &amp; Scope Boundaries</div>
+    <div class="shared-grid">
+      <div><strong>Blind Human Evaluation (450/450):</strong> All 5 members graded 90 non-overlapping blind items each under <code>eval/LABELLING_GUIDE.md</code> (<code>eval/final50_grading/{chang,tales,angela,sujay,lakshya}/</code>).</div>
+      <div><strong>Frozen Test Set (n = 50):</strong> Questions authored by Tales (15), Sujay (15), Chang (10, all DE), and Angela (10); Tales verified all PDF anchors via <code>scripts/build_questions.py</code>.</div>
+      <div><strong>Cross-Role Code &amp; Integration:</strong> Chang integrated PRs preserving original git authorship, reran Lakshya's unchanged search scripts on 8 docs (<code>runs/b_*_8doc</code>), and extended <code>run_search.py</code> (<code>dense_rerank</code>) and <code>labels.py</code> (blinding).</div>
+      <div><strong>Status at hand-in:</strong> All files listed trace to commits on <code>main</code> (PRs #3–#37). Slide numbers follow the presenter named in each slide's speaker notes; Chang assembled the deck from everyone's input.</div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div>HTW Berlin · MPMD 3.4 Case Study · Team DRAGulator</div>
+    <div>Compiled from git history, work logs, and <code>presentation/build_deck.py</code> · Page 1 of 1</div>
+  </div>
+
+</body>
+</html>
