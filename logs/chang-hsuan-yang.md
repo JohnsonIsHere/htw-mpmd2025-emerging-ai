@@ -441,5 +441,7 @@ Paired McNemar (exact, two-sided; four comparisons chosen by me, eight tests in 
 - Merged PR #37 (Tales, AI judge) after review; `AI_USE_LOG.md` conflict with #36 resolved by keeping both rows.
 - Deck: slide 10 rewritten as three plain-language lessons (confidence always 100 %, first vs final search 54 → 66 %, long context ≈ 50× the cost); slides 11, 13, 14, 15 filled from Tales's judge results, Angela's cost rows and memo, and Tales's log.
 
+- The team then edited the deck by hand in Google Slides (slides 2, 3, 7, 9, 10, 11, 13, 14, 15): plainer wording, slide 10 card 2 back to "10 to 3" wrongly refused questions, owners' names on the pipeline (slide 7), Angela's business case and AI Act wording, Sujay's and Tales's AI-use rows, and all 450 labels declared as written without AI. `presentation/build_deck.py` aligned to that version so a rebuild gives the same slides; the Google Slides export is the slides PDF.
+
 **Still open**
-- Teammates to confirm: Sujay's AI-use row, Sujay's and Lakshya's labels without AI, Tales's AI-error example, who pays (Angela).
+- Sujay's row in `AI_USE_LOG.md` (slide 15 already names Claude Code and the chunker error).

@@ -263,11 +263,11 @@ s2 = orig[1]
 set_shape_text(shape(s2, "Google Shape;24;p4"), "TECHNOLOGY & APPLICATION")
 set_shape_text(shape(s2, "Google Shape;25;p4"),
                "A student asks about exam rules; the binding answer is in German, in one of eight PDFs")
-set_shape_text(shape(s2, "Google Shape;27;p4"), "Named user")
-set_shape_text(shape(s2, "Google Shape;28;p4"),
-               "An MPMD student enrolled in October 2025, asking in English or German, e.g. "
-               "“How often can I retake a failed exam?”")
-set_shape_text(shape(s2, "Google Shape;30;p4"), "The task they have")
+set_shape_text(shape(s2, "Google Shape;27;p4"), "Named user and context")
+set_shape_text(shape(s2, "Google Shape;28;p4"), [
+    [("MPMD student ", {}), ("enrolled", {"bold": True}), (" in October 2025, asking in English or German), e.g. "
+     "“How often can I retake a failed exam?”", {})]])
+set_shape_text(shape(s2, "Google Shape;30;p4"), "The task the retrieval assistant has:")
 set_shape_text(shape(s2, "Google Shape;31;p4"),
                "Find the rule that applies to their cohort, with document, § and page, or hear clearly that "
                "the regulations do not say.")
@@ -276,10 +276,9 @@ set_shape_text(shape(s2, "Google Shape;34;p4"),
                "On 50 frozen questions: share correct, share hallucinated, refusals, and € per answer.")
 set_shape_text(shape(s2, "Google Shape;35;p4"), [
     [("Technology: ", {"bold": True, "color": NAVY}),
-     ("retrieval-augmented generation (RAG): multilingual search over the regulations, then a small cloud LLM "
-      "that may only answer from what search found. ", {}),
-     ("The course brief lists this topic: “a retrieval assistant over a real document base with a fifty-item "
-      "evaluation set and a hallucination measurement.”", {"italic": True})]])
+     ("retrieval-augmented generation (RAG). First, a search finds the right passages in the regulations "
+      "(English or German). Then, a model writes a short answer but it may ", {}),
+     ("only", {"bold": True}), (" use what the search found and it must cite it.", {})]])
 shape(s2, "Google Shape;35;p4").height = Inches(1.0)
 footer(s2, "Sources: Emerging_AI_Showcase.pdf, course brief (A) · eval/questions.jsonl (own test set)")
 notes(s2, "ANGELA (1:00)\n\nThe user is an MPMD student. MPMD is taught in English, but the rules are binding "
@@ -289,24 +288,24 @@ notes(s2, "ANGELA (1:00)\n\nThe user is an MPMD student. MPMD is taught in Engli
 
 # 3 Maturity & hype (new) — Angela
 s3 = new_slide(BLUE)
-kicker(s3, "Maturity & hype")
-title(s3, "RAG is in production use; our prototype is validated only in the lab (TRL 4–5)")
+kicker(s3, "Maturity & hype: how ready is the technology?")
+title(s3, "The method is mature, our prototype is not")
 table(s3, 0.89, 2.25, [1.55, 4.15], [
     ["Attribute", "Evidence"],
-    ["Novelty", "Answers grounded in one fixed document set, with page citations"],
-    ["Growth", "Gartner calls RAG foundational for GenAI apps (B)"],
-    ["Coherence", "Stack has settled: embeddings + reranker + LLM API; we built it without a framework"],
-    ["Impact", "€2.86 per staff answer vs €0.00063 per RAG answer (slide 13)"],
-    ["Uncertainty", "66 % correct, 8 % hallucination on our 50 questions; liability"],
+    ["Novelty", [("It's ", {}), ("new", {"bold": True}), (": answers tied to one fixed set of documents, with page citations", {})]],
+    ["Growth", [("It's ", {}), ("growing", {"bold": True}), (": Gartner calls RAG foundational for GenAI apps (B)", {})]],
+    ["Coherence", [("It's ", {}), ("settling", {"bold": True}), (" into one standard setup: embeddings + reranker + LLM API; built without a framework", {})]],
+    ["Impact", [("The impact is ", {}), ("large", {"bold": True}), (": €2.86 per staff answer vs €0.00063 per RAG answer (slide 13)", {})]],
+    ["Uncertainty", [("It's still ", {}), ("uncertain", {"bold": True}), (": 66 % correct, 8 % hallucination on our 50 questions; liability", {})]],
 ], size=12, row_h=0.62, bold_first_col=True)
 boxed(s3, 6.95, 2.25, 5.5, 3.95, "Where it sits", [
-    [("TRL: ", {"bold": True, "color": NAVY}), ("RAG in general 7–9, used in products (Gartner via TechRepublic, B). "
-                                               "Our prototype 4–5: validated on 50 questions in the lab, not deployed (own assessment).", {})],
-    [("Hype cycle: ", {"bold": True, "color": NAVY}), ("generative AI entered the trough of disillusionment in 2025 (Gartner via TMCnet, B).", {})],
-    [("Adoption: ", {"bold": True, "color": NAVY}), ("early adopters in higher education; Georgia State's chatbot: 21.4 % less “summer melt”, "
+    [("TRL: ", {"bold": True, "color": NAVY}), ("RAG in general 7–9, companies sell it (Gartner via TechRepublic, B). "
+                                               "Our prototype 4–5: validated on 50 questions in the lab, never used by real students.", {})],
+    [("Hype cycle: ", {"bold": True, "color": NAVY}), ("generative AI passed peak in 2025 & entered the trough of disillusionment (Gartner TMCnet, B).", {})],
+    [("Adoption: ", {"bold": True, "color": NAVY}), ("universities are early adopters; Georgia State's chatbot: 21.4 % less “summer melt”, "
                                                     "< 1 % of 50,000+ messages needed staff (Campus Technology 2017, B).", {})],
-    [("Life cycle: ", {"bold": True, "color": NAVY}), ph("[Angela to confirm: life-cycle stage]")],
-    [ph("[Angela to confirm: the three grade-B sources opened and checked]")],
+    [("Life cycle: ", {"bold": True, "color": NAVY}), ("ascent", {"bold": True, "color": NAVY}),
+     (". Adoption is growing fast and the method is settling, but it isn't mature yet: how to test and trust it is still open.", {})],
 ], body_size=12.5)
 footer(s3, "Sources: Shein 2025, TechRepublic (B) · Tehrani 2025, TMCnet (B) · Ravipati 2017, Campus Technology (B) · own results: eval/results.csv")
 notes(s3, "ANGELA (1:30)\n\nFive attributes from lecture 01 on the left, each with our evidence. Maturity: RAG as "
@@ -398,6 +397,12 @@ notes(s6, "SUJAY (1:00)\n\nI compared fixed token windows with section-based chu
 s7 = orig[3]
 set_shape_text(shape(s7, "Google Shape;50;p6"), "METHOD & BUILD")
 set_shape_text(shape(s7, "Google Shape;51;p6"), "Five roles, one file each: pretrained models plus retrieval, no fine-tuning")
+for sid, who in [(55, "Sujay"), (60, "Lakshya"), (65, "Chang"), (70, "Tales"), (75, "Angela")]:
+    # owner's name on a second line in the same mono style as the hand-over file name
+    tf = shape(s7, f"Google Shape;{sid};p6").text_frame
+    new_p = copy.deepcopy(tf.paragraphs[0]._p)
+    tf._txBody.append(new_p)
+    tf.paragraphs[-1].runs[0].text = who
 set_shape_text(shape(s7, "Google Shape;76;p6"), [
     [("Role D twice: ", {"bold": True, "color": NAVY}),
      ("the 50 questions at the start, the grades at the end. Every hand-over is a file with a fixed format, so "
@@ -444,7 +449,7 @@ table(s9, 0.9, 2.25, [0.85, 4.85], [
     ["", "What the prompt adds"],
     ["CB", "nothing: question only, no passages (closed-book)"],
     ["V0", "passages + “cite them”"],
-    ["V1", "+ strict citations + fixed refusal sentence, incl. near misses"],
+    ["V1", "+ strict citations + fixed refusal sentence"],
     ["V1D", "+ explain conditions with a verbatim quote"],
     ["V1T", "+ confidence target t = 0.75, “Confidence: NN%”"],
     ["V2", "+ scope line per passage + version / precedence rules"],
@@ -478,9 +483,9 @@ def insight(slide, x, head, big, label, body, y=2.25, w=3.65, h=3.85):
 insight(s10, 0.9, "1 · It is always “100 % sure”", "100 %", "stated confidence on every answer, wrong ones included", [
     "A number that never changes tells the student nothing.",
     [("So we show the source page, not a confidence score.", {"bold": True, "color": NAVY})]])
-insight(s10, 4.84, "2 · Search was the bottleneck", "54 → 66 %", "correct answers, same prompt: first search vs final search (+ reranker)", [
-    "The right page was found more often (68 % → 78 %), so wrongly refused questions fell from 10 to 3.",
-    [("Better search helped more than any prompt change.", {"bold": True, "color": NAVY})]])
+insight(s10, 4.84, "2 · Most errors start in search", "10 to 3", "", [
+    "The right page was found more often (68 % → 78 %), so wrongly refused questions fell from 10 to 3.", "",
+    [("Better search helps more than a better prompt.", {"bold": True, "color": NAVY})]])
 insight(s10, 8.78, "3 · All 270 pages in the prompt", "≈ 50×", "the cost per answer, for 74 % vs 66 % correct (no clear difference on 50 questions)", [
     "It still answered from a repealed rule.",
     [("Picking the version that applies stays the hard part.", {"bold": True, "color": NAVY})]])
@@ -513,9 +518,9 @@ boxed(s11, 0.9, 4.6, 11.55, 2.15, "Definitions", [
      ("Penalty ", {"bold": True, "color": NAVY}), ("+1 correct, 0 refusal or partial, −3 wrong (t = 0.75).", {})],
     [("Statistics: ", {"bold": True, "color": NAVY}), ("95 % Wilson ranges; exact McNemar for paired comparisons on the same 50 questions.  ", {}),
      ],
-    [("AI judge ", {"bold": True, "color": NAVY}), ("(Qwen2.5 7B, local, not the model under test): 71.3 % agreement with the 450 human labels, κ 0.52, "
-     "vs 83.3 % between two humans. It is stricter, and it caught only 2 of the 31 wrong refusals humans found.", {})]], head_size=15, body_size=12.5)
-footer(s11, "Sources: eval/questions.jsonl · eval/LABELLING_GUIDE.md · docs/role_D_decisions.md · eval/judge/t1_human_vs_human, final50_ai_qwen_ref (own)")
+    [("AI judge: ", {"bold": True, "color": NAVY}), ("Qwen2.5 7B, run locally via Ollama, graded the same 450 answers. 71 % agreement with us (κ 0.52), "
+     "below 83 % between two humans; it caught only 2 of 31 wrong refusals.", {})]], head_size=15, body_size=12.5)
+footer(s11, "Sources: eval/questions.jsonl · eval/LABELLING_GUIDE.md · docs/role_D_decisions.md · eval/judge/t1_human_vs_human (own)")
 notes(s11, "TALES (1:15)\n\nThe 50 questions were frozen before any final run; tuning used separate practice and "
           "dev questions. Every answer was graded blind by one of five graders against one rubric. Hallucination "
           "has one definition for every table. Kappa 0.713 is our human-human agreement on a double-labelled "
@@ -551,18 +556,20 @@ notes(s12, "TALES (1:30)\n\nNine runs, same 50 questions. Correct is the share l
 
 # 13 Business case (new) — Angela
 s13 = new_slide(BLUE)
-kicker(s13, "Business case")
+kicker(s13, "The golden question: is it worth it?")
 title(s13, "An answer costs €2.86 from staff, €0.032 with long context, €0.00063 with RAG")
-stat(s13, 0.9, 2.25, 3.65, 2.1, "€2.86", "Programme office", "7 min × €24.55/h (TVöD EG 6 Stufe 1, a lower bound)")
-stat(s13, 4.84, 2.25, 3.65, 2.1, "€0.032", "Long context", "143,308 input tokens per answer, all 270 pages", big_color=GREY)
-stat(s13, 8.78, 2.25, 3.65, 2.1, "€0.00063", "RAG, V2 dense + rerank", "2,362 input tokens per answer; 51× cheaper than long context", big_color=ACC)
-boxed(s13, 0.9, 4.6, 11.55, 2.15, "Conditional go: a staff-assisted pilot", [
-    "At 66 % correct the assistant cannot answer students alone; it drafts cited answers that the programme office "
-    "checks. Cost per answer is not the constraint, accuracy is.",
-    [("Running cost: ", {"bold": True, "color": NAVY}), ("no extra hosting; about €196 a year to add changed rules and rerun the 50 questions.  ", {}),
-     ("Break-even: ", {"bold": True, "color": NAVY}), ("checking a cited draft saves about 4 min per email, so it pays off from about 120 emails a year.  ", {}),
-     ("Who pays: ", {"bold": True, "color": NAVY}), ph("[Angela to confirm]")]],
-       head_size=15, body_size=12.5)
+stat(s13, 0.9, 2.25, 3.65, 2.1, "€2.86", "Program office", "~7 min per question × €24.55/h (public-sector pay table HTW uses, lowest relevant pay group)")
+stat(s13, 4.84, 2.25, 3.65, 2.1, "€0.032", "Long context", "143,308 input tokens per answer, all 270 pages in AI prompt", big_color=GREY)
+stat(s13, 8.78, 2.25, 3.65, 2.1, "€0.00063", "RAG", "2,362 input tokens per answer; 5 best passages, 51× cheaper than long context, thousands time cheaper than human", big_color=ACC)
+card(s13, 0.9, 4.6, 11.55, 2.15)
+text(s13, 1.12, 4.85, 11.11, 1.85, [
+    [("Cost per answer isn’t the problem, ", {}), ("accuracy", {"bold": True, "color": NAVY}), (" is. At 66 % correct, the assistant cannot answer students alone.", {})],
+    [("Our recommendation is ", {}), ("a conditional go: a staff-assisted pilot", {"bold": True, "color": NAVY}), (".", {})],
+    "",
+    [("Who pays: ", {"bold": True, "color": NAVY}), ("HTW, from the program office / faculty budget; value = staff time saved and faster, cited answers for students.", {})],
+    [("Build and run: ", {"bold": True, "color": NAVY}), ("Main running cost isn't the AI, it's keeping the documents up to date (~1 working day a year). "
+     "The pilot pays for itself from around 120 emails a year (two or three a week).", {})]],
+     size=12.5, after=5)
 footer(s13, "Sources: business/cost_inputs.csv: VKA TVöD pay table (A), Gemini API pricing (A), ECB rate (A) · business/run_costs_role_c_final50.csv, runs/e_final50_longcontext_flashlite31 (own runs)")
 notes(s13, "ANGELA (1:30)\n\nPrices at the paid tier, €0.2238 / €1.3426 per million input / output tokens. "
           "The staff figure is a lower bound. Per answer, the assistant is thousands of times cheaper than staff, "
@@ -572,20 +579,25 @@ notes(s13, "ANGELA (1:30)\n\nPrices at the paid tier, €0.2238 / €1.3426 per 
 
 # 14 AI Act (new) — Angela
 s14 = new_slide(OFF)
-kicker(s14, "Law: EU AI Act")
-title(s14, "Not high-risk: a transparency duty, plus human oversight we add by choice")
+kicker(s14, "EU AI Act: is it allowed?")
+title(s14, "Transparency and human oversight by design.")
 for i, (h, b) in enumerate([
-    ("Risk tier: limited", ["It gives general information and decides, grades or monitors nothing, so Annex III "
-                            "does not apply. The Commission names a university admissions chatbot as not high-risk."]),
-    ("Transparency, Art. 50", ["Students must be told they are talking to an AI (from 2 Aug 2026). Generated "
-                               "answers likely also need machine-readable marking."]),
-    ("Who is responsible", ["Today: development, outside the Act (Art. 2(8)). In a pilot, HTW is provider and "
-                            "deployer; Google provides only the underlying model."]),
-    ("Human oversight, voluntary", ["One named person at the programme office checks 10 random answers a week "
-                                    "and can switch the assistant off. Students never see a confidence number."]),
+    ("Risk tier", [[("Limited risk, not high-risk.", {"bold": True, "color": NAVY})], "",
+                   "Education is a sensitive area in AI Act.",
+                   "Assistant informs but decides nothing about students, so it falls outside Annex III point 3. The "
+                   "Commission's AI Act Service Desk lists a near-identical admission chatbot as not high-risk."]),
+    ("Transparency, Art. 50", ["A system that talks to people must tell them they are dealing with an AI. "
+                               "The answer screen says so."]),
+    ([[("HTW is provider ", {}), ("and", {"italic": True}), (" deployer", {})]],
+     ["It builds the assistant and puts it into service under its own name. Google is the provider of the "
+      "underlying LLM (its duties are separate under Art. 53)."]),
+    ("Human oversight (although it’s not required)", ["Every claim cites document, § and page so a student can check; "
+                         "refusals point to the program office; the office reviews drafts in the pilot.", "",
+                         "A named person at the program office can check, correct and switch the assistant off "
+                         "(Art. 14 applied voluntarily)."]),
 ]):
     boxed(s14, 0.9 + (i % 2) * 5.9, 2.25 + (i // 2) * 2.3, 5.65, 2.1, h, b, head_size=15, body_size=12.5)
-footer(s14, "Sources: European Commission, AI Act Service Desk: Art. 2, 14, 50, Annex III, education examples (A) · docs/role_E_ai_act_memo.md (Role E)")
+footer(s14, "Sources: European Commission, AI Act Service Desk: Art. 2, 14, 50, Annex III (A) ; Gemini API Additional Terms, 23 Mar 2026 (A) · Role E memo, docs/role_E_ai_act_memo.md")
 notes(s14, "ANGELA (1:15)\n\nOur reading of the AI Act, from the Commission's AI Act Service Desk; full memo in "
           "docs/role_E_ai_act_memo.md. Tiers checked top down: not prohibited, not high-risk (no admission, grading, "
           "level assessment or exam monitoring), so limited risk with the Art. 50(1) disclosure. It would become "
@@ -600,18 +612,18 @@ kicker(s15, "AI use declaration")
 title(s15, "Where we used AI, and what it got wrong")
 table(s15, 0.9, 2.15, [1.5, 1.75, 4.25, 4.05], [
     ["Member", "Tool", "What it produced", "AI error we caught"],
-    ["Sujay (A)", ph("[Sujay to confirm]"), ph("[Sujay to confirm: parts generated, parts rewritten]"), ph("[Sujay to confirm]")],
+    ["Sujay (A)", "Claude Code", "Written the scripts ,code helped to give me the chunk size and it can fit with the project architecture",
+     "The AI-generated section chunker treated bold paragraphs or numbered lists as new legal section headings."],
     ["Lakshya (B)", "Gemini", "Search pipeline, retrieval runs, Colab reranking script; all Recall@5 checked locally",
      "Colab script reranked the top 10, not the top 15 (default --top-k 10)"],
     ["Chang (C)", "Claude Code", "Answer step, runners, calibration and report scripts; prompts, specs and all decisions mine",
      "Reported mean confidence 0.72 / 0.88 by mixing in refusals; every answer actually said 100 %"],
-    ["Tales (D)", "Claude", "Question, labelling, agreement, results and judge scripts; first drafts of guide and decisions; persona, tie-breaks and labels his",
-     "First labels.py cut cited text at 1,500 characters and hid the deciding paragraph; raised to 6,000"],
+    ["Tales (D)", "Claude Code", "Test scripts (build_questions, labels.py, agreement.py, build_results.py), first drafts of the labelling guide and decisions file",
+     "Raw chunk IDs and § headings in the blind sheet, so long-context answers were recognisable (page-level IDs). Caught before grading"],
     ["Angela (E)", "Claude", "Long-context run commands, source search, memo drafts; labels by hand",
      "“1 in 3 answers not fully correct” counted correct refusals as failures; corrected to 3 of 21"],
 ], size=11.5, row_h=0.66, bold_first_col=True)
-text(s15, 0.89, 6.25, 11.6, 0.6, [[("Every label was chosen by its grader: Chang and Angela without AI, Tales with Claude only for translation and a format check ", {}),
-     ph("[Sujay, Lakshya to confirm]"),
+text(s15, 0.89, 6.25, 11.6, 0.6, [[("All team’s 90 labels were written without AI", {}),
      (". Generated code stays marked “to review line by line” in AI_USE_LOG.md until its owner has read it.", {})]],
      size=12.5)
 footer(s15, "Sources: AI_USE_LOG.md · logs/<name>.md")
