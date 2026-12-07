@@ -89,4 +89,4 @@ One entry per working day. What I built, what I tried, what failed, and what I c
 
 **What I did**
 - Synced `main` after PR #21 merge and verified all Role B artifacts (`runs/b_8pdf_*`, `AI_USE_LOG.md`, `SOURCES.md`).
-- Completed blind human grading of assigned 90-row batch (`eval/final50_grading/lakshya/label_sheet_filled.csv`) using `eval/LABELLING_GUIDE.md` (answer accuracy, refusal checks, and cited-page claim verification) to support Role D's gold-standard evaluation and AI-judge benchmark.
+- Completed blind human grading of assigned 90-row batch (`eval/final50_grading/lakshya/label_sheet_filled_lakshya.csv`) using `eval/LABELLING_GUIDE.md` (answer accuracy, refusal checks, and cited-page claim verification) to support Role D's gold-standard evaluation and AI-judge benchmark.
