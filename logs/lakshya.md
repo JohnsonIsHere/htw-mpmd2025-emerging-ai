@@ -14,9 +14,8 @@ One entry per working day. What I built, what I tried, what failed, and what I c
 - `scripts/eval_retrieval.py`: LLM-free retrieval evaluator computing Recall@5 overall, EN, and DE against `gold_pages`.
 
 **What I tried and what came out (Phase 1 — Practice tuning on `eval/practice.jsonl`)**
-- Tested BM25, dense, hybrid RRF, and hybrid RRF + cross-encoder reranking on the practice set before touching the frozen 50-question set.
-- Best practice configuration: 50/50 Hybrid RRF (`--w-bm25 0.5 --w-dense 0.5`) + top-15 reranking (`--rerank-k 15`), reaching **50.0% Recall@5 overall (100.0% DE, 25.0% EN)**.
-- Locked these hyperparameters before running on `eval/questions.jsonl`.
+- Tested BM25, dense, hybrid RRF, and hybrid RRF + cross-encoder reranking on the 30 Nov practice set (12 answerable questions, before English gold pages were added) before touching the frozen 50-question set.
+- Saved winning Phase 1 run (`runs/b_hybrid_rerank_bgem3_page_practice`, `--w-bm25 0.3 --w-dense 0.7`, `--rerank-k 15`) reached **41.7% Recall@5 (5/12: 75.0% DE, 25.0% EN)**. Because 50/50 RRF beat 30/70 RRF without reranking (**33.3% vs. 25.0%**), I locked 50/50 RRF (`--w-bm25 0.5 --w-dense 0.5`) + top-15 reranking for Phase 2 before running on `eval/questions.jsonl`.
 
 **What failed / what I changed**
 - **Missing PDFs in early chunks:** Initial 50-question runs scored only 22–32% Recall@5 because early `chunks_fixed.jsonl` and `chunks_section.jsonl` files only contained 4 of the 8 regulation PDFs (missing `23_25`, `17_19`, `14_25`, `02_18`). Flagged to the team and waited for the complete 8-PDF chunk files.
@@ -96,6 +95,6 @@ One entry per working day. What I built, what I tried, what failed, and what I c
 ## 2026-12-05 — Retrieval Failure Analysis & Final Review
 
 **What I did**
-- Ran head-to-head miss analysis comparing `runs/b_8pdf_dense_section` (27/40, 67.5% Recall@5; 13 EN misses) against the upgraded `runs/b_dense_rerank_bgem3_section_8doc` (31/40, 77.5% Recall@5; 9 EN misses, 100.0% DE).
+- Ran head-to-head miss analysis comparing `runs/b_8pdf_dense_section` (27/40, 67.5% Recall@5; 13 EN misses) against Role C's follow-up run `runs/b_dense_rerank_bgem3_section_8doc` (31/40, 77.5% Recall@5; 9 EN misses, 100.0% DE).
 - Confirmed reranking plain dense top-15 fixed 5 misses (`q12`, `q13`, `q15`, `q34`, `q42`) with only 1 regression (`q08`), and that most remaining EN misses retrieve official English translation pages (`35/40`, 87.5% when counted).
 - Verified Role B numbers, chart values, and stack details on Slides 7–8 and prepared Role B handover notes for the final report and presentation.
