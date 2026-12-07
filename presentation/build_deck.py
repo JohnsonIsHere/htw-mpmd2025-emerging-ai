@@ -465,29 +465,40 @@ notes(s9, "CHANG (1:15)\n\nEach variant adds one block to the prompt, so a diffe
 # 10 Failures / calibration / LC ablation (new) — Chang
 s10 = new_slide(OFF)
 kicker(s10, "Evidence: what failed")
-title(s10, "Grounding cut hallucination, but stated confidence was always 100 % and search misses remain")
-boxed(s10, 0.9, 2.25, 3.65, 4.45, "Calibration (V1T)", [
-    "Every answer stated 100 %.",
-    "Brier 0.025 vs 0.0244 for always stating the accuracy (gold, 40 answers): the number carries no information.",
-    "4 refusals still stated ≥ 75 %.",
-    [("So students never see a confidence number.", {"bold": True, "color": NAVY})]], head_size=15, body_size=12.5)
-boxed(s10, 4.84, 2.25, 3.65, 4.45, "Four failure causes", [
-    [("Retrieval miss: ", {"bold": True, "color": NAVY}), ("q31, q48 refused in every search run", {})],
-    [("Passage ignored: ", {"bold": True, "color": NAVY}), ("q36 refused although its gold page was in the top 5", {})],
-    [("Wrong rule: ", {"bold": True, "color": NAVY}), ("q15, maximum capacity instead of places admitted, wrong in 3 search runs and long context", {})],
-    [("Citation not supporting: ", {"bold": True, "color": NAVY}), ("4 V2 dates came from our scope line, not the page", {})]],
-       head_size=15, body_size=12.5)
-boxed(s10, 8.78, 2.25, 3.65, 4.45, "Long context, best prompt", [
-    "21 practice questions, all 270 pages in the prompt:",
-    [("LC V1: ", {"bold": True, "color": NAVY}), ("13 correct, 3 wrong, 4 citation failures", {})],
-    [("LC V2: ", {"bold": True, "color": NAVY}), ("14 correct, 1 wrong, 4 citation failures, ≈ 85× the cost of RAG V2", {})],
-    "Still answered dev-c-21 from the repealed 02/18 rules despite the “repealed” line."], head_size=15, body_size=12.5)
-footer(s10, "Sources: runs/c_final50_*_V1T/calibration.json · eval/final50_grading/labels_human_all450.csv · runs/c_dev21p2_longcontext_flashlite31_V2 (own runs) · lecture 05, four failure causes")
-notes(s10, "CHANG (1:30)\n\nCalibration: V1T says 100 % on every answer, so Brier equals one minus accuracy and is "
-          "slightly worse than always stating the average. The confidence target worked as a refusal rule, not as "
-          "a calibrated confidence. Failures by lecture 05's four causes, each with a real question. Long context "
-          "with our best prompt V2 still had citation failures and used a repealed text. Limits: 50 team-written "
-          "questions, one model, one run per variant, each answer graded once.")
+title(s10, "Three lessons: the model's confidence is useless, search is the weak link, and more text is no fix")
+def insight(slide, x, head, big, label, body, y=2.25, w=3.65, h=3.85):
+    """Card: lesson as heading, one big number, then two short lines and the takeaway."""
+    card(slide, x, y, w, h)
+    text(slide, x + 0.22, y + 0.2, w - 0.44, 0.35, head, font=HEAD, size=15, bold=True, color=NAVY)
+    text(slide, x + 0.22, y + 0.62, w - 0.44, 0.75, big, font=HEAD, size=38, bold=True, color=ACC)
+    text(slide, x + 0.22, y + 1.4, w - 0.44, 0.5, label, size=11.5, color=GREY)
+    text(slide, x + 0.22, y + 2.05, w - 0.44, h - 2.2, body, size=13, after=5)
+
+
+insight(s10, 0.9, "1 · It is always “100 % sure”", "100 %", "stated confidence on every answer, wrong ones included", [
+    "A number that never changes tells the student nothing.",
+    [("So we show the source page, not a confidence score.", {"bold": True, "color": NAVY})]])
+insight(s10, 4.84, "2 · Search was the bottleneck", "54 → 66 %", "correct answers, same prompt: first search vs final search (+ reranker)", [
+    "The right page was found more often (68 % → 78 %), so wrongly refused questions fell from 10 to 3.",
+    [("Better search helped more than any prompt change.", {"bold": True, "color": NAVY})]])
+insight(s10, 8.78, "3 · All 270 pages in the prompt", "≈ 50×", "the cost per answer, for 74 % vs 66 % correct (no clear difference on 50 questions)", [
+    "It still answered from a repealed rule.",
+    [("Picking the version that applies stays the hard part.", {"bold": True, "color": NAVY})]])
+footer(s10, "Sources: runs/c_final50_*_V1T/calibration.json · eval/final50_grading/summary_final50.csv, mcnemar_final50.csv · eval/results.csv · runs/c_dev21p2_longcontext_flashlite31_V2 (own runs) · lecture 05, four failure causes")
+notes(s10, "CHANG (1:30)\n\n"
+          "1. Confidence: V1T asked for a stated confidence. Every answer said 100 %, so the Brier score is just one "
+          "minus accuracy (0.025 on 40 gold answers) and slightly worse than always stating the average (0.0244). "
+          "The confidence target worked as a refusal rule, not as calibration. That is why students see evidence, "
+          "not a number (lecture 06, UX for uncertainty).\n"
+          "2. Search: same prompt V2, first search (dense) vs final search (dense + reranker): correct 27 → 33 of 50, "
+          "Recall@5 27/40 → 31/40, wrong refusals 10 → 3. McNemar p = 0.15, so a direction, not a proven gain; "
+          "hallucination rose 4 % → 8 %. Prompt variants moved retrieval accuracy by at most 4 points (54–58 %). "
+          "With the gold pages, 0 wrong refusals in every variant. Example causes (lecture 05): retrieval miss (q31, q48 refused in every search run), "
+          "passage ignored (q36), outdated or wrong rule (q15, capacity instead of places admitted), citation not "
+          "supporting (4 V2 dates came from our own scope line).\n"
+          "3. Long context: 37 vs 33 correct of 50, McNemar p = 0.34, €32.17 vs €0.63 per 1,000 answers (≈ 51×). "
+          "On practice question dev-c-21 it answered from the repealed 2018 admission rules.\n"
+          "Limits: 50 team-written questions, one model, one run per variant, each answer graded once.")
 
 # 11 Eval design (new) — Tales
 s11 = new_slide(BLUE)
@@ -501,12 +512,16 @@ boxed(s11, 0.9, 4.6, 11.55, 2.15, "Definitions", [
      ("Hallucination ", {"bold": True, "color": NAVY}), ("= wrong, or the cited page does not support the claim.  ", {}),
      ("Penalty ", {"bold": True, "color": NAVY}), ("+1 correct, 0 refusal or partial, −3 wrong (t = 0.75).", {})],
     [("Statistics: ", {"bold": True, "color": NAVY}), ("95 % Wilson ranges; exact McNemar for paired comparisons on the same 50 questions.  ", {}),
-     ph("[Tales to confirm: AI-judge result on the final 50, or leave it out]")]], head_size=15, body_size=12.5)
-footer(s11, "Sources: eval/questions.jsonl · eval/LABELLING_GUIDE.md · docs/role_D_decisions.md · eval/judge/t1_human_vs_human (own)")
+     ],
+    [("AI judge ", {"bold": True, "color": NAVY}), ("(Qwen2.5 7B, local, not the model under test): 71.3 % agreement with the 450 human labels, κ 0.52, "
+     "vs 83.3 % between two humans. It is stricter, and it caught only 2 of the 31 wrong refusals humans found.", {})]], head_size=15, body_size=12.5)
+footer(s11, "Sources: eval/questions.jsonl · eval/LABELLING_GUIDE.md · docs/role_D_decisions.md · eval/judge/t1_human_vs_human, final50_ai_qwen_ref (own)")
 notes(s11, "TALES (1:15)\n\nThe 50 questions were frozen before any final run; tuning used separate practice and "
           "dev questions. Every answer was graded blind by one of five graders against one rubric. Hallucination "
           "has one definition for every table. Kappa 0.713 is our human-human agreement on a double-labelled "
-          "sample.")
+          "sample. The AI judge got the same guide and the gold answer, with the run name hidden. It agrees less with "
+          "us than we agree with each other, and it almost never flags a wrong refusal, so the human labels stay "
+          "the reference.")
 
 # 12 Results (new) — Tales
 s12 = new_slide(OFF)
@@ -544,9 +559,9 @@ stat(s13, 8.78, 2.25, 3.65, 2.1, "€0.00063", "RAG, V2 dense + rerank", "2,362 
 boxed(s13, 0.9, 4.6, 11.55, 2.15, "Conditional go: a staff-assisted pilot", [
     "At 66 % correct the assistant cannot answer students alone; it drafts cited answers that the programme office "
     "checks. Cost per answer is not the constraint, accuracy is.",
-    [("Who pays: ", {"bold": True, "color": NAVY}), ph("[Angela to confirm: HTW programme office / faculty budget]  "),
-     ("Build and run: ", {"bold": True, "color": NAVY}),
-     ph("[Angela to confirm: questions per month, share by email, fixed cost per month → monthly cost, break-even]")]],
+    [("Running cost: ", {"bold": True, "color": NAVY}), ("no extra hosting; about €196 a year to add changed rules and rerun the 50 questions.  ", {}),
+     ("Break-even: ", {"bold": True, "color": NAVY}), ("checking a cited draft saves about 4 min per email, so it pays off from about 120 emails a year.  ", {}),
+     ("Who pays: ", {"bold": True, "color": NAVY}), ph("[Angela to confirm]")]],
        head_size=15, body_size=12.5)
 footer(s13, "Sources: business/cost_inputs.csv: VKA TVöD pay table (A), Gemini API pricing (A), ECB rate (A) · business/run_costs_role_c_final50.csv, runs/e_final50_longcontext_flashlite31 (own runs)")
 notes(s13, "ANGELA (1:30)\n\nPrices at the paid tier, €0.2238 / €1.3426 per million input / output tokens. "
@@ -558,22 +573,26 @@ notes(s13, "ANGELA (1:30)\n\nPrices at the paid tier, €0.2238 / €1.3426 per 
 # 14 AI Act (new) — Angela
 s14 = new_slide(OFF)
 kicker(s14, "Law: EU AI Act")
-title(s14, "Likely not high-risk, with a transparency duty and human oversight by design")
+title(s14, "Not high-risk: a transparency duty, plus human oversight we add by choice")
 for i, (h, b) in enumerate([
-    ("Risk tier", ["Education is an Annex III area, but the listed uses are admission, assessment, steering "
-                   "learning and monitoring tests. An information assistant on exam rules does none of these.",
-                   [ph("[Angela to confirm against her memo]")]]),
-    ("Transparency, Art. 50", ["A system that talks to people must tell them they are dealing with an AI. "
-                               "The answer screen says so."]),
-    ("Provider or deployer", ["Google provides the general-purpose model. HTW puts the assistant into service for "
-                              "its students.", [ph("[Angela to confirm: deployer only, or also provider of the system]")]]),
-    ("Human oversight", ["Every claim cites document, § and page so a student can check; refusals point to the "
-                         "programme office; the office reviews drafts in the pilot."]),
+    ("Risk tier: limited", ["It gives general information and decides, grades or monitors nothing, so Annex III "
+                            "does not apply. The Commission names a university admissions chatbot as not high-risk."]),
+    ("Transparency, Art. 50", ["Students must be told they are talking to an AI (from 2 Aug 2026). Generated "
+                               "answers likely also need machine-readable marking."]),
+    ("Who is responsible", ["Today: development, outside the Act (Art. 2(8)). In a pilot, HTW is provider and "
+                            "deployer; Google provides only the underlying model."]),
+    ("Human oversight, voluntary", ["One named person at the programme office checks 10 random answers a week "
+                                    "and can switch the assistant off. Students never see a confidence number."]),
 ]):
     boxed(s14, 0.9 + (i % 2) * 5.9, 2.25 + (i // 2) * 2.3, 5.65, 2.1, h, b, head_size=15, body_size=12.5)
-footer(s14, "Sources: European Commission, AI Act Service Desk: Art. 2, 14, 50, Annex III (A) · Role E memo " + "[not in repo]")
-notes(s14, "ANGELA (1:15)\n\nOur reading of the AI Act, from the Commission's AI Act Service Desk. "
-          "[Angela: replace with the wording of your classification memo and oversight plan.]")
+footer(s14, "Sources: European Commission, AI Act Service Desk: Art. 2, 14, 50, Annex III, education examples (A) · docs/role_E_ai_act_memo.md (Role E)")
+notes(s14, "ANGELA (1:15)\n\nOur reading of the AI Act, from the Commission's AI Act Service Desk; full memo in "
+          "docs/role_E_ai_act_memo.md. Tiers checked top down: not prohibited, not high-risk (no admission, grading, "
+          "level assessment or exam monitoring), so limited risk with the Art. 50(1) disclosure. It would become "
+          "high-risk if it used a student's own data to tell them whether they may register, retake or be admitted. "
+          "Art. 14 oversight is only required for high-risk systems; we follow it anyway because the main risk is a "
+          "student acting on a wrong or outdated answer. GDPR: a pilot needs the paid API tier, since free-tier "
+          "prompts may be used by Google. This is a course assessment, not legal advice.")
 
 # 15 AI-use declaration (new) — Chang / all
 s15 = new_slide(BLUE)
@@ -586,18 +605,19 @@ table(s15, 0.9, 2.15, [1.5, 1.75, 4.25, 4.05], [
      "Colab script reranked the top 10, not the top 15 (default --top-k 10)"],
     ["Chang (C)", "Claude Code", "Answer step, runners, calibration and report scripts; prompts, specs and all decisions mine",
      "Reported mean confidence 0.72 / 0.88 by mixing in refusals; every answer actually said 100 %"],
-    ["Tales (D)", ph("[Tales to confirm]"), ph("[Tales to confirm: labelling tool, results script]"), ph("[Tales to confirm]")],
+    ["Tales (D)", "Claude", "Question, labelling, agreement, results and judge scripts; first drafts of guide and decisions; persona, tie-breaks and labels his",
+     "First labels.py cut cited text at 1,500 characters and hid the deciding paragraph; raised to 6,000"],
     ["Angela (E)", "Claude", "Long-context run commands, source search, memo drafts; labels by hand",
      "“1 in 3 answers not fully correct” counted correct refusals as failures; corrected to 3 of 21"],
 ], size=11.5, row_h=0.66, bold_first_col=True)
-text(s15, 0.89, 6.25, 11.6, 0.6, [[("Chang's and Angela's 90 labels each were written without AI ", {}),
-     ph("[Sujay, Lakshya, Tales to confirm for theirs]"),
+text(s15, 0.89, 6.25, 11.6, 0.6, [[("Every label was chosen by its grader: Chang and Angela without AI, Tales with Claude only for translation and a format check ", {}),
+     ph("[Sujay, Lakshya to confirm]"),
      (". Generated code stays marked “to review line by line” in AI_USE_LOG.md until its owner has read it.", {})]],
      size=12.5)
 footer(s15, "Sources: AI_USE_LOG.md · logs/<name>.md")
 notes(s15, "CHANG (1:15), each member may add one sentence on their own row.\n\nThe course requires this slide. "
           "We used coding agents for most code; the specs, decisions and all 450 labels are ours. "
-          "Sujay and Tales: please add your rows to AI_USE_LOG.md so this slide matches the log.")
+          "Sujay: please add your row to AI_USE_LOG.md so this slide matches the log.")
 
 # 16 Decisions, repo, Q&A (new) — all
 s16 = new_slide(OFF)

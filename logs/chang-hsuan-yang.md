@@ -432,3 +432,14 @@ Paired McNemar (exact, two-sided; four comparisons chosen by me, eight tests in 
 - Role D: `eval/results.csv` (Tales) can take its numbers from `summary_final50.csv`; Role E: € per answer from `business/run_costs_role_c_final50.csv`.
 - Report: degenerate calibration, scope-line support cases, McNemar without multiple-test correction, the consistency check's limit.
 - Me: still read `src/answer/`, `calibrate.py`, `dense_rerank` and the labels.py changes line by line.
+
+## 2026-12-07
+
+**What I did**
+- Read the generated code line by line (`src/answer/`, `calibrate.py`, the multi-page safeguard, `dense_rerank`, the `labels.py` changes) and cleared the "to review line by line" tags in my `AI_USE_LOG.md` rows; confirmed my 13 rows in `SOURCES.md`.
+- Contribution map (`docs/contribution_map.html`, `CONTRIBUTION_MAP.pdf`): checked every row against git, PRs, work logs and the deck's speaker notes. Corrected the first draft: Tales's AI judge was run (PR #37), Angela's AI Act memo is in the repo, backup slides added.
+- Merged PR #37 (Tales, AI judge) after review; `AI_USE_LOG.md` conflict with #36 resolved by keeping both rows.
+- Deck: slide 10 rewritten as three plain-language lessons (confidence always 100 %, first vs final search 54 → 66 %, long context ≈ 50× the cost); slides 11, 13, 14, 15 filled from Tales's judge results, Angela's cost rows and memo, and Tales's log.
+
+**Still open**
+- Teammates to confirm: Sujay's AI-use row, Sujay's and Lakshya's labels without AI, Tales's AI-error example, who pays (Angela).
